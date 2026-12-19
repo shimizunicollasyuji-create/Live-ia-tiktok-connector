@@ -186,6 +186,18 @@ Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programa
 
 ---
 
+### 4.5 Aprovações
+
+- **Fila única** com filtro (novos cadastros, alterações de perfil, fotos novas), ordenada por **🚩 alertas primeiro**, depois ⚠ a revisar, depois ✓ tudo ok, e por tempo de espera.
+- **Verificação automática** antes de chegar a você: maior de 18 anos, CPF válido, nome igual ao documento, selfie × documento (semelhança), prova de vida, telefone único, pagador = própria criadora, aparelho único, fotos originais (sem marca de outros sites) e texto sem termos proibidos. Cada item aparece em verde, amarelo ou vermelho com o motivo.
+- **Documentos** (frente, verso, selfie, vídeo) **visíveis só para Admin**, com cada abertura registrada (LGPD). A equipe de agendamento não vê.
+- **Fotos e capas 9:16 / 16:9:** recusar foto a foto com um toque. As fotos do ensaio VERSSARY entram por aqui também.
+- **Alterações de perfil** mostram o antes e o depois lado a lado.
+- **Decisão com um clique:** Aprovar e publicar (ou "vai ao ar quando pagar"), Pedir correção (motivos prontos; a IA avisa a criadora com instruções), Reprovar (estorna se pago).
+- **Alerta de segurança 🚩** (telefone, aparelho ou pagador repetidos em vários perfis, sinais de menor ou de terceiros): o botão aprovar fica **desativado**; as opções são "Bloquear e registrar" (bloqueia cadastro, telefone, aparelho e CPF do pagador, e estorna) ou pedir mais informações.
+
+---
+
 ## 5. Cadastro e verificação (obrigatório, não opcional)
 
 Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova de vida) → Perfil → Fotos → Plano e pagamento → Revisão manual → Publicado.

@@ -303,6 +303,38 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 .cdays span,.cslots span{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;text-align:center}
 .cdays span.on,.cslots span.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 @media (max-width:900px){.cal-wrap{grid-template-columns:1fr}}
+/* aprovações */
+.ap-wrap{display:grid;grid-template-columns:300px 1fr;gap:14px}
+.ap-wrap .panel{margin:0}
+.aq{padding:10px;border-radius:10px;cursor:pointer;border:1px solid transparent;margin-bottom:4px}
+.aq:hover{background:#fffaf0}.aq.on{background:var(--cream);border-color:var(--line2)}
+.aq .h{display:flex;justify-content:space-between;gap:6px;font-weight:700;font-size:13px}
+.aq .p{color:var(--muted);font-size:12px}
+.flag{font-size:10px;font-weight:700;border-radius:99px;padding:1px 8px}
+.flag.ok{background:#e4f3e9;color:#25724a}.flag.warn{background:#fbf0d9;color:#8a5d0d}.flag.sec{background:#b83a32;color:#fff}
+.secban{background:#fbe9e7;border:1px solid #e7b5b0;color:#8f2a23;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:12px}
+.chks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ck{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;background:#fff}
+.ck .i{flex:none;width:20px;height:20px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700}
+.ck.ok .i{background:var(--ok)}.ck.warn .i{background:#d99a2b}.ck.sec .i{background:var(--bad)}.ck.na .i{background:#c9bc9f}
+.ck.warn{border-color:#ecd3a0;background:#fffaf0}.ck.sec{border-color:#e7b5b0;background:#fdf3f2}
+.ck b{display:block;font-size:12px}.ck small{color:var(--muted)}
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.doc{aspect-ratio:4/3;border-radius:10px;background:repeating-linear-gradient(135deg,#d9d0bf 0 10px,#cfc5b2 10px 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#5c5444;text-align:center;cursor:pointer;filter:saturate(.8)}
+.doc b{font-size:20px}
+.phs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ph{position:relative;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(160deg,var(--ph1),var(--ph2));display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-family:'Noto Serif';font-size:22px;border:2px solid transparent}
+.ph.w{aspect-ratio:16/9;grid-column:span 2}
+.ph.no{border-color:var(--bad);opacity:.55}
+.ph .pb{position:absolute;bottom:4px;left:4px;right:4px;display:flex;gap:4px}
+.ph .pb span{flex:1;text-align:center;font-size:11px;background:rgba(255,255,255,.92);border-radius:6px;cursor:pointer;color:var(--txt);font-family:Roboto;padding:2px 0}
+.ph .lb{position:absolute;top:4px;left:4px;font:700 9px Roboto;background:var(--black);color:var(--goldl);border-radius:99px;padding:1px 6px}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.diff div{border-radius:10px;padding:10px;border:1px solid var(--line)}
+.diff .old{background:#fdf3f2;text-decoration:line-through;color:#8f6a64}.diff .new{background:#eef8f1}
+.dec{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);margin:14px -16px -16px;padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-radius:0 0 14px 14px}
+.sec-h{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:16px 0 8px;font-weight:700}
+@media (max-width:1000px){.ap-wrap{grid-template-columns:1fr}.chks{grid-template-columns:1fr}.docs{grid-template-columns:repeat(2,1fr)}}
 /* atendimento IA */
 .aiw{display:grid;grid-template-columns:290px 1fr 320px;gap:14px}
 .aiw .panel{margin:0;height:640px;display:flex;flex-direction:column}
@@ -433,6 +465,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <button data-s="loc">7 · Admin: Localidades</button>
   <button data-s="ensaios">8 · Admin: Ensaios</button>
   <button data-s="pagamentos">9 · Admin: Pagamentos</button>
+  <button data-s="aprov">10 · Admin: Aprovações</button>
   <span class="tag">Esboço v0.4 · cores do site atual · fotos substituídas por placeholders</span>
 </div>
 
@@ -601,7 +634,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
           <p class="muted" style="font-size:11px;margin-top:8px">A ordem é calculada pelo horário (blocos de 2h), igual para todos os visitantes e para o Google. Nova anunciante entra no fim da fila do plano dela.</p>
         </div>
         <div class="panel">
-          <h3>Fila de aprovação <a class="gold" href="#">ver todas →</a></h3>
+          <h3>Fila de aprovação <a class="gold" style="cursor:pointer" onclick="show('aprov')">ver todas →</a></h3>
           <table class="t">
             <tr><th>Criadora</th><th>Cidade</th><th>Etapa</th><th>Documento</th><th>Plano</th><th></th></tr>
             <tr><td>Luna M.</td><td>Curitiba</td><td>Fotos</td><td><span class="st ok">Válido</span></td><td class="pn1"></td><td><a class="gold" href="#">Revisar</a></td></tr>
@@ -818,6 +851,30 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 </div>
 </section>
 
+<!-- ================= 10. APROVAÇÕES ================= -->
+<section class="screen" id="aprov">
+<div class="admin">
+  <aside class="side" data-on="apr"></aside>
+  <main class="main">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><h1>Aprovações</h1><div class="muted">Nada vai ao ar sem revisão humana. O sistema confere tudo antes e destaca só o que precisa do seu olhar.</div></div>
+      <div class="seg" id="apT" style="margin-left:auto"><span class="on" data-t="">Todos</span><span data-t="cad">Novos cadastros</span><span data-t="alt">Alterações de perfil</span><span data-t="fot">Fotos novas</span></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Na fila</span><b id="apK1">–</b><span>mais antigo: 5h</span></div>
+      <div class="kpi"><span>Aprovados hoje</span><b id="apK2">6</b><em>tempo médio: 9 min</em></div>
+      <div class="kpi"><span>Aguardando correção</span><b id="apK3">2</b><span>a IA avisou a criadora</span></div>
+      <div class="kpi"><span>Tudo certo, só aprovar</span><b id="apK4">–</b><span>verificação 100% ✓</span></div>
+      <div class="kpi"><span>Alertas de segurança</span><b id="apK5" style="color:var(--bad)">–</b><span>revisar primeiro</span></div>
+    </div>
+    <div class="ap-wrap">
+      <div class="panel ap-q"><h3>Fila <span class="muted" style="font-weight:400;font-size:11px">🚩 primeiro, depois por tempo de espera</span></h3><div id="apList"></div></div>
+      <div class="panel ap-w" id="apW"></div>
+    </div>
+  </main>
+</div>
+</section>
+
 <!-- ================= 6. ATENDIMENTO COM IA ================= -->
 <section class="screen" id="atend">
 <div class="admin">
@@ -999,7 +1056,7 @@ function renderPlans(k){
 document.querySelectorAll(".toggle span").forEach(s=>s.onclick=()=>{document.querySelectorAll(".toggle span").forEach(x=>x.classList.remove("on"));s.classList.add("on");renderPlans(s.dataset.p)});
 
 /* ===== Sidebar compartilhada do admin ===== */
-const SIDE=[["OPERAÇÃO",[["geral","Visão geral","admin"],["","Aprovações",0,7],["","Criadoras"],["","Anúncios"],["","Planos & rodízio"]]],
+const SIDE=[["OPERAÇÃO",[["geral","Visão geral","admin"],["apr","Aprovações","aprov",7],["","Criadoras"],["","Anúncios"],["","Planos & rodízio"]]],
  ["ESTRUTURA DO SITE",[["loc","Localidades","loc"],["","Categorias & filtros"]]],
  ["FINANCEIRO",[["pag","Pagamentos","pagamentos",3],["","Assinaturas & renovações"],["","Cupons"]]],
  ["RELACIONAMENTO",[["atend","Atendimento IA","atend",5],["ens","Agenda de ensaios","ensaios",2],["","Denúncias",0,1]]],
@@ -1162,6 +1219,58 @@ function rcView(){const W=WEEKS[1];const days=W.it.map((l,i)=>[l,i]).filter(([l]
   cDays.innerHTML=days.map(([,i])=>`<span class="${i===cdSel?'on':''}" onclick="cdSel=${i};rcView()">${W.days[i][0]}<br><b>${W.days[i][1]}/12</b></span>`).join("")||'<span class="muted">Sem horários abertos</span>';
   cSlots.innerHTML=cdSel===null?'':W.it[cdSel].filter(x=>!x.n).sort((a,b)=>tm(a.t)-tm(b.t)).map(x=>`<span onclick="this.parentNode.querySelectorAll('span').forEach(s=>s.classList.remove('on'));this.classList.add('on')">${x.t} – ${fm(tm(x.t)+DUR*60)}</span>`).join("");}
 renderCal();
+
+/* ===== Aprovações ===== */
+const C_=(s,l,d)=>({s,l,d});
+const APQ=[
+ {id:1,n:"Paola S.",tipo:"cad",plan:"Signature mensal",bairro:"Centro",idade:23,wait:"40 min",pay:"Pago (por terceiro)",flag:"sec",
+  sec:"Telefone já usado em 2 outros cadastros, pagamento feito por CPF diferente e os 3 cadastros vieram do mesmo aparelho. Pode indicar alguém anunciando por outras pessoas.",
+  checks:[C_("ok","Maior de 18 anos","23 anos pela data do documento"),C_("ok","CPF válido","situação regular"),C_("ok","Nome igual ao documento",""),C_("ok","Selfie confere com o documento","semelhança 94%"),C_("ok","Prova de vida","vídeo ok"),C_("sec","Telefone único","usado em outros 2 perfis"),C_("sec","Pagador é a própria criadora","CPF do pagador é outro"),C_("sec","Aparelho único","3 cadastros do mesmo aparelho"),C_("ok","Fotos originais","sem marca de outros sites"),C_("ok","Texto sem termos proibidos","")],fotos:6},
+ {id:2,n:"Bianca R.",tipo:"cad",plan:"Signature mensal",bairro:"Batel",idade:24,wait:"5h",pay:"Aguardando aprovação",flag:"warn",
+  checks:[C_("ok","Maior de 18 anos","24 anos"),C_("ok","CPF válido",""),C_("ok","Nome igual ao documento",""),C_("warn","Selfie confere com o documento","selfie desfocada, não deu para comparar: confira manualmente"),C_("ok","Prova de vida","vídeo ok"),C_("ok","Telefone único",""),C_("na","Pagador é a própria criadora","ainda não pagou"),C_("ok","Aparelho único",""),C_("ok","Fotos originais",""),C_("ok","Texto sem termos proibidos","")],fotos:6},
+ {id:3,n:"Kiara L.",tipo:"cad",plan:"Essential mensal",bairro:"Água Verde",idade:27,wait:"3h",pay:"Aguardando aprovação",flag:"warn",
+  checks:[C_("ok","Maior de 18 anos","27 anos"),C_("ok","CPF válido",""),C_("warn","Nome igual ao documento","cadastro: Kiara Lopes · documento: Kiara Lopes Ferreira"),C_("ok","Selfie confere com o documento","semelhança 91%"),C_("ok","Prova de vida",""),C_("ok","Telefone único",""),C_("na","Pagador é a própria criadora","ainda não pagou"),C_("ok","Aparelho único",""),C_("ok","Fotos originais",""),C_("warn","Texto sem termos proibidos","1 termo a revisar na descrição")],fotos:5},
+ {id:4,n:"Sofia T.",tipo:"cad",plan:"Select mensal",bairro:"Portão",idade:26,wait:"1h",pay:"Pago",flag:"ok",
+  checks:[C_("ok","Maior de 18 anos","26 anos"),C_("ok","CPF válido",""),C_("ok","Nome igual ao documento",""),C_("ok","Selfie confere com o documento","semelhança 96%"),C_("ok","Prova de vida",""),C_("ok","Telefone único",""),C_("ok","Pagador é a própria criadora",""),C_("ok","Aparelho único",""),C_("ok","Fotos originais",""),C_("ok","Texto sem termos proibidos","")],fotos:6},
+ {id:5,n:"Alice",tipo:"alt",plan:"Select mensal",bairro:"Cabral",idade:25,wait:"2h",pay:"Pago",flag:"ok",alt:[["Descrição","Atendo no Cabral, ambiente discreto.","Atendo no Cabral e no Juvevê, ambiente discreto e climatizado."],["Valor 1h","R$ 300","R$ 350"]]},
+ {id:6,n:"Luna M.",tipo:"fot",plan:"Prestige mensal",bairro:"Bigorrilho",idade:28,wait:"30 min",pay:"Pago",flag:"ok",fotos:8,ensaio:1},
+ {id:7,n:"Helena",tipo:"fot",plan:"Essential mensal",bairro:"Cabral",idade:23,wait:"4h",pay:"Pago",flag:"warn",fotos:3,obs:"1 foto parece ter marca d'água de outro site"}];
+let apT="",apSel=1,apDone=6,apCorr=2;const apNo={};
+const TIPO={cad:"Novo cadastro",alt:"Alteração de perfil",fot:"Fotos novas"};
+function renderAp(){
+  const ord={sec:0,warn:1,ok:2},Q=APQ.filter(x=>!x.out).sort((a,b)=>ord[a.flag]-ord[b.flag]);
+  apK1.textContent=Q.length;apK2.textContent=apDone;apK3.textContent=apCorr;apK4.textContent=Q.filter(x=>x.flag==="ok").length;apK5.textContent=Q.filter(x=>x.flag==="sec").length;
+  const L=Q.filter(x=>!apT||x.tipo===apT);
+  if(!L.some(x=>x.id===apSel))apSel=L.length?L[0].id:null;
+  apList.innerHTML=L.map(x=>`<div class="aq ${x.id===apSel?'on':''}" onclick="apSel=${x.id};renderAp()"><div class="h"><span>${x.n}</span><span class="flag ${x.flag}">${x.flag==='sec'?'🚩 alerta':x.flag==='warn'?'⚠ revisar':'✓ tudo ok'}</span></div><div class="p">${TIPO[x.tipo]} · ${x.plan}</div><div class="p">${x.bairro} · espera ${x.wait}</div></div>`).join("")||'<div class="muted" style="padding:10px">Fila vazia. 🎉</div>';
+  const x=APQ.find(y=>y.id===apSel);
+  if(!x||x.out){apW.innerHTML='<div class="muted" style="padding:30px;text-align:center">Nada para revisar aqui. 🎉</div>';return;}
+  const no=apNo[x.id]||(apNo[x.id]=new Set());
+  let h=`<div style="display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap"><div><div class="serif gold" style="font-size:26px">${x.n}</div><div class="muted" style="font-size:12px">${TIPO[x.tipo]} · ${x.plan} · ${x.bairro}, Curitiba · ${x.idade} anos</div></div>
+    <div style="margin-left:auto;text-align:right;font-size:12px"><span class="st ${/^Pago$/.test(x.pay)?'ok':x.flag==='sec'?'bd':'wa'}">${x.pay}</span><div class="muted" style="margin-top:4px">na fila há ${x.wait}</div></div></div>`;
+  if(x.flag==="sec")h+=`<div class="secban" style="margin-top:12px">🚩 <b>Alerta de segurança.</b> ${x.sec}<br><span style="font-size:12px">Recomendação: <b>não aprovar</b>. Bloqueie e registre; o pagamento é estornado automaticamente.</span></div>`;
+  if(x.checks){h+=`<div class="sec-h">Verificação automática</div><div class="chks">${x.checks.map(c=>`<div class="ck ${c.s}"><span class="i">${c.s==='ok'?'✓':c.s==='na'?'–':'!'}</span><div><b>${c.l}</b><small>${c.d||(c.s==='ok'?'ok':'')}</small></div></div>`).join("")}</div>`;
+    h+=`<div class="sec-h">Documentos <span style="text-transform:none;letter-spacing:0;font-weight:400">· visíveis só para Admin · cada abertura fica registrada (LGPD)</span></div><div class="docs"><div class="doc" onclick="alert('Abre em tela cheia com zoom. Acesso registrado: Você (admin), agora.')"><b>🪪</b>Documento · frente</div><div class="doc"><b>🪪</b>Documento · verso</div><div class="doc"><b>🤳</b>Selfie com documento</div><div class="doc"><b>▶</b>Vídeo de prova de vida</div></div>`;}
+  if(x.alt){h+=`<div class="sec-h">O que mudou</div>`+x.alt.map(([c,a,b])=>`<div style="font-size:12px;font-weight:700;margin:8px 0 4px">${c}</div><div class="diff"><div class="old">${a}</div><div class="new">${b}</div></div>`).join("");}
+  if(x.fotos){h+=`<div class="sec-h">${x.ensaio?'Fotos do ensaio VERSSARY':'Fotos e capas'} <span style="text-transform:none;letter-spacing:0;font-weight:400">· toque ✕ para recusar uma foto</span></div>${x.obs?`<div class="alert" style="margin:0 0 8px">⚠ ${x.obs}</div>`:''}<div class="phs">`;
+    const tot=x.fotos;h+=`<div class="ph ${no.has(0)?'no':''}"><span class="lb">CAPA 9:16</span>V<div class="pb"><span onclick="apPh(${x.id},0)">${no.has(0)?'↺':'✕'}</span></div></div><div class="ph w ${no.has(1)?'no':''}"><span class="lb">CAPA 16:9</span>V<div class="pb"><span onclick="apPh(${x.id},1)">${no.has(1)?'↺':'✕'}</span></div></div>`;
+    for(let i=2;i<tot;i++)h+=`<div class="ph ${no.has(i)?'no':''}">V<div class="pb"><span onclick="apPh(${x.id},${i})">${no.has(i)?'↺':'✕'}</span></div></div>`;h+='</div>';}
+  if(x.tipo==="cad")h+=`<div class="sec-h">Prévia do anúncio</div><div class="kv" style="grid-template-columns:repeat(4,1fr);margin-top:0"><div><b>Nome artístico</b>${x.n.split(" ")[0]}</div><div><b>Bairro</b>${x.bairro}</div><div><b>A partir de</b>R$ 300/h</div><div><b>Atende</b>Local próprio</div></div>`;
+  const nNo=no.size,canPub=/^Pago$/.test(x.pay);
+  h+=`<div class="dec">`+(x.flag==="sec"
+     ?`<button class="btn" style="background:var(--bad);color:#fff;border-color:var(--bad)" onclick="apDec(${x.id},'block')">⛔ Bloquear e registrar</button><button class="btn" onclick="apDec(${x.id},'corr')">Pedir mais informações</button><span class="muted" style="font-size:11px;margin-left:auto">Aprovar fica desativado enquanto houver alerta 🚩</span>`
+     :`<button class="btn solid" onclick="apDec(${x.id},'ok')">✓ ${x.tipo==='cad'?(canPub?'Aprovar e publicar':'Aprovar · vai ao ar quando pagar'):x.tipo==='alt'?'Aprovar alteração':'Aprovar fotos'}${nNo?` (sem ${nNo} foto${nNo>1?'s':''})`:''}</button><button class="btn" onclick="apDec(${x.id},'corr')">✎ Pedir correção</button><button class="btn" style="color:var(--bad)" onclick="apDec(${x.id},'rej')">Reprovar</button><span class="muted" style="font-size:11px;margin-left:auto">${x.flag==='ok'?'✓ Verificação 100%: pode aprovar direto':'⚠ Revise os pontos em amarelo'}</span>`)+`</div>`;
+  apW.innerHTML=h;
+}
+function apPh(id,i){const s=apNo[id];s.has(i)?s.delete(i):s.add(i);renderAp();}
+function apDec(id,d){const x=APQ.find(y=>y.id===id);
+  if(d==="corr"){const r=prompt("Motivo da correção (a IA envia para a criadora com instruções):\n1) Selfie ilegível\n2) Nome diferente do documento\n3) Foto fora do padrão\n4) Termo proibido no texto\n\nDigite o número ou escreva:","1");if(r===null)return;apCorr++;}
+  if(d==="rej"&&!confirm("Reprovar e estornar o pagamento, se houver?"))return;
+  if(d==="block"&&!confirm("Bloquear cadastro, telefone, aparelho e CPF do pagador, e registrar o caso?"))return;
+  if(d==="ok")apDone++;
+  x.out=d;renderAp();}
+document.querySelectorAll("#apT span").forEach(t=>t.onclick=()=>{document.querySelectorAll("#apT span").forEach(y=>y.classList.remove("on"));t.classList.add("on");apT=t.dataset.t;renderAp();});
+renderAp();
 
 /* ===== Atendimento com IA ===== */
 const M=(w,t,h)=>({w,t,h});
