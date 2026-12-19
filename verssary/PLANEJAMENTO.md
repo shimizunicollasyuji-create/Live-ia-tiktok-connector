@@ -247,6 +247,15 @@ Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programa
 - **Link pronto**: `verssary.com.br/anunciar?cupom=CODIGO` abre o cadastro com o cupom aplicado.
 - **Últimos usos** ligados aos Pagamentos (valor original, valor pago, data). Cupons não acumulam. Código duplicado é bloqueado. Histórico de alterações.
 
+### 4.10 Denúncias
+
+- **Fila por gravidade** (Crítica, Alta, Média, Baixa) com filtros Abertas / Resolvidas / Todas: motivo, anúncio, origem (visitante anônimo, criadora, e-mail), quando e status. Denúncias iguais no mesmo anúncio viram um caso só.
+- **Detalhe do caso**: anúncio afetado (atalhos para Anúncios e Criadoras), relato com identidade protegida, prints anexados, checagens automáticas (documento, selfie, fotos do ensaio oficial, busca reversa, troca de WhatsApp, denúncias anteriores).
+- **Casos críticos** (possível menor de idade, exploração ou terceiro no controle): o anúncio é suspenso na hora, o Admin é avisado e há um procedimento obrigatório. Ele inclui revisar documento e selfie, pedir selfie ao vivo com código do dia, guardar todos os registros sem apagar e, havendo indício real, comunicar às autoridades (SaferNet Brasil, Disque 100, Polícia Federal).
+- **Decisão**: improcedente, pedir correção (48h), nova verificação, manter suspenso ou banir (bloqueia documento e telefone). Há uma sugestão automática por tipo de caso, nota interna, aviso à criadora pelo atendimento sem revelar quem denunciou, e histórico com responsável e horário.
+- **Regras automáticas**: suspensão imediata em casos críticos (sempre ligada), 3 denúncias de golpe em 24h suspendem o anúncio, troca de WhatsApp com denúncia sobe a prioridade, busca reversa de fotos, agrupamento e proteção contra denúncia em massa (limite por aparelho e captcha).
+- **No site**: botão "Denunciar anúncio" em todo perfil e link no rodapé, com lista de motivos.
+
 ## 5. Cadastro e verificação (obrigatório, não opcional)
 
 Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova de vida) → Perfil → Fotos → Plano e pagamento → Revisão manual → Publicado.

@@ -303,6 +303,19 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 .cdays span,.cslots span{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;text-align:center}
 .cdays span.on,.cslots span.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 @media (max-width:900px){.cal-wrap{grid-template-columns:1fr}}
+/* denúncias */
+#dnT tbody tr{cursor:pointer}#dnT tr.on td{background:var(--cream)}
+.sev{font-size:10px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap;letter-spacing:.3px}
+.sev.c{background:#a2332b;color:#fff}.sev.a{background:#f6dcc4;color:#8a3d0d}.sev.m{background:#fbf0d9;color:#8a5d0d}.sev.b{background:#eee9dd;color:#6b6352}
+.relato{background:var(--bg);border-left:3px solid var(--line2);border-radius:0 10px 10px 0;padding:10px 12px;font-size:13px;margin-top:10px}
+.relato small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.ev{display:flex;gap:6px;margin-top:8px}.ev i{width:54px;height:70px;border-radius:8px;background:linear-gradient(160deg,#ddd5c4,#bfb39a);display:flex;align-items:flex-end;justify-content:center;font:10px Roboto;color:#fff;font-style:normal;padding-bottom:4px}
+.chk{font-size:12px;margin-top:4px;display:flex;flex-direction:column;gap:5px}
+.chk div{display:flex;gap:8px;align-items:flex-start}.chk b{flex:none;width:16px;text-align:center}
+.crit{background:#fbeceb;border:1px solid #efc4c0;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:12px}
+.crit h4{font-size:13px;color:#a2332b;margin-bottom:6px}
+.crit label{display:flex;gap:7px;align-items:flex-start;padding:3px 0}
+.dn-ad{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:10px;font-size:13px}
 /* cupons */
 #cpT tbody tr{cursor:pointer}#cpT tr.on td{background:var(--cream)}
 .code{font:700 13px ui-monospace,Menlo,monospace;letter-spacing:.5px;background:var(--cream);border:1px dashed var(--line2);border-radius:6px;padding:2px 7px;color:var(--gold)}
@@ -538,6 +551,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <button data-s="anuncios">12 · Admin: Anúncios</button>
   <button data-s="planosadm">13 · Admin: Planos & rodízio</button>
   <button data-s="cupons">14 · Admin: Cupons</button>
+  <button data-s="denuncias">15 · Admin: Denúncias</button>
   <span class="tag">Esboço v0.4 · cores do site atual · fotos substituídas por placeholders</span>
 </div>
 
@@ -1006,6 +1020,36 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 </div>
 </section>
 
+<!-- ================= 15. DENÚNCIAS ================= -->
+<section class="screen" id="denuncias">
+<div class="admin">
+  <aside class="side" data-on="den"></aside>
+  <main class="main">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><h1>Denúncias</h1><div class="muted">Relatos de visitantes e de criadoras sobre anúncios. Mais graves primeiro; a identidade de quem denuncia nunca é mostrada à criadora.</div></div>
+      <div class="seg" id="dnF" style="margin-left:auto"><span class="on" data-f="ab">Abertas</span><span data-f="res">Resolvidas</span><span data-f="">Todas</span></div>
+    </div>
+    <div class="kpis" id="dnK"></div>
+    <div class="cr-wrap" style="grid-template-columns:1.1fr 1fr">
+      <div>
+        <div class="panel" style="overflow:auto"><table class="t" id="dnT"></table></div>
+        <div class="panel">
+          <h3>Regras automáticas</h3>
+          <div class="sw"><div><b>Possível menor de idade ou exploração</b><small>suspende o anúncio na hora e avisa o Admin por WhatsApp e e-mail (sempre ligado)</small></div><input type="checkbox" checked disabled></div>
+          <div class="sw"><div><b>3 denúncias de golpe em 24h</b><small>suspende o anúncio até alguém revisar</small></div><input type="checkbox" checked></div>
+          <div class="sw"><div><b>WhatsApp do anúncio trocado + denúncia</b><small>sobe a prioridade para Alta</small></div><input type="checkbox" checked></div>
+          <div class="sw"><div><b>Busca reversa nas fotos denunciadas</b><small>procura as fotos em outros sites e compara com as do ensaio oficial</small></div><input type="checkbox" checked></div>
+          <div class="sw"><div><b>Agrupar denúncias iguais</b><small>várias denúncias do mesmo motivo no mesmo anúncio viram um caso só</small></div><input type="checkbox" checked></div>
+          <div class="sw"><div><b>Proteção contra abuso</b><small>limite de denúncias por aparelho e captcha; concorrente denunciando em massa é ignorado</small></div><input type="checkbox" checked></div>
+          <p class="muted" style="font-size:11px;margin-top:8px">No site: botão “Denunciar anúncio” em todo perfil e link no rodapé. Motivos: possível menor de idade · exploração ou terceiro no controle · golpe ou cobrança antecipada · fotos de outra pessoa · uso das minhas fotos · dados errados · anúncio duplicado · outro.</p>
+        </div>
+      </div>
+      <div class="panel" style="margin:0" id="dnE"></div>
+    </div>
+  </main>
+</div>
+</section>
+
 <!-- ================= 11. CRIADORAS ================= -->
 <section class="screen" id="criadoras">
 <div class="admin">
@@ -1241,7 +1285,7 @@ document.querySelectorAll(".toggle span").forEach(s=>s.onclick=()=>{document.que
 const SIDE=[["OPERAÇÃO",[["geral","Visão geral","admin"],["apr","Aprovações","aprov",7],["cri","Criadoras","criadoras"],["anu","Anúncios","anuncios"],["pla","Planos & rodízio","planosadm"]]],
  ["ESTRUTURA DO SITE",[["loc","Localidades","loc"],["","Categorias & filtros"]]],
  ["FINANCEIRO",[["pag","Pagamentos","pagamentos",3],["","Assinaturas & renovações"],["cup","Cupons","cupons"]]],
- ["RELACIONAMENTO",[["atend","Atendimento IA","atend",5],["ens","Agenda de ensaios","ensaios",2],["","Denúncias",0,1]]],
+ ["RELACIONAMENTO",[["atend","Atendimento IA","atend",5],["ens","Agenda de ensaios","ensaios",2],["den","Denúncias","denuncias",7]]],
  ["CRESCIMENTO",[["","SEO & páginas"],["","Relatórios"],["","Usuários & permissões"],["","Configurações"]]]];
 function buildSide(el,role){const on=el.dataset.on;
   if(role==="equipe"){el.innerHTML='<div class="brand"><img src="assets/icone-v.png" alt=""><b class="serif" style="color:var(--goldl)">Equipe</b></div><div class="grp">AGENDAMENTO</div><a class="on">Agenda de ensaios</a><a>Meu perfil</a><a>Sair</a>';return;}
@@ -1656,6 +1700,56 @@ function renderRz(){
   rzCd.textContent=fm(rzLeft());}
 setInterval(()=>{if(document.getElementById("planosadm").classList.contains("on")){rzCd.textContent=fm(rzLeft());}},30000);
 
+/* ===== Denúncias ===== */
+const SEV={c:"CRÍTICA",a:"ALTA",m:"MÉDIA",b:"BAIXA"};
+const DN=[
+ {id:"DN-311",sev:"c",mot:"Possível menor de idade",ad:"Mia",pl:"Signature",org:"Visitante anônimo",n:2,q:"há 12 min",st:"ab",auto:1,txt:"Ela parece muito nova nas fotos. Achei melhor avisar.",ev:0,
+  chk:[["ok","Documento verificado em 02/12: maior de idade (válido)"],["ok","Selfie com documento bate com o rosto: 97%"],["ok","Fotos do anúncio são do ensaio oficial de 05/12"],["wa","Anúncio suspenso automaticamente até a revisão"]],sug:"nova"},
+ {id:"DN-309",sev:"a",mot:"Golpe: pediu Pix adiantado e sumiu",ad:"Kiara",pl:"Essential",org:"Visitante anônimo",n:3,q:"há 1h",st:"ab",auto:1,txt:"Mandei R$ 100 de sinal pelo Pix que ela pediu e me bloqueou. Número do anúncio.",ev:2,
+  chk:[["bd","O WhatsApp do anúncio foi trocado há 2 dias"],["bd","3 denúncias iguais em 24h (regra automática: suspenso)"],["wa","A criadora não respondeu ao atendimento desde a troca"],["ok","Número novo não aparece em outros anúncios"]],sug:"sus"},
+ {id:"DN-308",sev:"a",mot:"Fotos não são dela",ad:"Lara",pl:"Prestige",org:"Visitante anônimo",n:1,q:"há 3h",st:"ab",txt:"Encontrei essas mesmas fotos em outro site com outro nome.",ev:1,
+  chk:[["ok","6 de 8 fotos são do ensaio oficial VERSSARY"],["wa","Busca reversa: 2 fotos aparecem em outro site (dez/2025)"],["ok","Selfie com documento bate com o rosto: 95%"]],sug:"cor"},
+ {id:"DN-306",sev:"a",mot:"Uso das minhas fotos sem autorização",ad:"Helena",pl:"Essential",org:"E-mail · pessoa das fotos",n:1,q:"ontem 21:40",st:"ab",txt:"Sou eu nessas fotos e não autorizei. Peço a remoção. Envio documento para comprovar.",ev:3,
+  chk:[["wa","Quem denuncia enviou documento: confira se é a pessoa das fotos"],["bd","Fotos não são do ensaio oficial (enviadas pela anunciante)"],["wa","Selfie da anunciante: semelhança baixa com as fotos (61%)"]],sug:"sus"},
+ {id:"DN-304",sev:"m",mot:"Preço diferente do anúncio",ad:"Bianca R.",pl:"Signature",org:"Visitante anônimo",n:1,q:"ontem 18:02",st:"ab",txt:"No anúncio está R$ 300 e ela cobrou R$ 400.",ev:0,chk:[["ok","Sem denúncias anteriores"],["ok","Preço do anúncio editado há 40 dias"]],sug:"cor"},
+ {id:"DN-302",sev:"m",mot:"Bairro errado",ad:"Nina",pl:"Prestige",org:"Visitante anônimo",n:2,q:"17/12",st:"ab",txt:"Anúncio diz Batel mas o endereço é no Pinheirinho.",ev:0,chk:[["wa","2 denúncias com o mesmo motivo"],["ok","Bairro escolhido no cadastro: Batel"]],sug:"cor"},
+ {id:"DN-299",sev:"b",mot:"Anúncio duplicado",ad:"Alice",pl:"Select",org:"Criadora",n:1,q:"16/12",st:"ab",txt:"Tem outro perfil com as mesmas fotos que as minhas.",ev:2,chk:[["wa","Mesmo telefone em 2 cadastros"]],sug:"cor"},
+ {id:"DN-290",sev:"a",mot:"Golpe: pediu Pix adiantado",ad:"Mel",pl:"Essential",org:"Visitante anônimo",n:4,q:"10/12",st:"res",txt:"Pediu sinal e sumiu.",ev:2,chk:[["bd","4 denúncias iguais"]],res:"Banida · documento e telefone bloqueados"},
+ {id:"DN-284",sev:"a",mot:"Fotos não são dela",ad:"Angel",pl:"Signature",org:"Visitante anônimo",n:1,q:"06/12",st:"res",txt:"Fotos parecem falsas.",ev:0,chk:[["ok","Todas as fotos são do ensaio oficial"]],res:"Improcedente · arquivada"}];
+const DOUT=[["arq","Improcedente · arquivar"],["cor","Pedir correção"],["nova","Nova verificação"],["sus","Manter suspenso"],["ban","Banir"]];
+let dnF="ab",dnSel=0,dnOut={};
+function renderDn(){
+  const ab=DN.filter(d=>d.st==="ab");
+  dnK.innerHTML=[["Abertas",ab.length,`${ab.reduce((a,d)=>a+d.n,0)} denúncias agrupadas`],["Críticas",ab.filter(d=>d.sev==="c").length,"meta: resposta em até 1h"],["Tempo médio de resposta","3h40","▼ 1h vs nov"],["Resolvidas em dezembro",14,"9 improcedentes"],["Suspensos por denúncia",ab.filter(d=>d.auto).length,"aguardando revisão"]].map(([l,v,x],i)=>`<div class="kpi"><span>${l}</span><b ${i===1&&v?'style="color:#a2332b"':''}>${v}</b><span>${x}</span></div>`).join("");
+  const o="camb",L=DN.map((d,i)=>[d,i]).filter(([d])=>!dnF||d.st===dnF).sort((x,y)=>o.indexOf(x[0].sev)-o.indexOf(y[0].sev));
+  if(L.length&&!L.some(([d,i])=>i===dnSel))dnSel=L[0][1];
+  dnT.innerHTML=`<thead><tr><th>Gravidade</th><th>Motivo</th><th>Anúncio</th><th>Origem</th><th>Quando</th><th>Status</th></tr></thead><tbody>`+L.map(([d,i])=>`<tr class="${i===dnSel?'on':''}" onclick="dnSel=${i};renderDn()"><td><span class="sev ${d.sev}">${SEV[d.sev]}</span></td><td style="font-size:12px"><b>${d.mot}</b>${d.n>1?` <span class="muted">· ${d.n} denúncias</span>`:''}</td><td style="white-space:nowrap"><span class="thumb">${d.ad[0]}</span>${d.ad}</td><td style="font-size:12px">${d.org}</td><td style="font-size:12px;white-space:nowrap">${d.q}</td><td>${d.st==='res'?'<span class="st ok">Resolvida</span>':d.auto?'<span class="st bd">Suspenso</span>':'<span class="st wa">Aberta</span>'}</td></tr>`).join("")+(L.length?'':'<tr><td colspan="6" class="muted">Nenhuma denúncia.</td></tr>')+'</tbody>';
+  renderDnE();}
+function renderDnE(){const d=DN[dnSel];if(!d){dnE.innerHTML="";return;}const out=dnOut[d.id]||d.sug;
+  const ico={ok:'<b style="color:var(--ok)">✓</b>',wa:'<b style="color:#c08a1e">!</b>',bd:'<b style="color:var(--bad)">✕</b>'};
+  let h=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="sev ${d.sev}">${SEV[d.sev]}</span><span class="muted" style="font-size:12px">${d.id}</span>${d.st==='res'?'<span class="st ok" style="flex:none">Resolvida</span>':''}</div>
+  <div class="serif" style="font-size:21px;margin-top:6px">${d.mot}</div>
+  <div class="dn-ad"><span class="thumb">${d.ad[0]}</span><div><b>${d.ad}</b> <span class="pbadge ${d.pl==='Signature'?'sig':''}">${d.pl}</span><div class="muted" style="font-size:11px">${d.auto&&d.st==='ab'?'⛔ fora do ar desde a denúncia':d.st==='res'?'caso encerrado':'anúncio no ar'}</div></div><div style="margin-left:auto;display:flex;gap:6px"><button class="btn" style="padding:6px 12px;font-size:12px" onclick="show('anuncios')">Ver anúncio</button><button class="btn" style="padding:6px 12px;font-size:12px" onclick="show('criadoras')">Ver criadora</button></div></div>
+  <div class="relato">“${d.txt}”<small>${d.org} · ${d.q}${d.n>1?` · mais ${d.n-1} relato${d.n>2?'s':''} parecido${d.n>2?'s':''}`:''} · identidade protegida</small></div>
+  ${d.ev?`<div class="ev">${Array.from({length:d.ev},(_,i)=>`<i>print ${i+1}</i>`).join("")}</div>`:''}
+  <div class="fld" style="margin-top:12px"><label>Checagens automáticas</label><div class="chk">${d.chk.map(([k,t])=>`<div>${ico[k]}<span>${t}</span></div>`).join("")}</div></div>`;
+  if(d.sev==="c"&&d.st==="ab")h+=`<div class="crit"><h4>Procedimento obrigatório (só Admin vê)</h4>
+   <label><input type="checkbox" checked disabled> Anúncio suspenso automaticamente</label>
+   <label><input type="checkbox"> Revisar documento e selfie de novo (aba Aprovações)</label>
+   <label><input type="checkbox"> Pedir selfie ao vivo segurando um código do dia</label>
+   <label><input type="checkbox"> Guardar cadastro, conversas e registros de acesso: nada é apagado</label>
+   <label><input type="checkbox"> Havendo indício real, comunicar às autoridades (SaferNet Brasil, Disque 100, Polícia Federal)</label></div>`;
+  if(d.st==="res")h+=`<div class="sw" style="margin-top:12px"><div><b>Decisão</b><small>${d.res}</small></div></div>`;
+  else h+=`<div class="fld" style="margin-top:14px"><label>Decisão</label><div class="chipsel">${DOUT.map(([k,l])=>`<span class="${out===k?'on':''}" onclick="dnOut['${d.id}']='${k}';renderDnE()">${l}${k===d.sug?' · sugerida':''}</span>`).join("")}</div></div>
+   <div class="muted" style="font-size:12px;margin-top:8px">${{arq:"O caso é arquivado e o anúncio volta ou continua no ar.",cor:"A criadora recebe pelo atendimento o que precisa corrigir e tem 48h; sem correção, o anúncio é pausado.",nova:"O anúncio fica fora do ar até ela enviar nova selfie com documento; vai para Aprovações.",sus:"O anúncio fica fora do ar. Os dias pagos ficam guardados até a decisão final.",ban:"Banimento: o documento e o telefone ficam bloqueados para novos cadastros. Sem reembolso em caso de fraude."}[out]}</div>
+   <div class="fld" style="margin-top:10px"><label>Nota interna</label><textarea rows="2" placeholder="O que foi verificado e por quê"></textarea></div>
+   <label style="display:flex;gap:7px;font-size:13px;margin-top:8px"><input type="checkbox" checked> Avisar a criadora pelo atendimento, sem dizer quem denunciou</label>
+   <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><button class="btn solid" onclick="dnDo()">Registrar decisão</button><span class="muted" style="font-size:11px">Fica no histórico com seu nome, data e hora.</span></div>`;
+  h+=`<div class="fld" style="margin-top:14px"><label>Histórico</label><div class="tl" style="margin-top:4px"><div class="ok">Denúncia recebida<small>${d.q}</small></div>${d.auto?'<div class="bad">Anúncio suspenso pela regra automática<small>na hora</small></div>':''}${d.chk.length?'<div class="ok">Checagens automáticas feitas<small>+1 min</small></div>':''}${d.st==='res'?`<div class="ok">${d.res}<small>por Admin</small></div>`:'<div class="wait">Aguardando decisão</div>'}</div></div>`;
+  dnE.innerHTML=h;}
+function dnDo(){const d=DN[dnSel];const out=dnOut[d.id]||d.sug;d.st="res";d.res=DOUT.find(x=>x[0]===out)[1].replace(" · arquivar"," · arquivada");renderDn();}
+document.querySelectorAll("#dnF span").forEach(t=>t.onclick=()=>{document.querySelectorAll("#dnF span").forEach(y=>y.classList.remove("on"));t.classList.add("on");dnF=t.dataset.f;renderDn();});
+
 /* ===== Cupons ===== */
 const PLP=["Signature","Prestige","Select","Essential"];
 const CP=[
@@ -1764,7 +1858,7 @@ function show(id){
 document.querySelectorAll(".sketchbar button").forEach(b=>b.onclick=()=>show(b.dataset.s));
 addEventListener("resize",carousel);
 
-render();renderPlans("m");renderPl();renderCp();tick();setInterval(tick,1000);resetAuto();
+render();renderPlans("m");renderPl();renderCp();renderDn();tick();setInterval(tick,1000);resetAuto();
 </script>
 </body>
 </html>
