@@ -1,27 +1,45 @@
-# VERSSARY — Planejamento do novo site (v0.1)
+# VERSSARY — Planejamento do novo site (v0.2)
 
 > Esboço visual: `verssary/esboco-visual.html` (abra no navegador; 6 telas na barra superior).
 
 ---
 
-## 1. Nomes dos planos
+## 1. Nomes dos planos (v0.2)
 
-Inspirados nas cores da marca (ouro, vinho, preto), em ordem de posição:
+Usado no esboço: **tema "Passarela"**, que conversa com o ensaio fotográfico de brinde.
 
-| Posição no site | Nome proposto | Mensal (30 dias) | Semanal (7 dias) |
+| Posição no site | Nome | Mensal (30 dias) | Semanal (7 dias) |
 |---|---|---|---|
-| Pódium Topo (+ Top 1) | 👑 **Coroa** | R$ 499 | R$ 199 (*Coroa 7*) |
-| Top 1 | 💎 **Diamante** | R$ 299 | R$ 99 (*Diamante 7*) |
-| Top 2 | ♦ **Rubi** | R$ 199 | — |
-| Top 3 | ◆ **Ônix** | R$ 149 | — |
+| Pódium (carrossel no topo) + Top 1 | **Capa** | R$ 499 | R$ 199 (*Capa 7*) |
+| Top 1 | **Editorial** | R$ 299 | R$ 99 (*Editorial 7*) |
+| Top 2 | **Vitrine** | R$ 199 | — |
+| Top 3 | **Destaque** | R$ 149 | — |
 
-Bônus para qualquer plano: **1 ensaio fotográfico** (agenda pelo painel).
+Bônus para qualquer plano: **1 ensaio fotográfico**.
 
-Outros conjuntos de nomes, se preferir:
-- **Realeza:** Imperatriz · Rainha · Duquesa · Condessa
-- **Joias:** Coroa · Diamante · Rubi · Ônix *(recomendado: curto, fácil de falar no WhatsApp, combina com o vinho dos cards)*
-- **Grife:** Signature · Prestige · Select · Essential
-- **Gala:** Black Gold · Gold · Velvet · Noir
+Outras opções (topo → base):
+- **Hotelaria de luxo:** Penthouse · Suíte Master · Suíte · Lounge
+- **Francês:** Haute · Élite · Privé · Select
+- **Tapete vermelho:** Red Carpet · Spotlight · Backstage · Lounge
+- **Perfumaria:** Absolu · Intense · Essence · Eau
+
+No painel, os nomes ficam editáveis: dá para trocar depois sem mexer no código.
+
+---
+
+## 1.1 Rodízio "escada rolante" (a cada 2 horas)
+
+- Vale para **todos os planos**. O plano nunca muda de lugar na página; só gira a ordem das anunciantes **dentro** dele.
+- A cada 2h, a 1ª posição vai para o fim da fila e todas sobem uma posição: `[A,B,C,D] → [B,C,D,A] → [C,D,A,B] ...`
+- **Como calcular:** `bloco = floor(horário atual / 2h)` e `deslocamento = bloco mod nº de anúncios do plano`. Todos os visitantes, e o Google, veem a mesma ordem durante o mesmo bloco de 2h. Isso não atrapalha o SEO e permite deixar a página em cache, renovada a cada 2h.
+- Uma anunciante nova entra no **fim da fila** do plano dela. Quando um anúncio vence, ele sai e a fila continua.
+- No Pódium (carrossel), o 1º da fila é o primeiro slide. O carrossel também passa sozinho a cada 5s.
+- No painel: tela "Planos & rodízio" com a ordem atual e a próxima, uma contagem regressiva e a opção de fixar uma posição manualmente em casos especiais.
+- Argumento de venda: "todas passam pelo 1º lugar várias vezes por dia". Por exemplo, com 9 anúncios na Capa, cada uma fica 2h em 1º lugar a cada 18h.
+
+## 1.2 Identidade visual
+
+Cores do site atual: fundo creme (`#faf7f0` / `#f3eee2`), topo e rodapé pretos (`#0b0b0b`), dourado bronze nos títulos e destaques (`#8f6a1c`, `#d8b25a` sobre o preto), títulos com serifa (Noto Serif) e textos em Roboto. Cards brancos com a foto em cima e o nome em dourado com serifa embaixo.
 
 ---
 
@@ -30,7 +48,7 @@ Outros conjuntos de nomes, se preferir:
 Padrões dos sites de anúncios do setor (ex.: Fatal Model, que funciona como marketplace de anunciantes independentes, com verificação de identidade e visibilidade paga):
 
 1. **A cidade vem primeiro.** O cliente chega pelo Google digitando "acompanhantes em Curitiba" ou "… no Batel". Cada cidade e bairro precisa de uma página própria.
-2. **Uma grade de fotos acima da dobra.** Pouco texto no topo; o Pódium (Coroa) aparece logo na primeira tela.
+2. **Uma grade de fotos acima da dobra.** Pouco texto no topo; o Pódium (Capa, em carrossel) aparece logo na primeira tela.
 3. **Filtros rápidos em chips:** verificadas, disponível agora, com local, hotel, com vídeo, novas, faixa de valor.
 4. **Confiança:** selo "✓ Verificada" (documento + selfie), data da última atualização, botão "denunciar perfil". Golpes são a maior dor do cliente nesse mercado; a verificação é um diferencial que vende.
 5. **Contato em um toque:** botão grande de WhatsApp e ligação, com cada clique registrado (vira relatório para a anunciante e argumento de venda dos planos).
@@ -80,7 +98,7 @@ Padrões dos sites de anúncios do setor (ex.: Fatal Model, que funciona como ma
 | Aprovações | Fila de cadastros: documento, selfie, fotos, moderação de texto |
 | Criadoras | Ficha completa, histórico de planos, notas internas, bloqueio |
 | Anúncios | Editar, pausar, trocar de posição, agendar início |
-| Posições / vagas | Vagas por plano e por cidade (ex.: Coroa 6/cidade), lista de espera |
+| Planos & rodízio | Vagas por plano e cidade, ordem atual do rodízio de 2h, lista de espera, nomes editáveis |
 | Pagamentos | Pix, cartão, status, comprovantes, conciliação |
 | Assinaturas | Renovação, lembretes automáticos (3 dias e 1 dia antes), expiração automática |
 | Cupons | Descontos, primeira semana grátis, indicação |
@@ -159,4 +177,4 @@ Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova d
 3. Acesso ou export do site atual (URLs, perfis) para a migração sem perder SEO.
 4. Logo em **PNG com fundo transparente ou SVG** (as atuais têm fundo preto).
 5. Gateway de pagamento atual, se existir.
-6. Quantas vagas por plano por cidade (no esboço: Coroa 6, Diamante 10, Rubi 18, Ônix 32).
+6. Quantas vagas por plano por cidade (no esboço: Capa 9, Editorial 8, Vitrine 10, Destaque 12).

@@ -3,290 +3,332 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VERSSARY — Esboço visual v0.1</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>VERSSARY — Esboço visual v0.2</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+/* Paleta tirada do site atual: creme + preto + dourado bronze */
 :root{
-  --bg:#080706; --bg2:#100d0b; --card:#15110e; --line:#2a2218;
-  --gold:#F2C14E; --gold2:#FFD000; --goldsoft:#c9a24a;
-  --wine:#5b0b1f; --wine2:#8c1233; --txt:#efe7d8; --muted:#9b8f7c;
-  --ok:#3fbf7f; --warn:#e0a33a; --bad:#d9534f;
+  --bg:#faf7f0; --bg2:#f3eee2; --card:#ffffff; --line:#e4d9c2; --line2:#d8c9a6;
+  --gold:#8f6a1c; --gold2:#b88a2e; --goldl:#d8b25a; --cream:#f5efe2;
+  --black:#0b0b0b; --txt:#1f1c17; --muted:#6f6656;
+  --ok:#2e8b57; --warn:#b7791f; --bad:#b83a32;
+  --ph1:#d9d0bf; --ph2:#9c907b;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5}
+body{background:var(--bg);color:var(--txt);font-family:Roboto,system-ui,sans-serif;font-size:14px;line-height:1.5}
 a{color:inherit;text-decoration:none}
-.serif{font-family:Cinzel,serif;letter-spacing:.04em}
+.serif{font-family:'Noto Serif',Georgia,serif}
 .gold{color:var(--gold)}
 .muted{color:var(--muted)}
 
-/* barra de navegação do esboço */
-.sketchbar{position:sticky;top:0;z-index:50;background:#000;border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto}
-.sketchbar button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:7px 14px;border-radius:99px;cursor:pointer;white-space:nowrap;font:500 13px Inter}
-.sketchbar button.on{border-color:var(--gold);color:var(--gold);background:#1a1408}
+/* barra do esboço */
+.sketchbar{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto}
+.sketchbar button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:7px 14px;border-radius:99px;cursor:pointer;white-space:nowrap;font:500 13px Roboto}
+.sketchbar button.on{border-color:var(--gold);color:var(--gold);background:var(--cream)}
 .sketchbar .tag{margin-left:auto;color:var(--muted);font-size:12px;align-self:center;white-space:nowrap}
 .screen{display:none}.screen.on{display:block}
 
-/* ===== SITE PÚBLICO ===== */
-header.site{display:flex;align-items:center;gap:18px;padding:14px 28px;border-bottom:1px solid var(--line);background:linear-gradient(#0d0a08,#080706)}
-header.site .logo{display:flex;align-items:center;gap:10px}
-header.site .logo img.v{height:34px}
-header.site .logo img.w{height:30px}
-header.site nav{display:flex;gap:20px;margin-left:24px;color:var(--muted);font-weight:500}
-header.site nav a:hover{color:var(--gold)}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;border:1px solid var(--gold);color:var(--gold);background:transparent}
-.btn.solid{background:linear-gradient(180deg,#ffd75e,#d9a62f);color:#1a1205;border:none}
+/* header preto como no site atual */
+header.site{display:flex;align-items:center;gap:18px;padding:14px 28px;background:var(--black)}
+header.site .logo{display:flex;align-items:center;gap:12px}
+header.site .logo img.v{height:38px}
+header.site .logo .word{font-family:'Noto Serif',serif;color:var(--goldl);letter-spacing:.32em;font-size:22px;font-weight:600}
+header.site nav{display:flex;gap:22px;margin-left:28px;color:#cfc6b4;font-weight:500}
+header.site nav a:hover{color:var(--goldl)}
 .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:10px 18px;font-weight:500;cursor:pointer;border:1px solid var(--line2);color:var(--gold);background:var(--cream);font-size:14px}
+.btn:hover{border-color:var(--gold)}
+.btn.dark{background:var(--black);color:var(--goldl);border:1px solid #5a4620;border-radius:12px}
+.btn.solid{background:var(--gold);color:#fff;border-color:var(--gold)}
 
-.hero{padding:34px 28px 18px;text-align:center}
-.hero h1{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;line-height:1.1}
-.hero p{color:var(--muted);margin-top:6px}
-.search{max-width:860px;margin:20px auto 0;display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
-.search select,.search input{flex:1;background:#0c0a08;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font:14px Inter}
-.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.chip{border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--muted);font-size:13px;cursor:pointer}
-.chip.on{border-color:var(--gold);color:var(--gold)}
+/* busca */
+.searchbar{padding:18px 28px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.field{display:flex;align-items:center;gap:12px;border:1px solid var(--line2);background:var(--cream);border-radius:99px;padding:13px 20px;color:var(--muted)}
+.field .ar{margin-left:auto;color:var(--gold)}
+.field.ref{color:var(--txt)}
 
-.crumbs{padding:6px 28px;color:var(--muted);font-size:12px}
-.section{margin:18px 28px;border:1px solid var(--line);border-radius:18px;padding:18px;background:linear-gradient(180deg,#120e0b,#0b0908)}
-.section.coroa{border-color:#8a6a22;box-shadow:0 0 40px -10px rgba(242,193,78,.35)}
-.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.sec-h h2{font-family:Cinzel,serif;font-size:20px;color:var(--gold)}
-.sec-h .desc{color:var(--muted);font-size:13px}
-.badge{font-size:11px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:99px;background:linear-gradient(180deg,#ffd75e,#c8952a);color:#1a1205}
-.sec-h .badge{margin-left:auto}
+.hero{position:relative;padding:48px 28px;background:linear-gradient(90deg,#efe9dc 0%,#efe9dc 55%,#d9cfbc 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.hero .kick{color:var(--gold);letter-spacing:.3em;font-size:13px;font-weight:500}
+.hero h1{font-family:'Noto Serif',serif;font-size:52px;line-height:1.1;margin-top:14px;font-weight:500}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin-top:16px}
+.hero .ph-hero{position:absolute;right:0;top:0;bottom:0;width:34%;background:linear-gradient(160deg,var(--ph1),var(--ph2));display:flex;align-items:center;justify-content:center;font-family:'Noto Serif';font-size:90px;color:rgba(255,255,255,.35)}
+.note{display:inline-block;background:#e8f3ea;color:#2a6b3f;border:1px solid #bfdcc6;font:500 11px Roboto;padding:2px 8px;border-radius:6px;margin-left:8px;vertical-align:middle;letter-spacing:0}
 
-.grid{display:grid;gap:12px}
-.g6{grid-template-columns:repeat(6,1fr)}
-.g5{grid-template-columns:repeat(5,1fr)}
-.g6s{grid-template-columns:repeat(6,1fr)}
-.g8{grid-template-columns:repeat(8,1fr)}
-.card{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,var(--wine2),var(--wine) 55%,#2a0610);aspect-ratio:3/4;border:1px solid #3a1420;cursor:pointer;transition:transform .15s}
-.card:hover{transform:translateY(-3px);border-color:var(--gold)}
-.card.big{aspect-ratio:3/4.4;border:1.5px solid var(--gold)}
-.card .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.18;font-family:Cinzel;font-size:46px}
-.card .top{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;font-size:10px;font-weight:600}
-.pill{background:rgba(0,0,0,.55);padding:3px 7px;border-radius:99px;backdrop-filter:blur(4px)}
+/* seções de plano */
+.tier{padding:34px 28px}
+.tier.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tier-h{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.tier-h h2{font-family:'Noto Serif',serif;font-size:40px;font-weight:500;color:var(--gold);letter-spacing:.02em;line-height:1}
+.tier-h .desc{color:var(--muted);font-size:13px}
+.tier-h .rot{font-size:12px;color:var(--gold);border:1px dashed var(--line2);border-radius:99px;padding:4px 10px;background:#fffaf0}
+.tier-h .btn{margin-left:auto}
+
+.card{position:relative;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px -10px rgba(80,60,20,.25);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px -12px rgba(80,60,20,.4)}
+.card .img{position:relative;aspect-ratio:3/4;background:linear-gradient(160deg,var(--ph1),var(--ph2));display:flex;align-items:center;justify-content:center}
+.card .img .v{font-family:'Noto Serif';font-size:56px;color:rgba(255,255,255,.35)}
+.card .top{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;font-size:10px;font-weight:500}
+.pill{background:rgba(255,255,255,.88);color:var(--txt);padding:3px 8px;border-radius:99px}
 .pill.ok::before{content:"";display:inline-block;width:6px;height:6px;border-radius:9px;background:var(--ok);margin-right:4px}
-.card .info{position:absolute;bottom:0;left:0;right:0;padding:26px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
-.card .nm{font-weight:700;font-size:14px;display:flex;align-items:center;gap:5px}
-.card .vf{color:var(--gold);font-size:12px}
-.card .mt{color:#cbbfa9;font-size:11px}
-.card .pr{color:var(--gold);font-weight:700;font-size:12px}
-.card.sm .nm{font-size:12px}.card.sm .mt{font-size:10px}
+.pos{position:absolute;bottom:8px;left:8px;background:var(--black);color:var(--goldl);font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.card .lbl{padding:10px 8px 12px;text-align:center}
+.card .nm{font-family:'Noto Serif',serif;color:var(--gold);font-weight:700;font-size:17px}
+.card .mt{color:var(--muted);font-size:11px}
+.card.sm .nm{font-size:14px}.card.sm .img .v{font-size:36px}
 
-.seo-block{margin:24px 28px;padding:20px;border:1px dashed #3a3020;border-radius:14px;color:var(--muted)}
-.seo-block h3{color:var(--txt);font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:6px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+
+/* carrossel do plano premium */
+.carousel{position:relative}
+.viewport{overflow:hidden}
+.track{display:flex;gap:16px;transition:transform .5s ease}
+.track .card{flex:0 0 calc((100% - 32px)/3)}
+.track .card .img{aspect-ratio:4/5}
+.arrow{position:absolute;top:42%;width:46px;height:46px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.9);color:var(--gold);font-size:20px;cursor:pointer;z-index:2}
+.arrow.l{left:-14px}.arrow.r{right:-14px}
+.pager{text-align:center;color:var(--muted);margin-top:12px;font-size:13px;display:flex;justify-content:center;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:9px;background:var(--line2);cursor:pointer}
+.dot.on{background:var(--gold);width:22px}
+
+/* painel explicativo do rodízio */
+.rotbox{margin:24px 28px;padding:18px 20px;border:1px solid var(--line2);border-radius:16px;background:#fffaf0;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.rotbox .clock{font-family:'Noto Serif';font-size:30px;color:var(--gold)}
+.rotbox b{display:block}
+
+.seo-block{margin:24px 28px;padding:20px;border:1px dashed var(--line2);border-radius:14px;color:var(--muted);background:#fff}
+.seo-block h3{color:var(--txt);font-family:'Noto Serif',serif;font-size:20px;margin-bottom:6px;font-weight:600}
 .seo-block .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.seo-block .links a{border:1px solid var(--line);padding:5px 10px;border-radius:8px;font-size:12px}
-.note{display:inline-block;background:#1d2a1d;color:#9fe0a8;border:1px solid #2f4a2f;font-size:11px;padding:2px 8px;border-radius:6px;margin-left:8px;vertical-align:middle;font-family:Inter;letter-spacing:0}
-footer.site{padding:24px 28px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;gap:24px;flex-wrap:wrap}
+.seo-block .links a{border:1px solid var(--line);padding:5px 12px;border-radius:99px;font-size:12px;background:var(--cream)}
+footer.site{padding:24px 28px;background:var(--black);color:#a79d88;font-size:12px;display:flex;gap:24px;flex-wrap:wrap}
+.fab{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:99px;background:var(--gold2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 8px 20px -6px rgba(0,0,0,.4);z-index:40}
+.fab-l{position:fixed;left:22px;bottom:22px;z-index:40}
 
-/* ===== PERFIL ===== */
+/* PERFIL */
 .profile{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;padding:24px 28px}
 .gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:560px}
-.gallery .card{aspect-ratio:auto}
-.gallery .card:first-child{grid-row:span 2}
-.pbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
-.pbox h1{font-family:'Cormorant Garamond',serif;font-size:36px;line-height:1}
+.gallery .ph{border-radius:16px;background:linear-gradient(160deg,var(--ph1),var(--ph2));position:relative;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif';font-size:60px;color:rgba(255,255,255,.35)}
+.gallery .ph:first-child{grid-row:span 2}
+.pbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.pbox h1{font-family:'Noto Serif',serif;font-size:36px;line-height:1;color:var(--gold);font-weight:600}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.kv div{background:#0c0a08;border:1px solid var(--line);border-radius:10px;padding:10px}
+.kv div{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px}
 .kv b{display:block;font-size:11px;color:var(--muted);font-weight:500}
 .wa{width:100%;justify-content:center;padding:14px;font-size:15px;margin-top:14px}
+.btn.wa.green{background:#1f8f4e;color:#fff;border-color:#1f8f4e;border-radius:12px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tags span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;color:var(--muted)}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;color:var(--muted);background:var(--cream)}
 table.price{width:100%;border-collapse:collapse;margin-top:8px}
 table.price td{padding:8px 0;border-bottom:1px solid var(--line)}
-table.price td:last-child{text-align:right;color:var(--gold);font-weight:600}
+table.price td:last-child{text-align:right;color:var(--gold);font-weight:700}
+.badge{font-size:11px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:99px;background:var(--black);color:var(--goldl)}
 
-/* ===== PLANOS ===== */
-.plans-wrap{padding:30px 28px;max-width:1200px;margin:0 auto}
-.plans-wrap h1{font-family:'Cormorant Garamond',serif;font-size:40px;text-align:center}
+/* PLANOS */
+.plans-wrap{padding:34px 28px;max-width:1200px;margin:0 auto}
+.plans-wrap h1{font-family:'Noto Serif',serif;font-size:40px;text-align:center;font-weight:500}
+.plans-wrap h1 em{font-style:normal;color:var(--gold)}
 .toggle{display:flex;justify-content:center;gap:6px;margin:18px 0 26px}
-.toggle span{padding:8px 18px;border:1px solid var(--line);border-radius:99px;cursor:pointer;color:var(--muted)}
-.toggle span.on{border-color:var(--gold);color:var(--gold);background:#1a1408}
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.plan{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(180deg,#14100c,#0b0908);display:flex;flex-direction:column;gap:10px;position:relative}
-.plan.hl{border-color:var(--gold);box-shadow:0 0 50px -15px rgba(242,193,78,.5)}
-.plan .ic{font-size:28px}
-.plan h3{font-family:Cinzel,serif;font-size:22px;color:var(--gold)}
-.plan .pos{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.plan .val{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:700}
-.plan .val small{font-size:14px;color:var(--muted);font-family:Inter;font-weight:400}
-.plan ul{list-style:none;display:flex;flex-direction:column;gap:6px;color:#d6ccb9;font-size:13px;flex:1}
-.plan li::before{content:"✦ ";color:var(--gold)}
-.plan .ribbon{position:absolute;top:-11px;left:50%;transform:translateX(-50%)}
-.bonus{margin-top:22px;border:1px solid #8a6a22;border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:16px}
+.toggle span{padding:8px 18px;border:1px solid var(--line2);border-radius:99px;cursor:pointer;color:var(--muted);background:#fff}
+.toggle span.on{border-color:var(--gold);color:#fff;background:var(--gold)}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;justify-content:center}
+.plan{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff;display:flex;flex-direction:column;gap:10px;position:relative}
+.plan.hl{background:var(--black);color:#efe6d2;border-color:#5a4620}
+.plan.hl h3,.plan.hl .val{color:var(--goldl)}
+.plan .ic{font-size:26px}
+.plan h3{font-family:'Noto Serif',serif;font-size:24px;color:var(--gold);font-weight:600}
+.plan .ps{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.plan.hl .ps{color:#a79d88}
+.plan .val{font-family:'Noto Serif',serif;font-size:40px;font-weight:600}
+.plan .val small{font-size:13px;color:var(--muted);font-family:Roboto;font-weight:400}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px;flex:1}
+.plan li::before{content:"✦ ";color:var(--gold2)}
+.plan .ribbon{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff}
+.bonus{margin-top:22px;border:1px solid var(--line2);border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:16px;background:#fffaf0}
 
-/* ===== CADASTRO ===== */
+/* CADASTRO */
 .wizard{max-width:880px;margin:30px auto;padding:0 20px}
 .steps{display:flex;gap:6px;margin-bottom:22px}
 .steps div{flex:1;text-align:center;font-size:12px;color:var(--muted);padding-top:10px;border-top:3px solid var(--line)}
-.steps div.done{border-color:var(--goldsoft);color:var(--goldsoft)}
-.steps div.cur{border-color:var(--gold2);color:var(--gold2);font-weight:600}
-.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-.form h2{font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:4px}
+.steps div.done{border-color:var(--goldl);color:var(--gold2)}
+.steps div.cur{border-color:var(--gold);color:var(--gold);font-weight:700}
+.form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.form h2{font-family:'Noto Serif',serif;font-size:26px;margin-bottom:4px;color:var(--gold);font-weight:600}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .fld label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
-.fld input,.fld select,.fld textarea{width:100%;background:#0c0a08;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--txt);font:14px Inter}
-.drop{border:1.5px dashed #5a4a2a;border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
-.alert{background:#1f1608;border:1px solid #5a4318;border-radius:12px;padding:12px 14px;color:#e8cf95;font-size:13px;margin-top:14px}
+.fld input{width:100%;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--txt);font:14px Roboto}
+.drop{border:1.5px dashed var(--line2);border-radius:14px;padding:22px;text-align:center;color:var(--muted);background:#fffdf8}
+.alert{background:#fff6e6;border:1px solid #ecd3a0;border-radius:12px;padding:12px 14px;color:#7a5512;font-size:13px;margin-top:14px}
 
-/* ===== ADMIN ===== */
+/* ADMIN */
 .admin{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 48px)}
-.side{background:#0b0908;border-right:1px solid var(--line);padding:18px 12px}
-.side .brand{display:flex;align-items:center;gap:8px;padding:0 8px 16px;border-bottom:1px solid var(--line);margin-bottom:12px}
-.side .brand img{height:26px}
-.side a{display:flex;justify-content:space-between;padding:9px 10px;border-radius:9px;color:var(--muted);font-weight:500}
-.side a.on,.side a:hover{background:#1a1408;color:var(--gold)}
-.side a .n{background:var(--wine2);color:#fff;font-size:11px;border-radius:99px;padding:0 7px}
-.side .grp{font-size:10px;letter-spacing:.12em;color:#6c6253;margin:14px 10px 6px}
+.side{background:var(--black);padding:18px 12px;color:#bdb39f}
+.side .brand{display:flex;align-items:center;gap:8px;padding:0 8px 16px;border-bottom:1px solid #2a2418;margin-bottom:12px}
+.side .brand img{height:28px}
+.side a{display:flex;justify-content:space-between;padding:9px 10px;border-radius:9px;font-weight:500}
+.side a.on,.side a:hover{background:#1d180e;color:var(--goldl)}
+.side a .n{background:var(--gold2);color:#fff;font-size:11px;border-radius:99px;padding:0 7px}
+.side .grp{font-size:10px;letter-spacing:.12em;color:#6e6552;margin:14px 10px 6px}
 .main{padding:22px 26px}
-.main h1{font-family:'Cormorant Garamond',serif;font-size:30px}
+.main h1{font-family:'Noto Serif',serif;font-size:28px;font-weight:500}
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.kpi b{display:block;font-size:24px;font-family:'Cormorant Garamond',serif}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:24px;font-family:'Noto Serif',serif;color:var(--gold)}
 .kpi span{font-size:12px;color:var(--muted)}
 .kpi em{font-style:normal;font-size:11px;color:var(--ok)}
-.two{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.panel h3{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.panel h3{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
 table.t{width:100%;border-collapse:collapse;font-size:13px}
 table.t th{text-align:left;color:var(--muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:8px 6px;border-bottom:1px solid var(--line)}
-table.t td{padding:9px 6px;border-bottom:1px solid #1e1812}
-.st{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:600}
-.st.ok{background:#12301f;color:#7fe0a8}.st.wa{background:#33260c;color:#f0c46a}.st.bd{background:#361313;color:#f08a86}.st.in{background:#1c1c30;color:#a9a9f5}
-.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.slot{height:44px;border-radius:8px;background:var(--wine);display:flex;align-items:center;justify-content:center;font-size:11px}
-.slot.free{background:transparent;border:1px dashed #4a3a22;color:var(--muted)}
-.bar{height:8px;background:#221b13;border-radius:9px;overflow:hidden;margin-top:4px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#c8952a,#ffd75e)}
+table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
+.st{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:700}
+.st.ok{background:#e4f3e9;color:#25724a}.st.wa{background:#fbf0d9;color:#8a5d0d}.st.bd{background:#f8e2e0;color:#a2332b}.st.in{background:#e8e8f7;color:#4747a8}
+.slots{display:flex;gap:6px;flex-wrap:wrap}
+.slot{min-width:62px;height:40px;border-radius:8px;background:var(--cream);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:11px;padding:0 6px}
+.slot.first{background:var(--black);color:var(--goldl);border-color:var(--black)}
+.slot.free{border-style:dashed;color:var(--muted);background:#fff}
+.bar{height:8px;background:#efe7d6;border-radius:9px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--goldl))}
 
-/* ===== ATENDIMENTO ===== */
+/* ATENDIMENTO */
 .inbox{display:grid;grid-template-columns:300px 1fr 340px;height:calc(100vh - 48px)}
-.convs{border-right:1px solid var(--line);overflow:auto}
-.conv{padding:12px 14px;border-bottom:1px solid #1e1812;cursor:pointer}
-.conv.on{background:#1a1408}
-.conv .h{display:flex;justify-content:space-between;font-weight:600}
+.convs{border-right:1px solid var(--line);overflow:auto;background:#fff}
+.conv{padding:12px 14px;border-bottom:1px solid #f0e8d8;cursor:pointer}
+.conv.on{background:var(--cream)}
+.conv .h{display:flex;justify-content:space-between;font-weight:700}
 .conv .p{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chat{display:flex;flex-direction:column}
 .chat .msgs{flex:1;padding:18px;display:flex;flex-direction:column;gap:10px;overflow:auto}
 .m{max-width:72%;padding:10px 13px;border-radius:14px;font-size:13px}
-.m.in{background:#1d1813;align-self:flex-start}
-.m.bot{background:#2a2008;border:1px solid #5a4318;align-self:flex-end}
+.m.in{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.m.bot{background:#fbf3df;border:1px solid #ecd9a8;align-self:flex-end}
 .m small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.chat .comp{border-top:1px solid var(--line);padding:12px;display:flex;gap:8px}
-.chat .comp input{flex:1;background:#0c0a08;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--txt)}
-.summary{border-left:1px solid var(--line);padding:16px;overflow:auto;background:#0b0908}
-.summary h3{font-family:Cinzel;color:var(--gold);font-size:15px;margin-bottom:10px}
-.summary .blk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px}
+.chat .comp{border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;background:#fff}
+.chat .comp input{flex:1;background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:11px 16px}
+.summary{border-left:1px solid var(--line);padding:16px;overflow:auto;background:var(--bg2)}
+.summary h3{font-family:'Noto Serif';color:var(--gold);font-size:17px;margin-bottom:10px}
+.summary .blk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px}
 .summary .blk b{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+
+@media (max-width:760px){
+  header.site nav{display:none}
+  .hero h1{font-size:34px}.hero .ph-hero{display:none}
+  .g4,.g5,.g6{grid-template-columns:repeat(2,1fr)}
+  .track .card{flex:0 0 78%}
+  .tier-h h2{font-size:30px}
+  .profile,.two,.plans,.kpis,.inbox,.admin{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 
 <div class="sketchbar">
   <button class="on" data-s="home">1 · Home (cliente)</button>
-  <button data-s="perfil">2 · Perfil da modelo</button>
-  <button data-s="planos">3 · Planos (anunciantes)</button>
+  <button data-s="perfil">2 · Perfil</button>
+  <button data-s="planos">3 · Planos</button>
   <button data-s="cadastro">4 · Cadastro da criadora</button>
-  <button data-s="admin">5 · Painel administrativo</button>
-  <button data-s="atend">6 · Atendimento com IA</button>
-  <span class="tag">Esboço visual v0.1 — dados fictícios</span>
+  <button data-s="admin">5 · Painel admin</button>
+  <button data-s="atend">6 · Atendimento IA</button>
+  <span class="tag">Esboço v0.2 · cores do site atual · fotos substituídas por placeholders</span>
 </div>
 
 <!-- ================= 1. HOME ================= -->
 <section class="screen on" id="home">
 <header class="site">
-  <a class="logo" href="#"><img class="v" src="assets/icone-v.png" alt="V"><img class="w" src="assets/logo-verssary.png" alt="VERSSARY"></a>
-  <nav><a href="#">Curitiba ▾</a><a href="#">Bairros</a><a href="#">Novidades</a><a href="#">Verificadas</a><a href="#">Blog</a></nav>
-  <div class="right"><a class="btn" href="#">Entrar</a><a class="btn solid" href="#">Anuncie aqui</a></div>
+  <a class="logo" href="#"><img class="v" src="assets/icone-v.png" alt="V"><span class="word">VERSSARY</span></a>
+  <nav><a href="#">Curitiba ▾</a><a href="#">Bairros</a><a href="#">Novidades</a><a href="#">Contato</a></nav>
+  <div class="right"><a class="btn dark" href="#" onclick="show('planos')">Anunciar na VERSSARY</a></div>
 </header>
 
-<div class="crumbs">Início › Paraná › Curitiba <span class="note">SEO: breadcrumb + schema BreadcrumbList</span></div>
+<div class="searchbar">
+  <div class="field">📍 Buscar bairro em Curitiba</div>
+  <div class="field ref">☰ Refine por atendimento, características e localização <span class="ar">→</span></div>
+</div>
 
 <div class="hero">
-  <h1>Acompanhantes em <span class="gold">Curitiba</span> <span class="note">H1 dinâmico por cidade</span></h1>
-  <p>Perfis verificados com documento e selfie · atualizados diariamente</p>
-  <div class="search">
-    <select><option>📍 Curitiba</option><option>São José dos Pinhais</option><option>Londrina</option></select>
-    <select><option>Todos os bairros</option><option>Batel</option><option>Centro</option><option>Água Verde</option><option>Bigorrilho</option></select>
-    <select><option>Faixa de valor</option><option>até R$ 200</option><option>R$ 200–400</option><option>R$ 400+</option></select>
-    <button class="btn solid">Buscar</button>
+  <div style="max-width:62%">
+    <div class="kick">✓ PERFIS REAIS</div>
+    <h1>Mais que encontros,<br><em>experiências únicas.</em> <span class="note">H1 com palavra-chave</span></h1>
+    <p>Acompanhantes em Curitiba, Paraná, com discrição, liberdade e exclusividade.</p>
   </div>
-  <div class="chips">
-    <span class="chip on">✓ Verificadas</span><span class="chip">● Disponível agora</span><span class="chip">Com local</span><span class="chip">Atende em hotel</span><span class="chip">Com vídeo</span><span class="chip">Novas na semana</span>
+  <div class="ph-hero">V</div>
+</div>
+
+<div class="rotbox">
+  <div>⟳</div>
+  <div style="flex:1;min-width:240px"><b>Rodízio "escada rolante" a cada 2 horas</b><span class="muted">Dentro de cada plano, quem está em 1º vai para o fim da fila e todos sobem uma posição. O plano não muda de lugar na página, só a ordem das anunciantes dentro dele.</span></div>
+  <div style="text-align:center"><div class="muted" style="font-size:11px">próxima rotação em</div><div class="clock" id="countdown">--:--:--</div></div>
+  <button class="btn" onclick="simulate()">▶ Simular +2h</button>
+</div>
+
+<div class="tier">
+  <div class="tier-h"><h2 id="t-0-name">PÓDIUM</h2><span class="desc" id="t-0-desc"></span><span class="rot">⟳ rotativo · 2h</span><a class="btn" href="#">Ver tudo →</a></div>
+  <div class="carousel">
+    <button class="arrow l" onclick="move(-1)">←</button>
+    <div class="viewport"><div class="track" id="track"></div></div>
+    <button class="arrow r" onclick="move(1)">→</button>
   </div>
+  <div class="pager" id="pager"></div>
 </div>
 
-<div class="section coroa">
-  <div class="sec-h"><span style="font-size:22px">👑</span><h2>Coroa</h2><span class="desc">O topo absoluto — máximo destaque</span><span class="badge">MAIOR VISIBILIDADE</span></div>
-  <div class="grid g6" id="g-coroa"></div>
+<div class="tier alt">
+  <div class="tier-h"><h2 id="t-1-name">TOP 1</h2><span class="desc" id="t-1-desc"></span><span class="rot">⟳ rotativo · 2h</span></div>
+  <div class="grid g4" id="g1"></div>
 </div>
 
-<div class="section">
-  <div class="sec-h"><span class="gold">💎</span><h2>Diamante</h2><span class="desc">Primeira galeria logo abaixo da Coroa</span></div>
-  <div class="grid g5" id="g-diam"></div>
+<div class="tier">
+  <div class="tier-h"><h2 id="t-2-name">TOP 2</h2><span class="desc" id="t-2-desc"></span><span class="rot">⟳ rotativo · 2h</span></div>
+  <div class="grid g5" id="g2"></div>
 </div>
 
-<div class="section">
-  <div class="sec-h"><span class="gold">♦</span><h2>Rubi</h2><span class="desc">Seção intermediária</span></div>
-  <div class="grid g6s" id="g-rubi"></div>
-</div>
-
-<div class="section">
-  <div class="sec-h"><span class="gold">◆</span><h2>Ônix</h2><span class="desc">Acima dos perfis gratuitos/básicos</span></div>
-  <div class="grid g8" id="g-onix"></div>
+<div class="tier alt">
+  <div class="tier-h"><h2 id="t-3-name">TOP 3</h2><span class="desc" id="t-3-desc"></span><span class="rot">⟳ rotativo · 2h</span></div>
+  <div class="grid g6" id="g3"></div>
 </div>
 
 <div class="seo-block">
-  <h3>Acompanhantes em Curitiba: como escolher com segurança <span class="note">Bloco de texto SEO (300–600 palavras, único por cidade)</span></h3>
-  <p>Texto editorial original por cidade e bairro, FAQ com schema FAQPage, dicas de segurança e links internos para os bairros. Isso é o que faz o Google entender e ranquear cada página.</p>
-  <div class="links"><a href="#">Batel</a><a href="#">Centro</a><a href="#">Água Verde</a><a href="#">Bigorrilho</a><a href="#">Portão</a><a href="#">Cabral</a><a href="#">São José dos Pinhais</a><a href="#">Ver todas as cidades →</a></div>
+  <h3>Acompanhantes em Curitiba: como escolher com segurança <span class="note">Texto SEO único por cidade/bairro + FAQ</span></h3>
+  <p>Texto editorial original, perguntas frequentes com dados estruturados e links internos para os bairros.</p>
+  <div class="links"><a href="#">Batel</a><a href="#">Centro</a><a href="#">Água Verde</a><a href="#">Bigorrilho</a><a href="#">Portão</a><a href="#">Cabral</a><a href="#">São José dos Pinhais</a></div>
 </div>
 
-<footer class="site"><span>© VERSSARY</span><a href="#">Termos de uso</a><a href="#">Política de privacidade (LGPD)</a><a href="#">Denunciar perfil</a><a href="#">Conteúdo exclusivo para maiores de 18 anos</a></footer>
+<footer class="site"><span>© VERSSARY</span><a href="#">Termos de uso</a><a href="#">Privacidade (LGPD)</a><a href="#">Denunciar perfil</a><a href="#">Conteúdo para maiores de 18 anos</a></footer>
+<a class="btn dark fab-l" href="#" onclick="show('planos')">Anunciar na VERSSARY</a>
+<a class="fab" href="#">💬</a>
 </section>
 
 <!-- ================= 2. PERFIL ================= -->
 <section class="screen" id="perfil">
 <header class="site">
-  <a class="logo" href="#"><img class="v" src="assets/icone-v.png" alt="V"><img class="w" src="assets/logo-verssary.png" alt="VERSSARY"></a>
-  <nav><a href="#">Curitiba ▾</a><a href="#">Bairros</a><a href="#">Novidades</a></nav>
-  <div class="right"><a class="btn solid" href="#">Anuncie aqui</a></div>
+  <a class="logo" href="#"><img class="v" src="assets/icone-v.png" alt="V"><span class="word">VERSSARY</span></a>
+  <div class="right"><a class="btn dark" href="#">Anunciar na VERSSARY</a></div>
 </header>
-<div class="crumbs">Início › Curitiba › Batel › Isabela <span class="note">URL: /curitiba/batel/isabela-a1b2</span></div>
+<div style="padding:10px 28px;color:var(--muted);font-size:12px">Início › Curitiba › Batel › Angel <span class="note">URL: /curitiba/batel/angel</span></div>
 <div class="profile">
   <div>
-    <div class="gallery">
-      <div class="card"><div class="ph">V</div><div class="top"><span class="pill ok">Online agora</span><span class="pill">📷 14 · 🎬 3</span></div></div>
-      <div class="card"><div class="ph">V</div></div>
-      <div class="card"><div class="ph">V</div></div>
-    </div>
-    <div class="pbox" style="margin-top:14px">
-      <b>Sobre mim</b>
-      <p class="muted" style="margin-top:6px">Texto livre da anunciante (moderado). Descrição única ajuda no SEO da página do perfil.</p>
-    </div>
+    <div class="gallery"><div class="ph">V</div><div class="ph">V</div><div class="ph">V</div></div>
+    <div class="pbox" style="margin-top:14px"><b>Sobre mim</b><p class="muted" style="margin-top:6px">Texto livre da anunciante (moderado). Descrição única por perfil ajuda o SEO.</p></div>
   </div>
   <div>
     <div class="pbox">
-      <div style="display:flex;gap:8px;align-items:center"><span class="badge">👑 COROA</span><span class="st ok">✓ Verificada</span></div>
-      <h1 style="margin-top:10px">Isabela</h1>
-      <div class="muted">Batel, Curitiba · 26 anos</div>
+      <div style="display:flex;gap:8px;align-items:center"><span class="badge" id="p-badge">PLANO</span><span class="st ok">✓ Verificada</span></div>
+      <h1 style="margin-top:12px">Angel</h1>
+      <div class="muted">Batel, Curitiba · 24 anos</div>
       <div class="kv">
         <div><b>A partir de</b><span class="gold">R$ 350 / 1h</span></div>
         <div><b>Atende</b>Local próprio · Hotel</div>
         <div><b>Horário</b>Seg–Sáb · 10h–22h</div>
-        <div><b>Idiomas</b>PT · EN</div>
+        <div><b>Pagamento</b>Pix · Cartão</div>
       </div>
-      <a class="btn solid wa" href="#">💬 Chamar no WhatsApp</a>
-      <a class="btn wa" style="margin-top:8px" href="#">📞 Ligar</a>
-      <p class="muted" style="font-size:11px;margin-top:10px;text-align:center">Diga que viu no VERSSARY · clique é contabilizado no painel da anunciante</p>
+      <a class="btn wa green" href="#">💬 Chamar no WhatsApp</a>
+      <a class="btn wa" href="#" style="margin-top:8px">📞 Ligar</a>
+      <p class="muted" style="font-size:11px;margin-top:10px;text-align:center">Cada clique é contabilizado no painel da anunciante</p>
     </div>
     <div class="pbox"><b>Valores</b>
       <table class="price"><tr><td>30 min</td><td>R$ 250</td></tr><tr><td>1 hora</td><td>R$ 350</td></tr><tr><td>Pernoite</td><td>Consultar</td></tr></table>
-      <div class="tags"><span>Morena</span><span>1,68 m</span><span>Cartão</span><span>Pix</span></div>
+      <div class="tags"><span>Morena</span><span>1,65 m</span><span>Tatuagens</span></div>
     </div>
-    <div class="pbox"><b>Perfis parecidos no Batel</b><div class="grid g5" id="g-sim" style="margin-top:10px;grid-template-columns:repeat(4,1fr)"></div></div>
   </div>
 </div>
 </section>
@@ -294,12 +336,12 @@ table.t td{padding:9px 6px;border-bottom:1px solid #1e1812}
 <!-- ================= 3. PLANOS ================= -->
 <section class="screen" id="planos">
 <header class="site">
-  <a class="logo" href="#"><img class="v" src="assets/icone-v.png" alt="V"><img class="w" src="assets/logo-verssary.png" alt="VERSSARY"></a>
-  <div class="right"><a class="btn" href="#">Já sou anunciante</a></div>
+  <a class="logo" href="#"><img class="v" src="assets/icone-v.png" alt="V"><span class="word">VERSSARY</span></a>
+  <div class="right"><a class="btn dark" href="#">Já sou anunciante</a></div>
 </header>
 <div class="plans-wrap">
-  <h1>Escolha onde você aparece</h1>
-  <p class="muted" style="text-align:center">O cliente navega de cima para baixo: quem está mais alto é visto primeiro.</p>
+  <h1>Escolha <em>onde você aparece</em></h1>
+  <p class="muted" style="text-align:center">Quem está mais alto é visto primeiro. Dentro de cada plano, as posições giram a cada 2h, para todas terem a mesma vitrine.</p>
   <div class="toggle"><span class="on" data-p="m">Mensal · 30 dias</span><span data-p="s">Semanal · 7 dias</span></div>
   <div class="plans" id="plans"></div>
   <div class="bonus"><span style="font-size:30px">📷</span><div><b class="gold">Qualquer anúncio com a gente ganha 1 ensaio fotográfico.</b><div class="muted">Agendamento direto pelo painel da criadora.</div></div><a class="btn" style="margin-left:auto" href="#">📅 Conferir agenda</a></div>
@@ -309,8 +351,8 @@ table.t td{padding:9px 6px;border-bottom:1px solid #1e1812}
 <!-- ================= 4. CADASTRO ================= -->
 <section class="screen" id="cadastro">
 <header class="site">
-  <a class="logo" href="#"><img class="v" src="assets/icone-v.png" alt="V"><img class="w" src="assets/logo-verssary.png" alt="VERSSARY"></a>
-  <div class="right muted">Cadastro de criadora</div>
+  <a class="logo" href="#"><img class="v" src="assets/icone-v.png" alt="V"><span class="word">VERSSARY</span></a>
+  <div class="right" style="color:#cfc6b4">Cadastro de criadora</div>
 </header>
 <div class="wizard">
   <div class="steps"><div class="done">1 · Conta</div><div class="cur">2 · Verificação 18+</div><div>3 · Perfil</div><div>4 · Fotos</div><div>5 · Plano & pagamento</div><div>6 · Revisão</div></div>
@@ -318,16 +360,16 @@ table.t td{padding:9px 6px;border-bottom:1px solid #1e1812}
     <h2>Verificação de identidade</h2>
     <p class="muted">Obrigatória para todo anúncio. Seus documentos nunca aparecem no site.</p>
     <div class="row">
-      <div class="fld"><label>Nome completo (igual ao documento)</label><input placeholder="—"></div>
+      <div class="fld"><label>Nome completo (igual ao documento)</label><input></div>
       <div class="fld"><label>Data de nascimento</label><input placeholder="dd/mm/aaaa"></div>
       <div class="fld"><label>CPF</label><input placeholder="000.000.000-00"></div>
       <div class="fld"><label>Nome artístico</label><input placeholder="Como aparece no site"></div>
     </div>
     <div class="row">
       <div class="drop">🪪<br><b>Documento com foto</b><br><small>RG ou CNH, frente e verso</small></div>
-      <div class="drop">🤳<br><b>Selfie segurando o documento</b><br><small>+ prova de vida (vídeo curto)</small></div>
+      <div class="drop">🤳<br><b>Selfie segurando o documento</b><br><small>+ vídeo curto de prova de vida</small></div>
     </div>
-    <div class="alert">⚠️ Só maiores de 18 anos. Cada cadastro passa por revisão manual no painel antes de ir ao ar. Indícios de terceiros controlando o anúncio bloqueiam o cadastro.</div>
+    <div class="alert">⚠️ Só maiores de 18 anos. Todo cadastro passa por revisão manual antes de ir ao ar. Indícios de terceiros controlando o anúncio bloqueiam o cadastro.</div>
     <label style="display:flex;gap:8px;margin-top:14px;font-size:13px" class="muted"><input type="checkbox"> Declaro que anuncio por conta própria, de forma voluntária, e aceito os termos e a política de privacidade (LGPD).</label>
     <div style="display:flex;justify-content:space-between;margin-top:18px"><a class="btn" href="#">← Voltar</a><a class="btn solid" href="#">Enviar para análise →</a></div>
   </div>
@@ -338,70 +380,61 @@ table.t td{padding:9px 6px;border-bottom:1px solid #1e1812}
 <section class="screen" id="admin">
 <div class="admin">
   <aside class="side">
-    <div class="brand"><img src="assets/icone-v.png" alt=""><b class="serif gold">Admin</b></div>
+    <div class="brand"><img src="assets/icone-v.png" alt=""><b class="serif" style="color:var(--goldl)">Admin</b></div>
     <div class="grp">OPERAÇÃO</div>
-    <a class="on" href="#">Visão geral</a>
-    <a href="#">Aprovações <span class="n">7</span></a>
-    <a href="#">Criadoras</a>
-    <a href="#">Anúncios</a>
-    <a href="#">Posições / vagas</a>
+    <a class="on" href="#">Visão geral</a><a href="#">Aprovações <span class="n">7</span></a><a href="#">Criadoras</a><a href="#">Anúncios</a><a href="#">Planos & rodízio</a>
     <div class="grp">FINANCEIRO</div>
-    <a href="#">Pagamentos <span class="n">3</span></a>
-    <a href="#">Assinaturas & renovações</a>
-    <a href="#">Cupons</a>
+    <a href="#">Pagamentos <span class="n">3</span></a><a href="#">Assinaturas & renovações</a><a href="#">Cupons</a>
     <div class="grp">RELACIONAMENTO</div>
-    <a href="#">Atendimento IA <span class="n">5</span></a>
-    <a href="#">Agenda de ensaios</a>
-    <a href="#">Denúncias <span class="n">1</span></a>
+    <a href="#">Atendimento IA <span class="n">5</span></a><a href="#">Agenda de ensaios</a><a href="#">Denúncias <span class="n">1</span></a>
     <div class="grp">CRESCIMENTO</div>
-    <a href="#">SEO & páginas</a>
-    <a href="#">Cidades & bairros</a>
-    <a href="#">Relatórios</a>
-    <a href="#">Configurações</a>
+    <a href="#">SEO & páginas</a><a href="#">Cidades & bairros</a><a href="#">Relatórios</a><a href="#">Configurações</a>
   </aside>
   <main class="main">
     <div style="display:flex;align-items:center"><h1>Visão geral</h1><span class="muted" style="margin-left:auto">Curitiba ▾ · Dezembro/2026</span></div>
     <div class="kpis">
       <div class="kpi"><span>Receita do mês</span><b>R$ 18.430</b><em>▲ 12% vs nov</em></div>
       <div class="kpi"><span>Anúncios ativos</span><b>64</b><em>▲ 5</em></div>
-      <div class="kpi"><span>Vencendo em 3 dias</span><b class="gold">9</b><span>lembrete automático ✓</span></div>
+      <div class="kpi"><span>Vencendo em 3 dias</span><b>9</b><span>lembrete automático ✓</span></div>
       <div class="kpi"><span>Cliques WhatsApp</span><b>4.812</b><em>▲ 21%</em></div>
       <div class="kpi"><span>Visitas orgânicas</span><b>31,2 mil</b><em>▲ 34%</em></div>
     </div>
     <div class="two">
-      <div class="panel">
-        <h3>Fila de aprovação <a class="gold" href="#">ver todas →</a></h3>
-        <table class="t">
-          <tr><th>Criadora</th><th>Cidade</th><th>Etapa</th><th>Documento</th><th>Plano</th><th></th></tr>
-          <tr><td>Luna M.</td><td>Curitiba</td><td>Fotos</td><td><span class="st ok">Válido</span></td><td>Diamante</td><td><a class="gold" href="#">Revisar</a></td></tr>
-          <tr><td>Bianca R.</td><td>Curitiba</td><td>Documento</td><td><span class="st wa">Selfie ilegível</span></td><td>Coroa</td><td><a class="gold" href="#">Revisar</a></td></tr>
-          <tr><td>Sofia T.</td><td>S. J. Pinhais</td><td>Pagamento</td><td><span class="st ok">Válido</span></td><td>Rubi</td><td><a class="gold" href="#">Revisar</a></td></tr>
-          <tr><td>Kiara L.</td><td>Curitiba</td><td>Documento</td><td><span class="st bd">Divergente</span></td><td>—</td><td><a class="gold" href="#">Revisar</a></td></tr>
-        </table>
-        <h3 style="margin-top:18px">Pagamentos recentes</h3>
-        <table class="t">
-          <tr><th>Criadora</th><th>Plano</th><th>Valor</th><th>Método</th><th>Status</th></tr>
-          <tr><td>Isabela</td><td>Coroa mensal</td><td>R$ 499</td><td>Pix</td><td><span class="st ok">Pago</span></td></tr>
-          <tr><td>Nina</td><td>Diamante semanal</td><td>R$ 99</td><td>Pix</td><td><span class="st wa">Aguardando</span></td></tr>
-          <tr><td>Mel</td><td>Ônix mensal</td><td>R$ 149</td><td>Cartão</td><td><span class="st bd">Recusado</span></td></tr>
-          <tr><td>Alice</td><td>Rubi mensal</td><td>R$ 199</td><td>Pix</td><td><span class="st in">Renovação auto</span></td></tr>
-        </table>
+      <div>
+        <div class="panel">
+          <h3>⟳ Rodízio de posições — agora <span class="muted" style="font-weight:400">próxima troca em <b class="gold" id="countdown2">--</b></span></h3>
+          <div id="rotAdmin"></div>
+          <p class="muted" style="font-size:11px;margin-top:8px">A ordem é calculada pelo horário (blocos de 2h), igual para todos os visitantes e para o Google. Nova anunciante entra no fim da fila do plano dela.</p>
+        </div>
+        <div class="panel">
+          <h3>Fila de aprovação <a class="gold" href="#">ver todas →</a></h3>
+          <table class="t">
+            <tr><th>Criadora</th><th>Cidade</th><th>Etapa</th><th>Documento</th><th>Plano</th><th></th></tr>
+            <tr><td>Luna M.</td><td>Curitiba</td><td>Fotos</td><td><span class="st ok">Válido</span></td><td class="pn1"></td><td><a class="gold" href="#">Revisar</a></td></tr>
+            <tr><td>Bianca R.</td><td>Curitiba</td><td>Documento</td><td><span class="st wa">Selfie ilegível</span></td><td class="pn0"></td><td><a class="gold" href="#">Revisar</a></td></tr>
+            <tr><td>Sofia T.</td><td>S. J. Pinhais</td><td>Pagamento</td><td><span class="st ok">Válido</span></td><td class="pn2"></td><td><a class="gold" href="#">Revisar</a></td></tr>
+          </table>
+        </div>
       </div>
       <div>
         <div class="panel">
-          <h3>Ocupação de vagas — Curitiba</h3>
-          <div class="muted" style="font-size:12px">👑 Coroa · 5/6</div>
-          <div class="slots" style="margin:6px 0 12px"><div class="slot">Isa</div><div class="slot">Luna</div><div class="slot">Bia</div><div class="slot">Nina</div><div class="slot">Ana</div><div class="slot free">livre</div></div>
-          <div style="font-size:12px">💎 Diamante · 9/10<div class="bar"><i style="width:90%"></i></div></div>
-          <div style="font-size:12px;margin-top:8px">♦ Rubi · 12/18<div class="bar"><i style="width:66%"></i></div></div>
-          <div style="font-size:12px;margin-top:8px">◆ Ônix · 20/32<div class="bar"><i style="width:62%"></i></div></div>
-          <p class="muted" style="font-size:11px;margin-top:10px">Vagas limitadas por cidade = escassez → valoriza o plano. Lista de espera automática.</p>
+          <h3>Pagamentos recentes</h3>
+          <table class="t">
+            <tr><th>Criadora</th><th>Plano</th><th>Valor</th><th>Status</th></tr>
+            <tr><td>Angel</td><td class="pn0"></td><td>R$ 499</td><td><span class="st ok">Pago</span></td></tr>
+            <tr><td>Nina</td><td class="pn1"></td><td>R$ 99</td><td><span class="st wa">Aguardando</span></td></tr>
+            <tr><td>Mel</td><td class="pn3"></td><td>R$ 149</td><td><span class="st bd">Recusado</span></td></tr>
+            <tr><td>Alice</td><td class="pn2"></td><td>R$ 199</td><td><span class="st in">Renovação auto</span></td></tr>
+          </table>
         </div>
-        <div class="panel" style="margin-top:14px">
+        <div class="panel">
+          <h3>Vagas por plano — Curitiba</h3>
+          <div id="vagas"></div>
+        </div>
+        <div class="panel">
           <h3>Atendimento IA — hoje</h3>
           <div style="font-size:13px">23 conversas · <span class="gold">18 resolvidas pela IA</span> · 5 precisam de você</div>
           <div class="bar"><i style="width:78%"></i></div>
-          <a class="btn" style="margin-top:12px;width:100%;justify-content:center" href="#">Abrir resumos →</a>
         </div>
       </div>
     </div>
@@ -413,26 +446,25 @@ table.t td{padding:9px 6px;border-bottom:1px solid #1e1812}
 <section class="screen" id="atend">
 <div class="inbox">
   <div class="convs">
-    <div class="conv on"><div class="h">Bianca R. <span class="st wa">Precisa de você</span></div><div class="p">Quero o Coroa mas a selfie deu erro...</div></div>
-    <div class="conv"><div class="h">Nina <span class="st ok">IA resolveu</span></div><div class="p">Enviou comprovante Pix do Diamante semanal</div></div>
+    <div class="conv on"><div class="h">Bianca R. <span class="st wa">Precisa de você</span></div><div class="p">Quero o plano do topo mas a selfie deu erro...</div></div>
+    <div class="conv"><div class="h">Nina <span class="st ok">IA resolveu</span></div><div class="p">Enviou comprovante Pix do semanal</div></div>
     <div class="conv"><div class="h">Contato novo <span class="st in">Lead</span></div><div class="p">Quanto custa pra anunciar em Londrina?</div></div>
     <div class="conv"><div class="h">Mel <span class="st bd">Pagamento</span></div><div class="p">Cartão recusado, posso pagar no Pix?</div></div>
-    <div class="conv"><div class="h">Alice <span class="st ok">IA resolveu</span></div><div class="p">Remarcou o ensaio para 22/12 14h</div></div>
+    <div class="conv"><div class="h">Alice <span class="st ok">IA resolveu</span></div><div class="p">"Por que não estou em 1º?" → explicado o rodízio</div></div>
   </div>
   <div class="chat">
     <div class="msgs">
       <div class="m in">Oi! Quero anunciar no plano que fica lá em cima, mas a selfie com documento deu erro no cadastro 😕<small>14:02</small></div>
-      <div class="m bot">Oi, Bianca! O plano do topo é o <b>Coroa</b>: R$ 499/30 dias ou R$ 199/7 dias (Coroa + Diamante). Em Curitiba resta <b>1 vaga</b>. Sobre a selfie: tente com boa luz e o documento ao lado do rosto, sem reflexo. Quer que eu te mande o link para reenviar?<small>14:02 · IA</small></div>
+      <div class="m bot" id="botmsg"></div>
       <div class="m in">Quero sim. E o ensaio de fotos já entra?<small>14:04</small></div>
-      <div class="m bot">Entra sim! Todo anúncio ganha 1 ensaio. Datas livres: 20/12 10h, 21/12 15h. Vou chamar a equipe para validar seu documento manualmente e reservar a vaga. ✨<small>14:04 · IA → encaminhado</small></div>
+      <div class="m bot">Entra sim! Todo anúncio ganha 1 ensaio. Datas livres: 20/12 10h e 21/12 15h. Vou chamar a equipe para validar seu documento manualmente e reservar a vaga. ✨<small>14:04 · IA → encaminhado</small></div>
     </div>
     <div class="comp"><input placeholder="Responder como equipe VERSSARY..."><button class="btn">✨ Sugerir resposta</button><button class="btn solid">Enviar</button></div>
   </div>
   <aside class="summary">
     <h3>✨ Resumo da IA</h3>
-    <div class="blk"><b>Situação</b>Quer o plano Coroa (mensal). Selfie de verificação falhou. Interesse alto.</div>
-    <div class="blk"><b>Ação necessária</b>1) Validar documento manualmente<br>2) Reservar última vaga Coroa — Curitiba<br>3) Confirmar ensaio (20/12 ou 21/12)</div>
-    <div class="blk"><b>Dados</b>Cidade: Curitiba · Plano: Coroa · Valor: R$ 499 · Etapa: Documento</div>
+    <div class="blk"><b>Situação</b><span id="sumtxt"></span></div>
+    <div class="blk"><b>Ação necessária</b>1) Validar documento manualmente<br>2) Reservar a última vaga do plano em Curitiba<br>3) Confirmar ensaio (20/12 ou 21/12)</div>
     <div class="blk"><b>Prioridade</b><span class="st bd">Alta</span> receita potencial R$ 499</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn solid" href="#">Abrir cadastro</a><a class="btn" href="#">Reservar vaga</a><a class="btn" href="#">Gerar Pix</a></div>
   </aside>
@@ -440,41 +472,98 @@ table.t td{padding:9px 6px;border-bottom:1px solid #1e1812}
 </section>
 
 <script>
-const names=["Isabela","Luna","Bianca","Nina","Ana","Sofia","Mel","Alice","Kiara","Lara","Júlia","Valentina","Helena","Maya","Clara","Lívia","Bruna","Duda","Yasmin","Pietra","Giovana","Manu","Laís","Rafa","Cecília","Aurora","Lis","Vitória","Malu","Jade","Elisa","Lorena"];
+/* ===== Nomes dos planos (opção escolhida no esboço: "Passarela") ===== */
+const TIERS=[
+  {name:"CAPA",      pos:"Pódium · carrossel no topo", desc:"O topo absoluto da página, em carrossel", vagas:9},
+  {name:"EDITORIAL", pos:"Top 1", desc:"Primeira galeria, logo abaixo da Capa", vagas:8},
+  {name:"VITRINE",   pos:"Top 2", desc:"Seção intermediária da página", vagas:10},
+  {name:"DESTAQUE",  pos:"Top 3", desc:"Acima dos perfis básicos", vagas:12},
+];
+const names=["Angel","Karolzinha","Mia","Luna","Bianca","Nina","Sofia","Mel","Alice","Kiara","Lara","Júlia","Valentina","Helena","Maya","Clara","Lívia","Bruna","Duda","Yasmin","Pietra","Giovana","Manu","Laís","Rafa","Cecília","Aurora","Lis","Vitória","Malu","Jade","Elisa","Lorena","Bella","Íris","Ágata"];
 const bairros=["Batel","Centro","Água Verde","Bigorrilho","Portão","Cabral","Ecoville","Juvevê"];
-function card(i,cls=""){
-  const n=names[i%names.length],b=bairros[i%bairros.length],p=[250,300,350,400,450,500][i%6];
-  const online=i%3!==1?'<span class="pill ok">Online</span>':'<span class="pill">Hoje 18h</span>';
-  return `<div class="card ${cls}" onclick="show('perfil')"><div class="ph">V</div><div class="top">${online}<span class="pill">📷 ${8+i%9}</span></div>
-  <div class="info"><div class="nm">${n} <span class="vf">✓</span></div><div class="mt">${b} · ${22+i%10} anos</div><div class="pr">R$ ${p}/h</div></div></div>`;
-}
-const fill=(id,n,off,cls)=>document.getElementById(id).innerHTML=Array.from({length:n},(_,k)=>card(k+off,cls)).join("");
-fill("g-coroa",6,0,"big");fill("g-diam",10,6,"");fill("g-rubi",12,16,"sm");fill("g-onix",16,4,"sm");fill("g-sim",4,9,"sm");
+/* anúncios ativos por plano (ordem de entrada) */
+const ads=[[],[],[],[]];let c=0;
+[9,7,9,11].forEach((n,t)=>{for(let i=0;i<n;i++){ads[t].push({n:names[c%names.length],b:bairros[c%bairros.length],a:21+c%11,on:c%3!==1});c++;}});
 
+/* ===== Rodízio "escada rolante" =====
+   bloco = floor(agora / 2h). A cada bloco, o 1º vai para o fim.
+   Determinístico: todos os visitantes (e o Google) veem a mesma ordem no mesmo bloco. */
+const SLOT=2*60*60*1000;let sim=0;
+const block=()=>Math.floor(Date.now()/SLOT)+sim;
+function rotate(list,k){const s=k%list.length;return list.slice(s).concat(list.slice(0,s));}
+
+function card(ad,i,cls=""){
+  return `<div class="card ${cls}" onclick="show('perfil')"><div class="img"><span class="v">V</span>
+  <div class="top">${ad.on?'<span class="pill ok">Online</span>':'<span class="pill">Hoje 18h</span>'}<span class="pill">✓ Verificada</span></div>
+  <span class="pos">#${i+1}</span></div><div class="lbl"><div class="nm">${ad.n}</div><div class="mt">${ad.b} · ${ad.a} anos</div></div></div>`;
+}
+
+/* carrossel */
+let page=0,per=3,timer;
+function perPage(){return innerWidth<760?1:3}
+function renderCarousel(list){
+  per=perPage();
+  document.getElementById("track").innerHTML=list.map((a,i)=>card(a,i)).join("");
+  const pages=Math.ceil(list.length/per);page=Math.min(page,pages-1);
+  document.getElementById("pager").innerHTML=Array.from({length:pages},(_,i)=>`<span class="dot ${i===page?'on':''}" onclick="go(${i})"></span>`).join("")+` <span style="margin-left:6px">${page+1} / ${pages}</span>`;
+  slide();
+}
+function slide(){const tr=document.getElementById("track");const w=tr.parentElement.clientWidth+16;tr.style.transform=`translateX(-${page*w}px)`;}
+function go(i){page=i;render();}
+function move(d){const pages=Math.ceil(ads[0].length/per);page=(page+d+pages)%pages;render();resetAuto();}
+function resetAuto(){clearInterval(timer);timer=setInterval(()=>move(1),5000);}
+
+function render(){
+  const k=block();
+  TIERS.forEach((t,i)=>{document.getElementById(`t-${i}-name`).textContent=t.name;document.getElementById(`t-${i}-desc`).textContent=t.desc;});
+  renderCarousel(rotate(ads[0],k));
+  ["g1","g2","g3"].forEach((id,j)=>{document.getElementById(id).innerHTML=rotate(ads[j+1],k).map((a,i)=>card(a,i,j>0?"sm":"")).join("");});
+  /* admin: ordem atual de cada plano */
+  document.getElementById("rotAdmin").innerHTML=TIERS.map((t,i)=>{const r=rotate(ads[i],k);
+    return `<div style="margin:8px 0 4px;font-size:12px"><b class="gold">${t.name}</b> <span class="muted">· ${t.pos}</span></div><div class="slots">${r.map((a,j)=>`<div class="slot ${j===0?'first':''}">${j+1}. ${a.n}</div>`).join("")}</div>`}).join("");
+  document.getElementById("vagas").innerHTML=TIERS.map((t,i)=>`<div style="font-size:12px;margin-top:8px">${t.name} · ${ads[i].length}/${t.vagas}<div class="bar"><i style="width:${ads[i].length/t.vagas*100}%"></i></div></div>`).join("");
+  TIERS.forEach((t,i)=>document.querySelectorAll(".pn"+i).forEach(e=>e.textContent=t.name.charAt(0)+t.name.slice(1).toLowerCase()));
+  document.getElementById("p-badge").textContent=TIERS[0].name;
+  document.getElementById("botmsg").innerHTML=`Oi, Bianca! O plano do topo é o <b>${cap(TIERS[0].name)}</b>: o carrossel no alto da página, R$ 499/30 dias ou R$ 199/7 dias. As posições giram a cada 2h, então todas passam pelo 1º lugar. Em Curitiba resta <b>1 vaga</b>. Sobre a selfie: tente com boa luz e o documento ao lado do rosto. Quer o link para reenviar?<small>14:02 · IA</small>`;
+  document.getElementById("sumtxt").textContent=`Quer o plano ${cap(TIERS[0].name)} (mensal). Selfie de verificação falhou. Interesse alto.`;
+}
+const cap=s=>s.charAt(0)+s.slice(1).toLowerCase();
+function simulate(){sim++;page=0;render();}
+
+function tick(){
+  const now=Date.now(),next=(Math.floor(now/SLOT)+1)*SLOT,ms=next-now;
+  const h=String(Math.floor(ms/36e5)).padStart(2,"0"),m=String(Math.floor(ms%36e5/6e4)).padStart(2,"0"),s=String(Math.floor(ms%6e4/1e3)).padStart(2,"0");
+  document.getElementById("countdown").textContent=`${h}:${m}:${s}`;document.getElementById("countdown2").textContent=`${h}:${m}`;
+  if(ms<1000)setTimeout(render,1000);
+}
+
+/* planos */
 const plans={
- m:[{ic:"👑",n:"Coroa",pos:"Pódium Topo + Diamante",v:499,hl:1,f:["Topo absoluto da cidade","Também aparece na galeria Diamante","Selo dourado no perfil","Destaque nas páginas de bairro","Relatório de cliques"]},
-    {ic:"💎",n:"Diamante",pos:"Top 1",v:299,f:["Primeira galeria abaixo da Coroa","Selo Diamante","Prioridade nas buscas filtradas","Relatório de cliques"]},
-    {ic:"♦",n:"Rubi",pos:"Top 2",v:199,f:["Seção intermediária","Selo Rubi","Aparece em 'perfis parecidos'"]},
-    {ic:"◆",n:"Ônix",pos:"Top 3",v:149,f:["Acima das demais seções","Perfil completo com fotos e vídeo","Contato direto por WhatsApp"]}],
- s:[{ic:"👑",n:"Coroa 7",pos:"Pódium Topo + Diamante",v:199,hl:1,f:["7 dias no topo absoluto","Também na galeria Diamante","Ideal para estreia ou viagem"]},
-    {ic:"💎",n:"Diamante 7",pos:"Top 1",v:99,f:["7 dias na primeira galeria","Ótimo para testar o site"]}]
+ m:[{t:0,v:499,hl:1,f:["Carrossel no topo absoluto","Também aparece na galeria Editorial","Selo da Capa no perfil","Rodízio a cada 2h: passa pelo 1º lugar várias vezes por dia","Relatório de cliques"]},
+    {t:1,v:299,f:["Primeira galeria abaixo da Capa","Rodízio a cada 2h","Prioridade nas buscas filtradas","Relatório de cliques"]},
+    {t:2,v:199,f:["Seção intermediária","Rodízio a cada 2h","Aparece em 'perfis parecidos'"]},
+    {t:3,v:149,f:["Acima dos perfis básicos","Rodízio a cada 2h","Perfil completo com fotos e vídeo"]}],
+ s:[{t:0,v:199,hl:1,sfx:" 7",f:["7 dias no carrossel do topo","Também na galeria Editorial","Ideal para estreia ou viagem"]},
+    {t:1,v:99,sfx:" 7",f:["7 dias na primeira galeria","Ótimo para testar o site"]}]
 };
 function renderPlans(k){
-  document.getElementById("plans").style.gridTemplateColumns=k==="m"?"repeat(4,1fr)":"repeat(2,minmax(0,360px))";
-  document.getElementById("plans").style.justifyContent="center";
-  document.getElementById("plans").innerHTML=plans[k].map(p=>`<div class="plan ${p.hl?'hl':''}">${p.hl?'<span class="badge ribbon">MAIS VISTO</span>':''}
-  <div class="ic">${p.ic}</div><h3>${p.n}</h3><div class="pos">${p.pos}</div><div class="val">R$ ${p.v}<small> / ${k==='m'?'30':'7'} dias</small></div>
-  <ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn ${p.hl?'solid':''}" style="justify-content:center" href="#">Quero o ${p.n}</a></div>`).join("");
+  const el=document.getElementById("plans");
+  el.style.gridTemplateColumns=k==="m"?"":"repeat(2,minmax(0,340px))";
+  el.innerHTML=plans[k].map(p=>{const T=TIERS[p.t];const nm=cap(T.name)+(p.sfx||"");return `<div class="plan ${p.hl?'hl':''}">${p.hl?'<span class="badge ribbon">MAIS VISTO</span>':''}
+  <h3>${nm}</h3><div class="ps">${T.pos}</div><div class="val">R$ ${p.v}<small> / ${k==='m'?'30':'7'} dias</small></div>
+  <ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn ${p.hl?'':'solid'}" style="justify-content:center" href="#">Quero o ${nm}</a></div>`}).join("");
 }
-renderPlans("m");
 document.querySelectorAll(".toggle span").forEach(s=>s.onclick=()=>{document.querySelectorAll(".toggle span").forEach(x=>x.classList.remove("on"));s.classList.add("on");renderPlans(s.dataset.p)});
 
 function show(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
   document.querySelectorAll(".sketchbar button").forEach(b=>b.classList.toggle("on",b.dataset.s===id));
-  scrollTo(0,0);
+  scrollTo(0,0);if(id==="home")slide();
 }
 document.querySelectorAll(".sketchbar button").forEach(b=>b.onclick=()=>show(b.dataset.s));
+addEventListener("resize",()=>render());
+
+render();renderPlans("m");tick();setInterval(tick,1000);resetAuto();
 </script>
 </body>
 </html>
