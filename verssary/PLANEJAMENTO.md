@@ -269,6 +269,22 @@ Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programa
 - **Relatório mensal automático para a criadora** (Signature e Prestige) pelo WhatsApp: visualizações, cliques, vezes em 1º lugar, dicas e lembrete de renovação.
 - **Resumos para o dono**: diário (WhatsApp), semanal (e-mail), alertas (queda de visitas, pagamentos recusados, denúncia crítica) e fechamento do mês para a contabilidade.
 
+### 4.12 Usuários & permissões
+
+- **Pessoas**: cada membro da equipe tem login próprio. A lista mostra perfil, último acesso, verificação em 2 etapas e status (ativo, convite enviado, desativado).
+- **Detalhe da pessoa**: trocar perfil, o que pode editar e o que só pode ver, último acesso e aparelho, desconectar agora, redefinir senha, desativar ou reativar o acesso (o histórico continua guardado).
+- **Convite**: nome, e-mail e perfil. O link vale 48h, e a pessoa cria a senha e ativa as 2 etapas no primeiro acesso.
+- **Perfis**:
+  - Dono;
+  - Admin;
+  - Moderação (aprovações, anúncios, denúncias);
+  - Atendimento (conversas e IA);
+  - Agendamento (só a agenda de ensaios, o "Ver como Equipe");
+  - Financeiro (pagamentos, cupons, relatórios).
+- **Matriz de acesso** por área do painel: sem acesso / Ver / Editar, editável por clique. Itens fixos por segurança: documentos e selfies só Dono e Admin (LGPD); usuários e exportação de dados só o Dono.
+- **Registro de atividade**: quem fez o quê e quando, inclusive quem abriu documentos. Não pode ser apagado.
+- **Segurança**: 2 etapas obrigatória, tempo de sessão, aviso ao Dono de login em aparelho novo, telefone e e-mail das criadoras mascarados para quem não é Admin, horário de acesso da equipe (opcional).
+
 ## 5. Cadastro e verificação (obrigatório, não opcional)
 
 Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova de vida) → Perfil → Fotos → Plano e pagamento → Revisão manual → Publicado.

@@ -303,6 +303,22 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 .cdays span,.cslots span{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;text-align:center}
 .cdays span.on,.cslots span.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 @media (max-width:900px){.cal-wrap{grid-template-columns:1fr}}
+/* usuários */
+#usT tbody tr{cursor:pointer}#usT tr.on td{background:var(--cream)}
+.role{font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap;border:1px solid var(--line2);background:#fff;color:var(--gold)}
+.role.dono{background:var(--black);color:var(--goldl);border-color:var(--black)}
+.mx{border-collapse:separate;border-spacing:3px;width:100%;font-size:12px}
+.mx th{font-size:11px;color:var(--muted);font-weight:600;padding:4px;text-align:center}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx td{text-align:center;border-radius:7px;height:30px}
+.mx td.lv{cursor:pointer;user-select:none}
+.mx td.l0{background:#f6f2e8;color:#b9ae96}.mx td.l1{background:#e9e4f6;color:#4747a8}.mx td.l2{background:#e4f3e9;color:#25724a;font-weight:700}
+.mx td.lk{cursor:not-allowed;opacity:.85}
+.mx td.lk::after{content:" 🔒";font-size:9px}
+.mx th.on{color:var(--gold);border-bottom:2px solid var(--gold)}
+.acc{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.acc span{font-size:11px;border-radius:99px;padding:2px 8px}
+.log div{display:flex;gap:10px;font-size:12px;padding:7px 0;border-top:1px solid #f0e8d8}.log div:first-child{border-top:0}
+.log small{color:var(--muted);margin-left:auto;white-space:nowrap}
 /* relatórios */
 .rp2{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start}
 .rp2b{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
@@ -572,6 +588,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <button data-s="cupons">14 · Admin: Cupons</button>
   <button data-s="denuncias">15 · Admin: Denúncias</button>
   <button data-s="relatorios">16 · Admin: Relatórios</button>
+  <button data-s="usuarios">17 · Admin: Usuários & permissões</button>
   <span class="tag">Esboço v0.4 · cores do site atual · fotos substituídas por placeholders</span>
 </div>
 
@@ -1111,6 +1128,40 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 </div>
 </section>
 
+<!-- ================= 17. USUÁRIOS & PERMISSÕES ================= -->
+<section class="screen" id="usuarios">
+<div class="admin">
+  <aside class="side" data-on="usr"></aside>
+  <main class="main">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><h1>Usuários & permissões</h1><div class="muted">Quem da equipe entra no painel e o que cada um pode ver ou mudar. Cada pessoa tem o próprio login.</div></div>
+      <button class="btn solid" style="margin-left:auto" onclick="usInvite()">+ Convidar pessoa</button>
+    </div>
+    <div class="kpis" id="usK"></div>
+    <div class="cr-wrap" style="grid-template-columns:1.15fr 1fr">
+      <div class="panel" style="margin:0;overflow:auto"><table class="t" id="usT"></table></div>
+      <div class="panel" style="margin:0" id="usE"></div>
+    </div>
+    <div class="panel" style="margin-top:14px;overflow:auto">
+      <h3>O que cada perfil acessa <span class="muted" style="font-weight:400;font-size:11px">clique numa célula para mudar: — sem acesso · Ver · Editar</span></h3>
+      <table class="mx" id="usM"></table>
+      <p class="muted" style="font-size:11px;margin-top:8px">🔒 Fixos por segurança: documentos e selfies só Dono e Admin (LGPD); usuários e exportação de dados só o Dono. O perfil <b>Agendamento</b> é o acesso simplificado da agenda de ensaios (“Ver como Equipe”).</p>
+    </div>
+    <div class="rp2b">
+      <div class="panel"><h3>Registro de atividade <span class="muted" style="font-weight:400;font-size:11px">nada pode ser apagado</span></h3><div class="log" id="usL"></div></div>
+      <div class="panel"><h3>Segurança</h3>
+        <div class="sw"><div><b>Verificação em 2 etapas obrigatória</b><small>código no celular a cada novo aparelho (sempre ligada)</small></div><input type="checkbox" checked disabled></div>
+        <div class="sw"><div><b>Sessão expira</b><small>sai sozinho depois de tempo parado</small></div><select class="sel" style="width:auto;padding:7px 10px"><option>2 horas</option><option selected>8 horas</option><option>24 horas</option></select></div>
+        <div class="sw"><div><b>Avisar o Dono quando alguém entra de aparelho novo</b><small>pelo WhatsApp, com cidade aproximada</small></div><input type="checkbox" checked></div>
+        <div class="sw"><div><b>Mascarar telefone e e-mail das criadoras</b><small>quem não é Admin vê (41) 9••••-••21; a conversa segue pelo atendimento</small></div><input type="checkbox" checked></div>
+        <div class="sw"><div><b>Equipe só entra das 8h às 23h</b><small>Dono e Admin entram a qualquer hora</small></div><input type="checkbox"></div>
+        <div class="sw"><div><b>Registrar quem abre documentos</b><small>exigência da LGPD; aparece no registro de atividade</small></div><input type="checkbox" checked disabled></div>
+      </div>
+    </div>
+  </main>
+</div>
+</section>
+
 <!-- ================= 11. CRIADORAS ================= -->
 <section class="screen" id="criadoras">
 <div class="admin">
@@ -1347,7 +1398,7 @@ const SIDE=[["OPERAÇÃO",[["geral","Visão geral","admin"],["apr","Aprovações
  ["ESTRUTURA DO SITE",[["loc","Localidades","loc"],["","Categorias & filtros"]]],
  ["FINANCEIRO",[["pag","Pagamentos","pagamentos",3],["","Assinaturas & renovações"],["cup","Cupons","cupons"]]],
  ["RELACIONAMENTO",[["atend","Atendimento IA","atend",5],["ens","Agenda de ensaios","ensaios",2],["den","Denúncias","denuncias",7]]],
- ["CRESCIMENTO",[["","SEO & páginas"],["rel","Relatórios","relatorios"],["","Usuários & permissões"],["","Configurações"]]]];
+ ["CRESCIMENTO",[["","SEO & páginas"],["rel","Relatórios","relatorios"],["usr","Usuários & permissões","usuarios"],["","Configurações"]]]];
 function buildSide(el,role){const on=el.dataset.on;
   if(role==="equipe"){el.innerHTML='<div class="brand"><img src="assets/icone-v.png" alt=""><b class="serif" style="color:var(--goldl)">Equipe</b></div><div class="grp">AGENDAMENTO</div><a class="on">Agenda de ensaios</a><a>Meu perfil</a><a>Sair</a>';return;}
   el.innerHTML='<div class="brand"><img src="assets/icone-v.png" alt=""><b class="serif" style="color:var(--goldl)">Admin</b></div>'+
@@ -1911,6 +1962,49 @@ renderTx();
 const REN=[["Bianca R.","Signature mensal",499,"amanhã",1],["Lara","Prestige mensal",299,"em 2 dias",1],["Helena","Essential mensal",149,"em 3 dias",0],["Clara","Select mensal",199,"em 4 dias",1],["Sofia T.","Prestige semanal",99,"em 6 dias",0]];
 ren.innerHTML=REN.map(([n,p,v,q,a])=>`<div class="wi"><div><b>${n}</b> <span class="muted">· ${p}</span><div class="wm">vence ${q} · ${a?'⟳ renovação automática':'✉ lembrete enviado'}</div></div><b>${brl(v)}</b></div>`).join("")+'<div class="muted" style="font-size:11px;margin-top:6px">Lembretes automáticos 3 dias e 1 dia antes. Sem pagamento, o anúncio sai do ar sozinho no vencimento.</div>';
 
+/* ===== Usuários & permissões ===== */
+const PERF=["Dono","Admin","Moderação","Atendimento","Agendamento","Financeiro"];
+const PDESC={Dono:"Acesso total, inclusive usuários e exportação",Admin:"Tudo do dia a dia, menos usuários e exportação",Moderação:"Aprovações, anúncios e denúncias",Atendimento:"Conversas com criadoras e IA",Agendamento:"Só a agenda de ensaios, com o passo a passo simples",Financeiro:"Pagamentos, cupons e relatórios"};
+const AREA=[["Visão geral",[2,2,1,1,0,1]],["Aprovações",[2,2,2,0,0,0]],["Documentos e selfies",[2,2,0,0,0,0],1],["Criadoras",[2,2,1,1,0,1]],["Anúncios",[2,2,2,1,0,0]],["Planos & rodízio",[2,2,0,0,0,0]],["Localidades",[2,2,0,0,0,0]],["Pagamentos",[2,2,0,0,0,2]],["Cupons",[2,2,0,0,0,2]],["Atendimento IA",[2,2,1,2,0,0]],["Agenda de ensaios",[2,2,0,1,2,0]],["Denúncias",[2,2,2,0,0,0]],["Relatórios",[2,2,0,0,0,1]],["Usuários & permissões",[2,0,0,0,0,0],1],["Exportar dados",[2,0,0,0,0,0],1]];
+const US=[
+ {n:"Você",em:"dono@verssary.com.br",r:"Dono",ul:"agora",fa:1,st:"ativo",dev:"iPhone · Curitiba"},
+ {n:"Carla",em:"carla@verssary.com.br",r:"Atendimento",ul:"há 8 min",fa:1,st:"ativo",dev:"Notebook · Curitiba"},
+ {n:"Juliana",em:"ju@verssary.com.br",r:"Moderação",ul:"há 25 min",fa:1,st:"ativo",dev:"Notebook · Curitiba"},
+ {n:"Rafa",em:"rafa@verssary.com.br",r:"Agendamento",ul:"há 2h",fa:1,st:"ativo",dev:"Android · Curitiba"},
+ {n:"Bruno",em:"bruno@verssary.com.br",r:"Financeiro",ul:"ontem 19:10",fa:1,st:"ativo",dev:"Notebook · S. J. Pinhais"},
+ {n:"Paula",em:"paula@verssary.com.br",r:"Atendimento",ul:"—",fa:0,st:"convite",dev:"—"},
+ {n:"Marcos",em:"marcos@verssary.com.br",r:"Moderação",ul:"02/11",fa:1,st:"inativo",dev:"—"}];
+const UST={ativo:["ok","Ativo"],convite:["wa","Convite enviado"],inativo:["bd","Desativado"]};
+const ULOG=[["Carla","assumiu a conversa com Bianca R. (atendimento)","14:05"],["Juliana","abriu o documento de Luna M. (registro LGPD)","13:40"],["Bruno","marcou o pagamento VS-10481 como pago","13:12"],["Rafa","remarcou o ensaio de Nina para 21/12 15h","11:30"],["Você","mudou o preço do Select para R$ 199","10:02"],["Bruno","entrou de um aparelho novo, confirmado por código","ontem 19:10"],["Juliana","reprovou 2 fotos de Sofia T.","ontem 17:44"]];
+let usSel=0,usInv=false;
+function usLv(area,r){return AREA.find(a=>a[0]===area)[1][PERF.indexOf(r)];}
+function renderUs(){
+  const at=US.filter(u=>u.st==="ativo");
+  usK.innerHTML=[["Pessoas com acesso",at.length,`${US.filter(u=>u.st==="convite").length} convite pendente`],["Perfis",PERF.length,"cada um com suas telas"],["2 etapas ativa",at.filter(u=>u.fa).length+"/"+at.length,"obrigatória para todos"],["Acessos a documentos",3,"hoje · registrados"],["Ações registradas",ULOG.length*18,"nos últimos 7 dias"]].map(([l,v,x])=>`<div class="kpi"><span>${l}</span><b>${v}</b><span>${x}</span></div>`).join("");
+  usT.innerHTML=`<thead><tr><th>Pessoa</th><th>Perfil</th><th>Último acesso</th><th>2 etapas</th><th>Status</th></tr></thead><tbody>`+US.map((u,i)=>`<tr class="${i===usSel&&!usInv?'on':''}" onclick="usSel=${i};usInv=false;renderUs()"><td style="white-space:nowrap"><span class="av">${u.n[0]}</span><b>${u.n}</b><div class="muted" style="font-size:11px;margin-left:42px;margin-top:-6px">${u.em}</div></td><td><span class="role ${u.r==='Dono'?'dono':''}">${u.r}</span></td><td style="font-size:12px;white-space:nowrap">${u.ul}</td><td>${u.fa?'<span class="st ok">✓ Ativa</span>':'<span class="muted" style="font-size:12px">pendente</span>'}</td><td><span class="st ${UST[u.st][0]}">${UST[u.st][1]}</span></td></tr>`).join("")+'</tbody>';
+  renderUsE();renderUsM();
+  usL.innerHTML=ULOG.map(([n,t,q])=>`<div><span class="av" style="width:24px;height:24px;font-size:11px;margin:0">${n[0]}</span><span><b>${n}</b> ${t}</span><small>${q}</small></div>`).join("");}
+function renderUsE(){
+  if(usInv){usE.innerHTML=`<h3>Convidar pessoa</h3><div class="fld"><label>Nome</label><input id="inN" placeholder="Ex.: Paula"></div><div class="fld" style="margin-top:10px"><label>E-mail</label><input id="inE" placeholder="nome@email.com"></div>
+   <div class="fld" style="margin-top:10px"><label>Perfil</label><select class="sel" id="inR" onchange="inD.textContent=PDESC[this.value]">${PERF.slice(1).map(p=>`<option>${p}</option>`).join("")}</select><div class="muted" style="font-size:12px;margin-top:5px" id="inD">${PDESC.Admin}</div></div>
+   <p class="muted" style="font-size:12px;margin-top:10px">A pessoa recebe um link por e-mail que vale 48h. No primeiro acesso, cria a senha e ativa a verificação em 2 etapas.</p>
+   <div style="display:flex;gap:8px;margin-top:10px"><button class="btn solid" onclick="usSend()">Enviar convite</button><button class="btn" onclick="usInv=false;renderUs()">Cancelar</button></div>`;return;}
+  const u=US[usSel],dono=u.r==="Dono";
+  const ed=AREA.filter(a=>usLv(a[0],u.r)===2).map(a=>a[0]),vr=AREA.filter(a=>usLv(a[0],u.r)===1).map(a=>a[0]);
+  usE.innerHTML=`<div style="display:flex;align-items:center;gap:12px"><span class="av big">${u.n[0]}</span><div><div class="serif gold" style="font-size:22px">${u.n}</div><div class="muted" style="font-size:12px">${u.em}</div></div><span class="st ${UST[u.st][0]}" style="margin-left:auto;flex:none">${UST[u.st][1]}</span></div>
+  <div class="fld" style="margin-top:14px"><label>Perfil</label>${dono?'<div><span class="role dono">Dono</span> <span class="muted" style="font-size:12px">· não pode ser alterado</span></div>':`<select class="sel" onchange="US[usSel].r=this.value;ULOG.unshift(['Você','mudou o perfil de ${u.n} para '+this.value,'agora']);renderUs()">${PERF.slice(1).map(p=>`<option ${p===u.r?'selected':''}>${p}</option>`).join("")}</select>`}<div class="muted" style="font-size:12px;margin-top:5px">${PDESC[u.r]}</div></div>
+  <div class="fld" style="margin-top:12px"><label>Pode editar</label><div class="acc">${ed.map(a=>`<span style="background:#e4f3e9;color:#25724a">${a}</span>`).join("")||'<span class="muted">nada</span>'}</div></div>
+  ${vr.length?`<div class="fld" style="margin-top:10px"><label>Só pode ver</label><div class="acc">${vr.map(a=>`<span style="background:#e9e4f6;color:#4747a8">${a}</span>`).join("")}</div></div>`:''}
+  <div class="sw" style="margin-top:12px"><div><b>Último acesso</b><small>${u.ul} · ${u.dev}</small></div>${u.st==='ativo'&&!dono?'<button class="btn" style="padding:6px 12px;font-size:12px" onclick="this.textContent=\'✓ Desconectado\'">Desconectar agora</button>':''}</div>
+  <div class="sw"><div><b>Verificação em 2 etapas</b><small>${u.fa?'ativa no celular':'será pedida no primeiro acesso'}</small></div>${u.fa?'<span class="st ok">✓</span>':'<span class="st wa">Pendente</span>'}</div>
+  ${dono?'':`<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">${u.st==='convite'?'<button class="btn" onclick="this.textContent=\'✓ Reenviado\'">Reenviar convite</button>':'<button class="btn" onclick="this.textContent=\'✓ Link enviado\'">Redefinir senha</button>'}${u.st==='inativo'?'<button class="btn solid" onclick="usSt(\'ativo\')">Reativar</button>':'<button class="btn" style="color:var(--bad)" onclick="usSt(\'inativo\')">Desativar acesso</button>'}</div><p class="muted" style="font-size:11px;margin-top:8px">Desativar corta o acesso na hora. O histórico de tudo que a pessoa fez continua guardado.</p>`}`;}
+function renderUsM(){const r=US[usSel]&&!usInv?US[usSel].r:"";
+  usM.innerHTML=`<tr><th>Área do painel</th>${PERF.map(p=>`<th class="${p===r?'on':''}">${p}</th>`).join("")}</tr>`+AREA.map(([a,l,lk],ai)=>`<tr><td><b style="font-weight:500">${a}</b></td>${l.map((v,pi)=>{const locked=pi===0||lk;return `<td class="lv l${v} ${locked?'lk':''}" ${locked?'':`onclick="usCyc(${ai},${pi})"`}>${['—','Ver','Editar'][v]}</td>`}).join("")}</tr>`).join("");}
+function usCyc(ai,pi){const a=AREA[ai];a[1][pi]=(a[1][pi]+1)%3;ULOG.unshift(["Você",`mudou “${a[0]}” do perfil ${PERF[pi]} para ${['sem acesso','Ver','Editar'][a[1][pi]]}`,"agora"]);renderUs();}
+function usSt(st){const u=US[usSel];u.st=st;ULOG.unshift(["Você",(st==='inativo'?'desativou':'reativou')+' o acesso de '+u.n,"agora"]);renderUs();}
+function usInvite(){usInv=true;renderUs();document.getElementById("inN").focus();}
+function usSend(){const n=inN.value.trim()||"Nova pessoa",e=inE.value.trim()||"—",r=inR.value;US.push({n,em:e,r,ul:"—",fa:0,st:"convite",dev:"—"});ULOG.unshift(["Você",`convidou ${n} como ${r}`,"agora"]);usInv=false;usSel=US.length-1;renderUs();}
+
 /* ===== Relatórios ===== */
 const RDT=i=>new Date(2026,10,20+i);
 const VIS0=Array.from({length:30},(_,i)=>1450+i*12+180*Math.sin(i/1.7)+([5,6].includes(RDT(i).getDay())?260:0));
@@ -1962,7 +2056,7 @@ function show(id){
 document.querySelectorAll(".sketchbar button").forEach(b=>b.onclick=()=>show(b.dataset.s));
 addEventListener("resize",carousel);
 
-render();renderPlans("m");renderPl();renderCp();renderDn();tick();setInterval(tick,1000);resetAuto();
+render();renderPlans("m");renderPl();renderCp();renderDn();renderUs();tick();setInterval(tick,1000);resetAuto();
 </script>
 </body>
 </html>
