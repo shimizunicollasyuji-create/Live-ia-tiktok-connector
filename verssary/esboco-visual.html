@@ -303,6 +303,24 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 .cdays span,.cslots span{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;text-align:center}
 .cdays span.on,.cslots span.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 @media (max-width:900px){.cal-wrap{grid-template-columns:1fr}}
+/* anúncios */
+.thumb{width:30px;height:40px;border-radius:6px;background:linear-gradient(160deg,var(--ph1),var(--ph2));display:inline-flex;align-items:center;justify-content:center;color:#fff;font:700 12px 'Noto Serif';vertical-align:middle;margin-right:8px}
+#anT tbody tr{cursor:pointer}#anT tr.on td{background:var(--cream)}
+.an-prev{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.an-prev .card{width:150px;flex:none}
+.an-prev .card16{width:240px;flex:none}
+.an-prev .note2{flex:1 1 100%;font-size:11px;color:var(--muted)}
+.chipsel{display:flex;gap:6px;flex-wrap:wrap}
+.chipsel span{border:1px solid var(--line2);border-radius:99px;padding:5px 11px;font-size:12px;cursor:pointer;background:#fff}
+.chipsel span.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.vtable{width:100%;border-collapse:collapse;font-size:13px}.vtable td{padding:4px 4px 4px 0}.vtable input{width:100%;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:13px Roboto}
+.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.gal .ph{cursor:grab}
+.spark{display:flex;align-items:flex-end;gap:3px;height:60px;margin-top:6px}
+.spark i{flex:1;background:var(--gold2);border-radius:3px 3px 0 0}
+.spark i:last-child{background:var(--gold)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #f0e8d8;font-size:13px}
+.sw small{display:block;color:var(--muted);font-size:11px}
 /* criadoras */
 .cr-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
 #crT tbody tr{cursor:pointer}#crT tr.on td{background:var(--cream)}
@@ -485,6 +503,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <button data-s="pagamentos">9 · Admin: Pagamentos</button>
   <button data-s="aprov">10 · Admin: Aprovações</button>
   <button data-s="criadoras">11 · Admin: Criadoras</button>
+  <button data-s="anuncios">12 · Admin: Anúncios</button>
   <span class="tag">Esboço v0.4 · cores do site atual · fotos substituídas por placeholders</span>
 </div>
 
@@ -870,6 +889,27 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 </div>
 </section>
 
+<!-- ================= 12. ANÚNCIOS ================= -->
+<section class="screen" id="anuncios">
+<div class="admin">
+  <aside class="side" data-on="anu"></aside>
+  <main class="main">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><h1>Anúncios</h1><div class="muted">O que aparece no site: conteúdo, fotos, plano, período e desempenho de cada anúncio.</div></div>
+      <div class="seg" id="anF" style="margin-left:auto"><span class="on" data-f="">Todos</span><span data-f="ar">No ar</span><span data-f="agend">Agendados</span><span data-f="pausa">Pausados</span><span data-f="exp">Expirados</span></div>
+    </div>
+    <div class="kpis" id="anK"></div>
+    <div class="cr-wrap" style="grid-template-columns:1.1fr 1fr">
+      <div class="panel" style="margin:0;overflow:auto">
+        <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap"><select class="sel" style="width:auto;padding:8px 12px" id="anP" onchange="renderAn()"><option value="">Todos os planos</option><option>Signature</option><option>Prestige</option><option>Select</option><option>Essential</option></select><input class="msearch" style="margin:0;flex:1" placeholder="Buscar anúncio..." oninput="anQ=this.value;renderAn()"></div>
+        <table class="t" id="anT"></table>
+      </div>
+      <div class="panel" style="margin:0" id="anE"></div>
+    </div>
+  </main>
+</div>
+</section>
+
 <!-- ================= 11. CRIADORAS ================= -->
 <section class="screen" id="criadoras">
 <div class="admin">
@@ -1102,7 +1142,7 @@ function renderPlans(k){
 document.querySelectorAll(".toggle span").forEach(s=>s.onclick=()=>{document.querySelectorAll(".toggle span").forEach(x=>x.classList.remove("on"));s.classList.add("on");renderPlans(s.dataset.p)});
 
 /* ===== Sidebar compartilhada do admin ===== */
-const SIDE=[["OPERAÇÃO",[["geral","Visão geral","admin"],["apr","Aprovações","aprov",7],["cri","Criadoras","criadoras"],["","Anúncios"],["","Planos & rodízio"]]],
+const SIDE=[["OPERAÇÃO",[["geral","Visão geral","admin"],["apr","Aprovações","aprov",7],["cri","Criadoras","criadoras"],["anu","Anúncios","anuncios"],["","Planos & rodízio"]]],
  ["ESTRUTURA DO SITE",[["loc","Localidades","loc"],["","Categorias & filtros"]]],
  ["FINANCEIRO",[["pag","Pagamentos","pagamentos",3],["","Assinaturas & renovações"],["","Cupons"]]],
  ["RELACIONAMENTO",[["atend","Atendimento IA","atend",5],["ens","Agenda de ensaios","ensaios",2],["","Denúncias",0,1]]],
@@ -1266,6 +1306,53 @@ function rcView(){const W=WEEKS[1];const days=W.it.map((l,i)=>[l,i]).filter(([l]
   cSlots.innerHTML=cdSel===null?'':W.it[cdSel].filter(x=>!x.n).sort((a,b)=>tm(a.t)-tm(b.t)).map(x=>`<span onclick="this.parentNode.querySelectorAll('span').forEach(s=>s.classList.remove('on'));this.classList.add('on')">${x.t} – ${fm(tm(x.t)+DUR*60)}</span>`).join("");}
 renderCal();
 
+/* ===== Anúncios ===== */
+const AN=[];let anF="",anQ="",anSel=0,anTab="cont";
+function initAn(){CR.filter(c=>c.st!=="bloq"&&c.st!=="analise").forEach((c,i)=>{
+  const st=c.st==="inativa"?"exp":c.n==="Sofia T."?"agend":c.n==="Giovana"?"pausa":"ar";
+  AN.push({id:i,n:c.n.split(" ")[0],b:c.b,p:c.p,st,idade:22+i%9,v:[250,300,350,400][i%4],d30:[200,250,280,300][i%4],desc:`Olá, sou a ${c.n.split(" ")[0]}! Atendo no ${c.b} em ambiente discreto e confortável.`,at:["Local próprio","Hotel"].slice(0,1+i%2),on:i%3!==1,
+   views:Math.round(c.cl*(7+i%5*1.3))||0,clk:c.cl?Math.round(c.cl/(3.2+i%4*0.9)):0,ini:st==="agend"?"21/12 00:00":"19/12",fim:st==="exp"?"15/12":(c.d>0?`${19+c.d>31?19+c.d-31:19+c.d}/${19+c.d>31?'01':'12'}`:"—"),fotos:6+i%5,fix:false});});}
+const AST={ar:["ok","No ar"],agend:["in","Agendado"],pausa:["wa","Pausado"],exp:["bd","Expirado"]};
+function anPos(a){if(a.st!=="ar")return null;const t=TIERS.findIndex(x=>cap(x.name)===a.p);const n=AN.filter(x=>x.p===a.p&&x.st==="ar");const i=n.indexOf(a);return a.fix?1:((i+block())%n.length)+1;}
+function renderAn(){
+  const ar=AN.filter(a=>a.st==="ar"),V=ar.reduce((x,a)=>x+a.views,0),C=ar.reduce((x,a)=>x+a.clk,0);
+  anK.innerHTML=[["No ar",ar.length,"no site agora"],["Agendados",AN.filter(a=>a.st==="agend").length,"entram no ar sozinhos"],["Pausados",AN.filter(a=>a.st==="pausa").length,"dias guardados"],["Visualizações (7d)",V.toLocaleString("pt-BR"),"perfis abertos"],["Cliques no contato (7d)",C.toLocaleString("pt-BR"),`taxa média ${(C/V*100).toFixed(1)}%`]].map(([l,v,s])=>`<div class="kpi"><span>${l}</span><b>${v}</b><span>${s}</span></div>`).join("");
+  const q=slug(anQ),ord=["Signature","Prestige","Select","Essential"],L=AN.filter(a=>(!anF||a.st===anF)&&(!anP.value||a.p===anP.value)&&(!q||slug(a.n+" "+a.b).includes(q))).sort((a,b)=>ord.indexOf(a.p)-ord.indexOf(b.p)||(anPos(a)||99)-(anPos(b)||99));
+  anT.innerHTML=`<thead><tr><th>Anúncio</th><th>Plano · posição</th><th>Status</th><th>Período</th><th>Visual. 7d</th><th>Cliques</th></tr></thead><tbody>`+L.map(a=>{const ps=anPos(a);return `<tr class="${a.id===anSel?'on':''}" onclick="anSel=${a.id};renderAn()"><td style="white-space:nowrap"><span class="thumb">${a.n[0]}</span><b>${a.n}</b> <span class="muted" style="font-size:11px">${a.b}</span></td><td style="white-space:nowrap"><span class="pbadge ${a.p==='Signature'?'sig':''}">${a.p}</span> ${ps?`<b>${ps}º</b>${a.fix?' 📌':''}`:''}</td><td><span class="st ${AST[a.st][0]}">${AST[a.st][1]}</span></td><td style="font-size:12px;white-space:nowrap">${a.ini} → ${a.fim}</td><td>${a.views||'—'}</td><td>${a.clk?`${a.clk} <span class="muted" style="font-size:11px">${(a.clk/a.views*100).toFixed(1)}%</span>`:'—'}</td></tr>`}).join("")+(L.length?'':'<tr><td colspan="6" class="muted">Nenhum anúncio.</td></tr>')+'</tbody>';
+  renderAnE();}
+function anSet(k,v){const a=AN.find(x=>x.id===anSel);a[k]=v;renderAnPrev();}
+function renderAnPrev(){const a=AN.find(x=>x.id===anSel);const el=document.getElementById("anPrev");if(!el)return;
+  const sig=a.p==="Signature";
+  el.innerHTML=(sig?`<div class="card"><div class="img" style="aspect-ratio:9/16"><span class="v">V</span></div><div class="lbl"><div class="nm">${a.n}</div></div></div>`:'')+
+   `<div class="card16"><span class="v">V</span><div class="top">${a.on?'<span class="pill ok">Online</span>':'<span class="pill">Hoje 18h</span>'}<span class="pill">📷 ${a.fotos}</span></div><div class="info"><div class="nm">${a.n} <span class="vf">✓</span></div><div class="mt">${a.b} · ${a.idade} anos</div><div class="pr">R$ ${a.v}/h</div></div></div>`+
+   `<div class="note2">${sig?'No <b>Signature</b> aparece no carrossel do topo (9:16, só o nome) e também no Prestige (16:9).':`No <b>${a.p}</b> aparece como card 16:9.`} A prévia atualiza enquanto você edita.</div>`;}
+function renderAnE(){const a=AN.find(x=>x.id===anSel);if(!a){anE.innerHTML="";return;}const ps=anPos(a);
+  let h=`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="serif gold" style="font-size:24px">${a.n}</div><span class="pbadge ${a.p==='Signature'?'sig':''}" style="flex:none">${a.p}</span><span class="st ${AST[a.st][0]}" style="flex:none">${AST[a.st][1]}</span>${ps?`<span class="muted" style="font-size:12px">${ps}º agora${a.fix?' (fixado)':' · próxima troca em '+fm(Math.ceil((((Math.floor(Date.now()/SLOT)+1)*SLOT)-Date.now())/60000))}</span>`:''}
+    <div style="margin-left:auto;display:flex;gap:6px">${a.st==="ar"?`<button class="btn" onclick="anAct('pausa')">⏸ Pausar</button>`:a.st==="pausa"?`<button class="btn solid" onclick="anAct('ar')">▶ Retomar</button>`:a.st==="exp"?`<button class="btn solid" onclick="show('criadoras')">Reativar</button>`:''}<button class="btn" onclick="show('perfil')">Ver no site</button></div></div>
+   <div class="an-prev" id="anPrev"></div>
+   <div class="dtabs">${[["cont","Conteúdo"],["fot","Fotos"],["vis","Visibilidade"],["des","Desempenho"]].map(([k,l])=>`<span class="${anTab===k?'on':''}" onclick="anTab='${k}';renderAnE()">${l}</span>`).join("")}</div>`;
+  if(anTab==="cont")h+=`<div class="row" style="margin-top:0"><div class="fld"><label>Nome artístico</label><input value="${a.n}" oninput="anSet('n',this.value)"></div><div class="fld"><label>Bairro</label><select class="sel" onchange="anSet('b',this.value)">${[...new Set(CR.map(c=>c.b))].sort().map(b=>`<option ${b===a.b?'selected':''}>${b}</option>`).join("")}</select></div></div>
+    <div class="fld" style="margin-top:12px"><label>Descrição (passa pela checagem de termos proibidos)</label><textarea rows="3">${a.desc}</textarea></div>
+    <div class="row" style="grid-template-columns:repeat(3,1fr)"><div class="fld"><label>30 min (R$)</label><input value="${a.d30}"></div><div class="fld"><label>1 hora (R$) · vai no card</label><input value="${a.v}" oninput="anSet('v',this.value.replace(/\\D/g,'')||0)"></div><div class="fld"><label>Pernoite</label><input value="Consultar"></div></div>
+    <div class="fld" style="margin-top:12px"><label>Atendimento</label><div class="chipsel">${["Local próprio","Hotel","Motel","Viagens","Eventos"].map(x=>`<span class="${a.at.includes(x)?'on':''}" onclick="this.classList.toggle('on')">${x}</span>`).join("")}</div></div>
+    <div class="fld" style="margin-top:12px"><label>Pagamento aceito</label><div class="chipsel"><span class="on" onclick="this.classList.toggle('on')">Pix</span><span class="on" onclick="this.classList.toggle('on')">Dinheiro</span><span onclick="this.classList.toggle('on')">Cartão</span></div></div>
+    <div class="row"><div class="fld"><label>WhatsApp do anúncio</label><input value="(41) 9••••-••••"></div><div class="fld"><label>Horário</label><input value="Seg–Sáb · 10h–22h"></div></div>
+    <div style="display:flex;gap:8px;margin-top:14px;align-items:center"><button class="btn solid" onclick="alert('Salvo e publicado. (Edição feita pela equipe vai direto; edição feita pela criadora passa por Aprovações.)')">Salvar e publicar</button><span class="muted" style="font-size:11px">Edição da equipe publica direto · da criadora vai para Aprovações</span></div>`;
+  if(anTab==="fot"){h+=`<div class="muted" style="font-size:12px;margin-bottom:8px">Arraste para ordenar · a 1ª é a foto principal do perfil · toque ★ para escolher as capas</div><div class="gal"><div class="ph"><span class="lb">CAPA 9:16</span>V</div><div class="ph w"><span class="lb">CAPA 16:9</span>V</div>`;for(let i=2;i<a.fotos;i++)h+=`<div class="ph">V<div class="pb"><span>★</span><span>✕</span></div></div>`;h+=`<div class="ph" style="background:#fff;border:2px dashed var(--line2);color:var(--gold);font:500 12px Roboto;cursor:pointer">+ fotos</div></div><p class="muted" style="font-size:11px;margin-top:10px">Fotos do ensaio VERSSARY entram aqui depois de aprovadas. Vídeos: até 3, de 30 s.</p>`;}
+  if(anTab==="vis")h+=`<div class="sw"><div><b>Plano</b><small>muda a seção onde o anúncio aparece</small></div><select class="sel" style="width:auto" onchange="anSet('p',this.value);renderAn()">${["Signature","Prestige","Select","Essential"].map(p=>`<option ${p===a.p?'selected':''}>${p}</option>`).join("")}</select></div>
+    <div class="sw"><div><b>Período</b><small>entra e sai do ar sozinho nessas datas</small></div><span>${a.ini} → ${a.fim}</span></div>
+    <div class="sw"><div><b>“Online agora”</b><small>a criadora liga e desliga pelo painel dela; desliga sozinho após 6h</small></div><input type="checkbox" ${a.on?'checked':''} onchange="anSet('on',this.checked)"></div>
+    <div class="sw"><div><b>📌 Fixar em 1º lugar</b><small>exceção ao rodízio, só para casos especiais · por 24h</small></div><input type="checkbox" ${a.fix?'checked':''} onchange="anSet('fix',this.checked);renderAn()"></div>
+    <div class="sw"><div><b>Aparecer em “perfis parecidos”</b><small>no fim de outros perfis do mesmo bairro</small></div><input type="checkbox" checked></div>
+    <div class="sw"><div><b>Indexar o perfil no Google</b><small>página própria: /curitiba/${slug(a.b)}/${slug(a.n)}</small></div><input type="checkbox" checked></div>`;
+  if(anTab==="des"){const days=[.7,.9,.8,1.1,1,1.3,1.2].map(f=>Math.round(a.clk/7*f));const mx=Math.max(...days,1);
+    h+=`<div class="mini"><div><b>${a.views}</b><span>visualizações (7d)</span></div><div><b>${a.clk}</b><span>cliques no WhatsApp/ligar (7d)</span></div><div><b>${a.views?(a.clk/a.views*100).toFixed(1)+'%':'—'}</b><span>taxa de clique</span></div></div>
+    <div class="sec-h">Cliques por dia · últimos 7 dias</div><div class="spark">${days.map((d,i)=>`<i style="height:${d/mx*100}%" title="${['13','14','15','16','17','18','19'][i]}/12: ${d} cliques"></i>`).join("")}</div><div class="xax" style="padding-left:0"><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span></div>
+    <div class="alert" style="margin-top:12px">💡 Dica automática: perfis com <b>vídeo</b> e <b>“Online agora”</b> ligado têm em média 38% mais cliques. ${a.p!=="Signature"?`No <b>${TIERS[Math.max(0,TIERS.findIndex(t=>cap(t.name)===a.p)-1)].name.charAt(0)+TIERS[Math.max(0,TIERS.findIndex(t=>cap(t.name)===a.p)-1)].name.slice(1).toLowerCase()}</b> ela teria mais visibilidade.`:''}</div>`;}
+  anE.innerHTML=h;renderAnPrev();}
+function anAct(st){AN.find(x=>x.id===anSel).st=st;renderAn();}
+document.querySelectorAll("#anF span").forEach(t=>t.onclick=()=>{document.querySelectorAll("#anF span").forEach(y=>y.classList.remove("on"));t.classList.add("on");anF=t.dataset.f;renderAn();});
+
 /* ===== Criadoras ===== */
 const CR=[
  ["Angel","Batel","Signature","ativa",27,612,"conf"],["Valentina","Bigorrilho","Signature","ativa",21,540,"conf"],["Bianca R.","Batel","Signature","analise",0,0,"—"],
@@ -1419,6 +1506,7 @@ document.querySelectorAll("#aiTabs span").forEach(x=>x.onclick=()=>tabAi(x.datas
 document.querySelectorAll("#aiF span").forEach(x=>x.onclick=()=>{aiF=x.dataset.f;tabAi("conv");});
 renderAi();
 renderCr();
+initAn();renderAn();
 
 /* ===== Pagamentos ===== */
 const brl=v=>"R$ "+v.toLocaleString("pt-BR");

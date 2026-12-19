@@ -211,6 +211,17 @@ Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programa
 
 ---
 
+### 4.7 Anúncios
+
+- **Lista** com filtros No ar / Agendados / Pausados / Expirados, busca, plano, posição atual no rodízio, período (início–fim), visualizações e cliques.
+- **Editor** com prévia ao vivo do card (9:16 do carrossel Signature e 16:9 dos demais planos):
+  - *Conteúdo*: nome artístico, bairro, descrição (checagem de termos proibidos), valores 30 min / 1 hora (vai no card) / pernoite.
+  - *Fotos*: ordem da galeria, foto de capa, foto 9:16 do carrossel.
+  - *Visibilidade*: plano e período, selo "Online agora", 📌 fixar em 1º por 24h (dentro do próprio plano), "perfis parecidos", indexar no Google.
+  - *Desempenho*: visualizações, cliques no WhatsApp, CTR e evolução diária.
+- **Ações**: pausar/retomar, renovar, trocar de plano, ver no site.
+- Edição feita pela equipe publica na hora; edição feita pela criadora vai para **Aprovações**.
+
 ## 5. Cadastro e verificação (obrigatório, não opcional)
 
 Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova de vida) → Perfil → Fotos → Plano e pagamento → Revisão manual → Publicado.
