@@ -6,18 +6,19 @@
 
 ## 1. Nomes dos planos (v0.2)
 
-Usado no esboço: **tema "Passarela"**, que conversa com o ensaio fotográfico de brinde.
+Escolhido: **tema "Grife"**.
 
 | Posição no site | Nome | Mensal (30 dias) | Semanal (7 dias) |
 |---|---|---|---|
-| Pódium (carrossel no topo) + Top 1 | **Capa** | R$ 499 | R$ 199 (*Capa 7*) |
-| Top 1 | **Editorial** | R$ 299 | R$ 99 (*Editorial 7*) |
-| Top 2 | **Vitrine** | R$ 199 | — |
-| Top 3 | **Destaque** | R$ 149 | — |
+| Pódium (carrossel no topo) + Top 1 | **Signature** | R$ 499 | R$ 199 (*Signature 7*) |
+| Top 1 | **Prestige** | R$ 299 | R$ 99 (*Prestige 7*) |
+| Top 2 | **Select** | R$ 199 | — |
+| Top 3 | **Essential** | R$ 149 | — |
 
 Bônus para qualquer plano: **1 ensaio fotográfico**.
 
 Outras opções (topo → base):
+- **Passarela:** Capa · Editorial · Vitrine · Destaque
 - **Hotelaria de luxo:** Penthouse · Suíte Master · Suíte · Lounge
 - **Francês:** Haute · Élite · Privé · Select
 - **Tapete vermelho:** Red Carpet · Spotlight · Backstage · Lounge
@@ -35,15 +36,15 @@ No painel, os nomes ficam editáveis: dá para trocar depois sem mexer no códig
 - Uma anunciante nova entra no **fim da fila** do plano dela. Quando um anúncio vence, ele sai e a fila continua.
 - No Pódium (carrossel), o 1º da fila é o primeiro slide. O carrossel também passa sozinho a cada 5s.
 - No painel: tela "Planos & rodízio" com a ordem atual e a próxima, uma contagem regressiva e a opção de fixar uma posição manualmente em casos especiais.
-- Argumento de venda: "todas passam pelo 1º lugar várias vezes por dia". Por exemplo, com 9 anúncios na Capa, cada uma fica 2h em 1º lugar a cada 18h.
+- Argumento de venda: "todas passam pelo 1º lugar várias vezes por dia". Por exemplo, com 9 anúncios na Signature, cada uma fica 2h em 1º lugar a cada 18h.
 
 ## 1.15 Formato dos cards na Home
 
 - **Topo da página:** mantém a estrutura da primeira sugestão: breadcrumb, H1 por cidade, busca por cidade, bairro e faixa de valor, e filtros rápidos em chips.
-- **Pódium (Capa):** carrossel com fotos **verticais 9:16**, só com o nome da anunciante. Mostra 4 por vez no computador, 3 no tablet e 2 no celular.
-- **Top 1, 2 e 3 (Editorial, Vitrine, Destaque):** fotos **horizontais 16:9** com nome, ✓ verificada, bairro, idade, valor, status online e número de fotos sobre a imagem. São 3, 4 e 5 colunas no computador; no celular, 1, 1 e 2.
-- Cada plano fica numa caixa própria, e a Capa tem o contorno dourado.
-- A anunciante envia duas fotos de capa: uma 9:16 (para quando estiver na Capa) e uma 16:9 (para os demais planos). Isso entra no passo "Fotos" do cadastro.
+- **Pódium (Signature):** carrossel com fotos **verticais 9:16**, só com o nome da anunciante. Mostra 4 por vez no computador, 3 no tablet e 2 no celular.
+- **Top 1, 2 e 3 (Prestige, Select, Essential):** fotos **horizontais 16:9** com nome, ✓ verificada, bairro, idade, valor, status online e número de fotos sobre a imagem. São 3, 4 e 5 colunas no computador; no celular, 1, 1 e 2.
+- Cada plano fica numa caixa própria, e a Signature tem o contorno dourado.
+- A anunciante envia duas fotos de capa: uma 9:16 (para quando estiver na Signature) e uma 16:9 (para os demais planos). Isso entra no passo "Fotos" do cadastro.
 
 ## 1.2 Identidade visual
 
@@ -56,7 +57,7 @@ Cores do site atual: fundo creme (`#faf7f0` / `#f3eee2`), topo e rodapé pretos 
 Padrões dos sites de anúncios do setor (ex.: Fatal Model, que funciona como marketplace de anunciantes independentes, com verificação de identidade e visibilidade paga):
 
 1. **A cidade vem primeiro.** O cliente chega pelo Google digitando "acompanhantes em Curitiba" ou "… no Batel". Cada cidade e bairro precisa de uma página própria.
-2. **Uma grade de fotos acima da dobra.** Pouco texto no topo; o Pódium (Capa, em carrossel) aparece logo na primeira tela.
+2. **Uma grade de fotos acima da dobra.** Pouco texto no topo; o Pódium (Signature, em carrossel) aparece logo na primeira tela.
 3. **Filtros rápidos em chips:** verificadas, disponível agora, com local, hotel, com vídeo, novas, faixa de valor.
 4. **Confiança:** selo "✓ Verificada" (documento + selfie), data da última atualização, botão "denunciar perfil". Golpes são a maior dor do cliente nesse mercado; a verificação é um diferencial que vende.
 5. **Contato em um toque:** botão grande de WhatsApp e ligação, com cada clique registrado (vira relatório para a anunciante e argumento de venda dos planos).
@@ -185,4 +186,4 @@ Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova d
 3. Acesso ou export do site atual (URLs, perfis) para a migração sem perder SEO.
 4. Logo em **PNG com fundo transparente ou SVG** (as atuais têm fundo preto).
 5. Gateway de pagamento atual, se existir.
-6. Quantas vagas por plano por cidade (no esboço: Capa 9, Editorial 8, Vitrine 10, Destaque 12).
+6. Quantas vagas por plano por cidade (no esboço: Signature 9, Prestige 8, Select 10, Essential 12).

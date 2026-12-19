@@ -525,12 +525,12 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 </section>
 
 <script>
-/* ===== Nomes dos planos (opção escolhida no esboço: "Passarela") ===== */
+/* ===== Nomes dos planos (opção escolhida: "Grife") ===== */
 const TIERS=[
-  {name:"CAPA",      pos:"Pódium · carrossel no topo", desc:"O topo absoluto — carrossel", vagas:9},
-  {name:"EDITORIAL", pos:"Top 1", desc:"Primeira galeria abaixo da Capa", vagas:8},
-  {name:"VITRINE",   pos:"Top 2", desc:"Seção intermediária da página", vagas:10},
-  {name:"DESTAQUE",  pos:"Top 3", desc:"Acima dos perfis básicos", vagas:12},
+  {name:"SIGNATURE", pos:"Pódium · carrossel no topo", desc:"O topo absoluto — carrossel", vagas:9},
+  {name:"PRESTIGE",  pos:"Top 1", desc:"Primeira galeria abaixo da Signature", vagas:8},
+  {name:"SELECT",    pos:"Top 2", desc:"Seção intermediária da página", vagas:10},
+  {name:"ESSENTIAL", pos:"Top 3", desc:"Acima dos perfis básicos", vagas:12},
 ];
 const names=["Angel","Karolzinha","Mia","Luna","Bianca","Nina","Sofia","Mel","Alice","Kiara","Lara","Júlia","Valentina","Helena","Maya","Clara","Lívia","Bruna","Duda","Yasmin","Pietra","Giovana","Manu","Laís","Rafa","Cecília","Aurora","Lis","Vitória","Malu","Jade","Elisa","Lorena","Bella","Íris","Ágata"];
 const bairros=["Batel","Centro","Água Verde","Bigorrilho","Portão","Cabral","Ecoville","Juvevê"];
@@ -601,11 +601,11 @@ function tick(){
 
 /* planos */
 const plans={
- m:[{t:0,v:499,hl:1,f:["Carrossel no topo absoluto","Também aparece na galeria Editorial","Selo da Capa no perfil","Rodízio a cada 2h: passa pelo 1º lugar várias vezes por dia","Relatório de cliques"]},
-    {t:1,v:299,f:["Primeira galeria abaixo da Capa","Rodízio a cada 2h","Prioridade nas buscas filtradas","Relatório de cliques"]},
+ m:[{t:0,v:499,hl:1,f:["Carrossel no topo absoluto","Também aparece na galeria Prestige","Selo Signature no perfil","Rodízio a cada 2h: passa pelo 1º lugar várias vezes por dia","Relatório de cliques"]},
+    {t:1,v:299,f:["Primeira galeria abaixo da Signature","Rodízio a cada 2h","Prioridade nas buscas filtradas","Relatório de cliques"]},
     {t:2,v:199,f:["Seção intermediária","Rodízio a cada 2h","Aparece em 'perfis parecidos'"]},
     {t:3,v:149,f:["Acima dos perfis básicos","Rodízio a cada 2h","Perfil completo com fotos e vídeo"]}],
- s:[{t:0,v:199,hl:1,sfx:" 7",f:["7 dias no carrossel do topo","Também na galeria Editorial","Ideal para estreia ou viagem"]},
+ s:[{t:0,v:199,hl:1,sfx:" 7",f:["7 dias no carrossel do topo","Também na galeria Prestige","Ideal para estreia ou viagem"]},
     {t:1,v:99,sfx:" 7",f:["7 dias na primeira galeria","Ótimo para testar o site"]}]
 };
 function renderPlans(k){
