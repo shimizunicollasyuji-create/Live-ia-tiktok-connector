@@ -1,0 +1,162 @@
+# VERSSARY — Planejamento do novo site (v0.1)
+
+> Esboço visual: `verssary/esboco-visual.html` (abra no navegador; 6 telas na barra superior).
+
+---
+
+## 1. Nomes dos planos
+
+Inspirados nas cores da marca (ouro, vinho, preto), em ordem de posição:
+
+| Posição no site | Nome proposto | Mensal (30 dias) | Semanal (7 dias) |
+|---|---|---|---|
+| Pódium Topo (+ Top 1) | 👑 **Coroa** | R$ 499 | R$ 199 (*Coroa 7*) |
+| Top 1 | 💎 **Diamante** | R$ 299 | R$ 99 (*Diamante 7*) |
+| Top 2 | ♦ **Rubi** | R$ 199 | — |
+| Top 3 | ◆ **Ônix** | R$ 149 | — |
+
+Bônus para qualquer plano: **1 ensaio fotográfico** (agenda pelo painel).
+
+Outros conjuntos de nomes, se preferir:
+- **Realeza:** Imperatriz · Rainha · Duquesa · Condessa
+- **Joias:** Coroa · Diamante · Rubi · Ônix *(recomendado: curto, fácil de falar no WhatsApp, combina com o vinho dos cards)*
+- **Grife:** Signature · Prestige · Select · Essential
+- **Gala:** Black Gold · Gold · Velvet · Noir
+
+---
+
+## 2. Navegação do cliente (o que funciona nesses sites)
+
+Padrões dos sites de anúncios do setor (ex.: Fatal Model, que funciona como marketplace de anunciantes independentes, com verificação de identidade e visibilidade paga):
+
+1. **A cidade vem primeiro.** O cliente chega pelo Google digitando "acompanhantes em Curitiba" ou "… no Batel". Cada cidade e bairro precisa de uma página própria.
+2. **Uma grade de fotos acima da dobra.** Pouco texto no topo; o Pódium (Coroa) aparece logo na primeira tela.
+3. **Filtros rápidos em chips:** verificadas, disponível agora, com local, hotel, com vídeo, novas, faixa de valor.
+4. **Confiança:** selo "✓ Verificada" (documento + selfie), data da última atualização, botão "denunciar perfil". Golpes são a maior dor do cliente nesse mercado; a verificação é um diferencial que vende.
+5. **Contato em um toque:** botão grande de WhatsApp e ligação, com cada clique registrado (vira relatório para a anunciante e argumento de venda dos planos).
+6. **Perfis parecidos** no fim de cada perfil: mantém o cliente navegando (bom para SEO e para os planos mais baixos).
+7. **Mobile first:** mais de 85% do tráfego virá do celular. Grade de 2 colunas, botão de WhatsApp fixo no rodapé do perfil.
+
+---
+
+## 3. Estratégia de SEO (a principal razão para refazer)
+
+**Arquitetura de URLs**
+```
+/                                → escolha de cidade + destaques
+/curitiba                        → "Acompanhantes em Curitiba"
+/curitiba/batel                  → "Acompanhantes no Batel, Curitiba"
+/curitiba/batel/isabela-a1b2     → perfil
+/curitiba/verificadas            → páginas de filtro com demanda de busca
+/blog/...                        → conteúdo (segurança, guias de bairro)
+```
+
+**Técnico**
+- **Next.js com renderização no servidor (SSR/ISR)**: o Google recebe o HTML pronto. Hoje, muitos sites do setor carregam tudo por JavaScript e não são indexados.
+- Core Web Vitals: imagens em WebP/AVIF, `lazy-load`, CDN, LCP abaixo de 2,5 s no 4G.
+- Schema.org: `BreadcrumbList`, `FAQPage`, `ItemList` nas páginas de cidade.
+- `sitemap.xml` dinâmico (cidades, bairros, perfis ativos) e `robots.txt`.
+- `canonical` em filtros e paginação, para não gerar conteúdo duplicado.
+- Perfil expirado: em vez de dar 404, redireciona (301) para a página do bairro, para preservar a autoridade da URL.
+- Title e meta description gerados por modelo e editáveis no painel.
+
+**Conteúdo**
+- Texto único de 300 a 600 palavras por cidade e por bairro, mais um FAQ.
+- Blog: guias de segurança, "como identificar perfis falsos", bairros.
+- Links internos entre bairros vizinhos e entre perfis.
+
+**Limitações reais**
+- O Google classifica o site como adulto: ele **não aparece com SafeSearch ligado** e **Google Ads é proibido**. O tráfego virá do orgânico, de busca direta e de indicação.
+- Sem compra de backlinks em massa (risco de penalização). Prefira diretórios do nicho e menções.
+- Migração do site atual: **mapear todas as URLs antigas e redirecionar cada uma com 301**. É o passo mais importante para não perder as posições que o site já tem.
+
+---
+
+## 4. Painel administrativo — módulos
+
+| Módulo | O que faz |
+|---|---|
+| Visão geral | Receita, anúncios ativos, vencimentos, cliques, tráfego orgânico |
+| Aprovações | Fila de cadastros: documento, selfie, fotos, moderação de texto |
+| Criadoras | Ficha completa, histórico de planos, notas internas, bloqueio |
+| Anúncios | Editar, pausar, trocar de posição, agendar início |
+| Posições / vagas | Vagas por plano e por cidade (ex.: Coroa 6/cidade), lista de espera |
+| Pagamentos | Pix, cartão, status, comprovantes, conciliação |
+| Assinaturas | Renovação, lembretes automáticos (3 dias e 1 dia antes), expiração automática |
+| Cupons | Descontos, primeira semana grátis, indicação |
+| Atendimento IA | Caixa de entrada unificada com resumo e ações |
+| Agenda de ensaios | Calendário do fotógrafo, vinculado ao plano pago |
+| Denúncias | Reclamações de clientes, perfis suspeitos |
+| SEO & páginas | Textos de cidades e bairros, titles, FAQ, redirecionamentos |
+| Relatórios | Receita por plano e por cidade, conversão, churn |
+| Usuários & permissões | Admin, moderador, atendimento (cada papel vê só o que precisa) |
+
+**Painel da criadora** (área logada dela): editar perfil e fotos, ver cliques e visitas, renovar ou fazer upgrade do plano, agendar o ensaio, falar com o suporte.
+
+---
+
+## 5. Cadastro e verificação (obrigatório, não opcional)
+
+Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova de vida) → Perfil → Fotos → Plano e pagamento → Revisão manual → Publicado.
+
+- Documentos guardados criptografados, fora do site público, com acesso registrado em log (LGPD).
+- Revisão humana de cada anúncio antes de publicar.
+- Sinais de alerta bloqueiam o cadastro: o mesmo telefone ou pagador em vários perfis, alguém de fora fazendo o cadastro, idade duvidosa.
+- Isso protege as anunciantes e o negócio: o maior risco jurídico de uma plataforma desse tipo é anunciar uma menor de idade ou uma pessoa explorada por terceiros.
+
+---
+
+## 6. Pagamentos
+
+- **Pix com confirmação automática por webhook** é a forma mais simples: pagou, o anúncio sobe sozinho.
+- ⚠️ **Atenção:** muitos gateways (Mercado Pago, Stripe, PagSeguro) proíbem serviços adultos nos termos de uso e podem bloquear a conta e reter o saldo. Antes de integrar, confirme por escrito com o gateway, ou use um provedor de "alto risco"/adulto. A cobrança é pelo **espaço publicitário** (valor fixo), nunca uma porcentagem do que a anunciante ganha.
+- Recomendo uma conversa rápida com um advogado sobre o enquadramento da plataforma como classificados (art. 228–230 do Código Penal) e sobre os termos de uso.
+
+---
+
+## 7. Atendimento automatizado com IA
+
+**Fluxo:** a criadora envia mensagem → a IA responde dúvidas frequentes (planos, valores, vagas, ensaio, status do cadastro e do pagamento) → gera o **resumo** (situação, ação necessária, dados, prioridade) → passa para você só o que precisa de decisão humana.
+
+**Ações com um clique a partir do resumo:** abrir cadastro, reservar vaga, gerar Pix, confirmar ensaio.
+
+**Canais, com ressalvas:**
+- **WhatsApp Business API:** a política comercial da Meta proíbe serviços sexuais para adultos, e o número pode ser banido. Use para o atendimento *às anunciantes* sobre planos e pagamentos, nunca para conteúdo explícito, e tenha um plano B.
+- **Chat no próprio painel da criadora:** sob seu controle, sem risco de banimento. Recomendo como canal principal.
+- **Telegram:** alternativa mais tolerante.
+- O modelo de IA (Claude ou outro) cuida de suporte comercial: planos, pagamentos, agenda. Confira a política de uso do provedor escolhido e mantenha a IA fora de conteúdo explícito.
+
+---
+
+## 8. Stack sugerida
+
+- **Front + SSR:** Next.js (App Router) + Tailwind
+- **Banco:** PostgreSQL (Supabase ou Neon) + Prisma
+- **Arquivos/fotos:** armazenamento S3 ou R2 + CDN com redimensionamento automático
+- **Auth:** e-mail/telefone com OTP; 2FA obrigatório para admins
+- **Filas e agendamentos:** expiração de planos, lembretes, sitemap
+- **Hospedagem:** confirme que o provedor aceita conteúdo adulto (Vercel e outros têm restrições; uma VPS própria ou um provedor *adult-friendly* é mais seguro)
+
+---
+
+## 9. Roadmap em fases
+
+| Fase | Entrega | Duração estimada |
+|---|---|---|
+| **0. Definições** | Aprovar o esboço, os nomes dos planos, levantar URLs atuais, escolher gateway e hospedagem | 1 semana |
+| **1. Site público + SEO** | Home, cidade, bairro, perfil, planos; SSR, schema, sitemap, redirecionamentos 301 | 3–4 semanas |
+| **2. Cadastro + verificação** | Wizard da criadora, upload seguro, fila de aprovação | 2 semanas |
+| **3. Painel admin + pagamentos** | Módulos da seção 4, Pix com webhook, vagas, renovações | 3 semanas |
+| **4. Atendimento IA** | Chat no painel e/ou Telegram/WhatsApp, resumos, ações rápidas | 2 semanas |
+| **5. Crescimento** | Textos de cidades, blog, relatórios, novas cidades | contínuo |
+
+---
+
+## 10. O que preciso de você para seguir
+
+1. Aprovar ou ajustar o esboço e os **nomes dos planos**.
+2. Lista de **cidades e bairros** atendidos hoje (e próximas cidades).
+3. Acesso ou export do site atual (URLs, perfis) para a migração sem perder SEO.
+4. Logo em **PNG com fundo transparente ou SVG** (as atuais têm fundo preto).
+5. Gateway de pagamento atual, se existir.
+6. Quantas vagas por plano por cidade (no esboço: Coroa 6, Diamante 10, Rubi 18, Ônix 32).
