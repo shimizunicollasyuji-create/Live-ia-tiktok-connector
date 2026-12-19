@@ -237,6 +237,16 @@ Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programa
   - ordem calculada pelo relógio, igual para todo visitante e para o Google.
 - **Simulador**: grade das próximas 12 trocas por plano, com a posição de cada anunciante, e o cálculo de quantas vezes cada uma fica em 1º por dia.
 
+### 4.9 Cupons
+
+- **Lista** com filtros Ativos / Agendados / Pausados / Encerrados: código, desconto, planos e período em que vale, usos (com barra até o limite), validade e status. 🤖 marca os cupons que a IA pode oferecer.
+- **Tipos de desconto**: % do valor, valor fixo (R$) ou dias extras (ex.: +7 dias na indicação).
+- **Regras por cupom**: planos (Signature, Prestige, Select, Essential), período (mensal e/ou semanal), início e fim, limite total de usos, limite por criadora, só na primeira compra, se vale na renovação automática.
+- **Simulação no checkout**: preço original e preço com cupom para cada plano marcado; alerta quando o desconto passa de 50% e exigência de Admin para descontos altos.
+- **IA do atendimento**: só oferece cupons marcados (ex.: VOLTA50 para quem deixou vencer). Qualquer outro pedido de desconto vai para a equipe.
+- **Link pronto**: `verssary.com.br/anunciar?cupom=CODIGO` abre o cadastro com o cupom aplicado.
+- **Últimos usos** ligados aos Pagamentos (valor original, valor pago, data). Cupons não acumulam. Código duplicado é bloqueado. Histórico de alterações.
+
 ## 5. Cadastro e verificação (obrigatório, não opcional)
 
 Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova de vida) → Perfil → Fotos → Plano e pagamento → Revisão manual → Publicado.

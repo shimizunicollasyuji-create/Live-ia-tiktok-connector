@@ -303,6 +303,15 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 .cdays span,.cslots span{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;text-align:center}
 .cdays span.on,.cslots span.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 @media (max-width:900px){.cal-wrap{grid-template-columns:1fr}}
+/* cupons */
+#cpT tbody tr{cursor:pointer}#cpT tr.on td{background:var(--cream)}
+.code{font:700 13px ui-monospace,Menlo,monospace;letter-spacing:.5px;background:var(--cream);border:1px dashed var(--line2);border-radius:6px;padding:2px 7px;color:var(--gold)}
+.cp-sim{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
+.cp-sim .r{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-top:1px solid #efe6d2}
+.cp-sim .r:first-of-type{border-top:0}
+.cp-sim s{color:var(--muted);margin-right:6px}
+.uso{height:6px;border-radius:99px;background:#efe6d2;margin-top:4px;overflow:hidden;width:90px}.uso i{display:block;height:100%;background:var(--gold2)}
+.cplink{display:flex;gap:6px;margin-top:6px}.cplink input{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
 /* planos & rodízio */
 .pl-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
 #plT tbody tr{cursor:pointer}#plT tr.on td{background:var(--cream)}
@@ -528,6 +537,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <button data-s="criadoras">11 · Admin: Criadoras</button>
   <button data-s="anuncios">12 · Admin: Anúncios</button>
   <button data-s="planosadm">13 · Admin: Planos & rodízio</button>
+  <button data-s="cupons">14 · Admin: Cupons</button>
   <span class="tag">Esboço v0.4 · cores do site atual · fotos substituídas por placeholders</span>
 </div>
 
@@ -969,6 +979,33 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 </div>
 </section>
 
+<!-- ================= 14. CUPONS ================= -->
+<section class="screen" id="cupons">
+<div class="admin">
+  <aside class="side" data-on="cup"></aside>
+  <main class="main">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><h1>Cupons</h1><div class="muted">Descontos para estreia, retorno, indicação e datas especiais. O desconto é aplicado no checkout e aparece no pagamento.</div></div>
+      <button class="btn solid" style="margin-left:auto" onclick="cpNew()">+ Novo cupom</button>
+    </div>
+    <div class="kpis" id="cpK"></div>
+    <div class="cr-wrap" style="grid-template-columns:1.15fr 1fr">
+      <div>
+        <div class="panel" style="overflow:auto">
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><div class="seg" id="cpF"><span class="on" data-f="">Todos</span><span data-f="ativo">Ativos</span><span data-f="agend">Agendados</span><span data-f="pausa">Pausados</span><span data-f="fim">Encerrados</span></div></div>
+          <table class="t" id="cpT"></table>
+        </div>
+        <div class="panel" style="overflow:auto">
+          <h3>Últimos usos <span class="muted" style="font-weight:400;font-size:11px">ligado ao painel de Pagamentos</span></h3>
+          <table class="t" id="cpU"></table>
+        </div>
+      </div>
+      <div class="panel" style="margin:0" id="cpE"></div>
+    </div>
+  </main>
+</div>
+</section>
+
 <!-- ================= 11. CRIADORAS ================= -->
 <section class="screen" id="criadoras">
 <div class="admin">
@@ -1203,7 +1240,7 @@ document.querySelectorAll(".toggle span").forEach(s=>s.onclick=()=>{document.que
 /* ===== Sidebar compartilhada do admin ===== */
 const SIDE=[["OPERAÇÃO",[["geral","Visão geral","admin"],["apr","Aprovações","aprov",7],["cri","Criadoras","criadoras"],["anu","Anúncios","anuncios"],["pla","Planos & rodízio","planosadm"]]],
  ["ESTRUTURA DO SITE",[["loc","Localidades","loc"],["","Categorias & filtros"]]],
- ["FINANCEIRO",[["pag","Pagamentos","pagamentos",3],["","Assinaturas & renovações"],["","Cupons"]]],
+ ["FINANCEIRO",[["pag","Pagamentos","pagamentos",3],["","Assinaturas & renovações"],["cup","Cupons","cupons"]]],
  ["RELACIONAMENTO",[["atend","Atendimento IA","atend",5],["ens","Agenda de ensaios","ensaios",2],["","Denúncias",0,1]]],
  ["CRESCIMENTO",[["","SEO & páginas"],["","Relatórios"],["","Usuários & permissões"],["","Configurações"]]]];
 function buildSide(el,role){const on=el.dataset.on;
@@ -1619,6 +1656,58 @@ function renderRz(){
   rzCd.textContent=fm(rzLeft());}
 setInterval(()=>{if(document.getElementById("planosadm").classList.contains("on")){rzCd.textContent=fm(rzLeft());}},30000);
 
+/* ===== Cupons ===== */
+const PLP=["Signature","Prestige","Select","Essential"];
+const CP=[
+ {c:"ESTREIA10",t:"pct",v:10,pl:[0,1,2,3],per:["m","s"],first:1,ren:0,lim:50,pc:1,u:23,ini:"01/12",fim:"31/12",st:"ativo",ia:0,obs:"Primeira compra de criadora nova"},
+ {c:"NATAL15",t:"pct",v:15,pl:[0,1,2,3],per:["m"],first:0,ren:1,lim:100,pc:1,u:14,ini:"15/12",fim:"25/12",st:"ativo",ia:0,obs:"Campanha de Natal nos stories"},
+ {c:"VOLTA50",t:"fix",v:50,pl:[0,1],per:["m"],first:0,ren:0,lim:0,pc:1,u:8,ini:"01/11",fim:"—",st:"ativo",ia:1,obs:"Para quem deixou vencer há mais de 15 dias"},
+ {c:"INDICA7",t:"dias",v:7,pl:[0,1,2,3],per:["m"],first:1,ren:0,lim:0,pc:1,u:5,ini:"01/10",fim:"—",st:"ativo",ia:1,obs:"Indicada por outra criadora: +7 dias para as duas"},
+ {c:"VERAO25",t:"pct",v:25,pl:[0,1],per:["m","s"],first:0,ren:1,lim:80,pc:1,u:0,ini:"01/01",fim:"15/01",st:"agend",ia:0,obs:"Alta temporada"},
+ {c:"SEMANA20",t:"fix",v:20,pl:[0,1],per:["s"],first:0,ren:0,lim:30,pc:2,u:11,ini:"01/11",fim:"31/12",st:"pausa",ia:0,obs:"Teste do plano semanal"},
+ {c:"BLACK30",t:"pct",v:30,pl:[0,1,2,3],per:["m"],first:0,ren:1,lim:60,pc:1,u:60,ini:"24/11",fim:"30/11",st:"fim",ia:0,obs:"Black Friday · esgotado"}];
+const CUSO=[["Duda","ESTREIA10","Prestige mensal",299,"18/12 16:30"],["Yasmin","NATAL15","Signature mensal",499,"18/12 22:41"],["Lorena","VOLTA50","Signature mensal",499,"18/12 10:12"],["Íris","INDICA7","Essential mensal",149,"17/12 19:03"],["Cecília","ESTREIA10","Select mensal",199,"17/12 14:55"],["Bella","NATAL15","Prestige mensal",299,"16/12 21:20"]];
+const CST={ativo:["ok","Ativo"],agend:["in","Agendado"],pausa:["wa","Pausado"],fim:["bd","Encerrado"]};
+let cpF="",cpSel=0;
+const cpTxt=x=>x.t==="pct"?x.v+"% off":x.t==="fix"?"R$ "+x.v+" off":"+"+x.v+" dias grátis";
+function cpApply(x,v){return x.t==="pct"?Math.round(v*(1-x.v/100)):x.t==="fix"?Math.max(0,v-x.v):v;}
+function cpDesc(x,v){return v-cpApply(x,v);}
+function renderCp(){
+  const at=CP.filter(x=>x.st==="ativo"),US=CUSO.map(u=>{const x=CP.find(y=>y.c===u[1]);return cpDesc(x,u[3]);});
+  const usos=CP.filter(x=>x.st!=="fim").reduce((a,x)=>a+x.u,0);
+  cpK.innerHTML=[["Cupons ativos",at.length,`${CP.filter(x=>x.st==="agend").length} agendado`],["Usos em dezembro",usos,"compras com cupom"],["Desconto concedido",brl(1890),"no mês"],["Receita com cupom",brl(4120),"22% da receita do mês"],["Voltaram com cupom",8,"VOLTA50 · ex-anunciantes"]].map(([l,v,x])=>`<div class="kpi"><span>${l}</span><b>${v}</b><span>${x}</span></div>`).join("");
+  const L=CP.map((x,i)=>[x,i]).filter(([x])=>!cpF||x.st===cpF);
+  cpT.innerHTML=`<thead><tr><th>Código</th><th>Desconto</th><th>Vale para</th><th>Usos</th><th>Validade</th><th>Status</th></tr></thead><tbody>`+L.map(([x,i])=>`<tr class="${i===cpSel?'on':''}" onclick="cpSel=${i};renderCp()"><td style="white-space:nowrap"><span class="code">${x.c}</span>${x.ia?' <span title="a IA pode oferecer">🤖</span>':''}</td><td style="white-space:nowrap"><b>${cpTxt(x)}</b></td><td style="font-size:12px">${x.pl.length===4?'Todos os planos':x.pl.map(i=>PLP[i]).join(", ")}${x.per.length===1?` <span class="muted">· ${x.per[0]==='m'?'mensal':'semanal'}</span>`:''}</td><td style="white-space:nowrap;font-size:12px">${x.u}${x.lim?' / '+x.lim:''}${x.lim?`<div class="uso"><i style="width:${Math.min(100,x.u/x.lim*100)}%"></i></div>`:' <span class="muted">· sem limite</span>'}</td><td style="font-size:12px;white-space:nowrap">${x.ini} → ${x.fim}</td><td><span class="st ${CST[x.st][0]}">${CST[x.st][1]}</span></td></tr>`).join("")+(L.length?'':'<tr><td colspan="6" class="muted">Nenhum cupom.</td></tr>')+'</tbody>';
+  cpU.innerHTML=`<thead><tr><th>Criadora</th><th>Cupom</th><th>Plano</th><th>Valor</th><th>Pago</th><th>Data</th></tr></thead><tbody>`+CUSO.map(([n,c,pl,v,d])=>{const x=CP.find(y=>y.c===c);return `<tr><td><b>${n}</b></td><td><span class="code">${c}</span></td><td style="font-size:12px">${pl}</td><td>${x.t==='dias'?brl(v):'<s class="muted">'+brl(v)+'</s>'}</td><td><b>${brl(cpApply(x,v))}</b>${x.t==='dias'?` <span class="muted" style="font-size:11px">+${x.v} dias</span>`:''}</td><td style="font-size:12px;white-space:nowrap">${d}</td></tr>`}).join("")+'</tbody>';
+  renderCpE();}
+function renderCpE(){const x=CP[cpSel];
+  const chips=(arr,lab,key)=>`<div class="chipsel">${lab.map((l,i)=>{const k=key==="pl"?i:["m","s"][i];return `<span class="${arr.includes(k)?'on':''}" onclick="cpTog('${key}',${JSON.stringify(k).replace(/"/g,"'")})">${l}</span>`}).join("")}</div>`;
+  const dup=CP.some((y,i)=>i!==cpSel&&y.c===x.c);
+  const warn=(x.t==="pct"&&x.v>=40)||(x.t==="fix"&&x.pl.some(i=>x.per.some(p=>{const v=p==="m"?PLN[i].p30:PLN[i].w?PLN[i].p7:0;return v&&x.v>=v*.4;})))||(x.t==="dias"&&x.v>15);
+  let sim=x.pl.flatMap(i=>x.per.filter(p=>p==="m"||PLN[i].w).map(p=>{const v=p==="m"?PLN[i].p30:PLN[i].p7;return `<div class="r"><span>${PLN[i].n} ${p==='m'?'mensal':'semanal'}</span><span>${x.t==='dias'?`${brl(v)} <b class="gold">· ${p==='m'?30:7}+${x.v} dias</b>`:`${cpApply(x,v)<v*.5?'<span style="color:var(--bad);font-size:11px;margin-right:6px">⚠ mais de 50% off</span>':''}<s>${brl(v)}</s><b>${brl(cpApply(x,v))}</b>`}</span></div>`})).join("")||'<div class="muted" style="font-size:12px">Selecione ao menos um plano válido.</div>';
+  cpE.innerHTML=`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="code" style="font-size:18px;padding:4px 10px">${x.c||'NOVO'}</span><span class="st ${CST[x.st][0]}" style="flex:none">${CST[x.st][1]}</span><div style="margin-left:auto;display:flex;gap:6px">${x.st==='ativo'?'<button class="btn" onclick="cpSt(\'pausa\')">Pausar</button>':x.st!=='fim'?'<button class="btn" onclick="cpSt(\'ativo\')">Ativar</button>':''}${x.st!=='fim'?'<button class="btn" style="color:var(--bad)" onclick="cpSt(\'fim\')">Encerrar</button>':'<button class="btn" onclick="cpDup()">Duplicar</button>'}</div></div>
+  <div class="row"><div class="fld"><label>Código</label><div style="display:flex;gap:6px"><input value="${x.c}" style="text-transform:uppercase;font-family:ui-monospace,Menlo,monospace" oninput="cpSet('c',this.value.toUpperCase().replace(/[^A-Z0-9]/g,''))"><button class="btn" style="flex:none;padding:8px 12px" onclick="cpSet('c','VS'+Math.random().toString(36).slice(2,7).toUpperCase());renderCpE()">Gerar</button></div>${dup?'<div style="color:var(--bad);font-size:11px;margin-top:4px">Já existe um cupom com esse código.</div>':''}</div>
+   <div class="fld"><label>Observação interna</label><input value="${x.obs}" oninput="cpSet('obs',this.value,1)"></div></div>
+  <div class="fld" style="margin-top:12px"><label>Tipo de desconto</label><div class="seg" style="display:inline-flex">${[["pct","% do valor"],["fix","Valor fixo (R$)"],["dias","Dias extras"]].map(([k,l])=>`<span class="${x.t===k?'on':''}" onclick="cpSet('t','${k}');renderCpE()">${l}</span>`).join("")}</div>
+   <div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input class="sel" style="width:110px" value="${x.v}" oninput="cpSet('v',+this.value.replace(/\\D/g,'')||0)"><span class="muted" style="font-size:13px">${x.t==='pct'?'% de desconto':x.t==='fix'?'reais de desconto':'dias a mais no período'}</span></div>
+   ${warn?'<div style="font-size:12px;background:#fbf0d9;border-radius:10px;padding:7px 10px;margin-top:8px">⚠ Desconto alto: só o Admin pode ativar.</div>':''}</div>
+  <div class="fld" style="margin-top:12px"><label>Vale para os planos</label>${chips(x.pl,PLP,"pl")}</div>
+  <div class="fld" style="margin-top:10px"><label>Período do plano</label>${chips(x.per,["Mensal · 30 dias","Semanal · 7 dias"],"per")}</div>
+  <div class="cp-sim" id="cpSim"><div style="font-size:11px;color:var(--muted);margin-bottom:4px">Simulação no checkout</div>${sim}</div>
+  <div class="row" style="grid-template-columns:1fr 1fr 1fr 1fr"><div class="fld"><label>Início</label><input value="${x.ini}" oninput="cpSet('ini',this.value,1)"></div><div class="fld"><label>Fim</label><input value="${x.fim}" oninput="cpSet('fim',this.value,1)"></div><div class="fld"><label>Limite total</label><input value="${x.lim||''}" placeholder="sem limite" oninput="cpSet('lim',+this.value||0,1)"></div><div class="fld"><label>Por criadora</label><input value="${x.pc}" oninput="cpSet('pc',+this.value||1,1)"></div></div>
+  <div class="sw" style="margin-top:12px"><div><b>Só na primeira compra</b><small>criadora nunca anunciou antes</small></div><input type="checkbox" ${x.first?'checked':''} onchange="cpSet('first',this.checked?1:0,1)"></div>
+  <div class="sw"><div><b>Vale na renovação automática</b><small>desligado: só em compra feita no checkout</small></div><input type="checkbox" ${x.ren?'checked':''} onchange="cpSet('ren',this.checked?1:0,1)"></div>
+  <div class="sw"><div><b>🤖 A IA do atendimento pode oferecer</b><small>ex.: para quem não renovou. Outros descontos a IA nunca dá: passa para a equipe</small></div><input type="checkbox" ${x.ia?'checked':''} onchange="cpSet('ia',this.checked?1:0);renderCp()"></div>
+  <div class="sw" style="display:block"><div><b>Link pronto para divulgar</b><small>abre o cadastro com o cupom já aplicado</small></div><div class="cplink"><input readonly value="verssary.com.br/anunciar?cupom=${x.c}"><button class="btn" style="padding:8px 12px" onclick="this.textContent='✓ Copiado'">Copiar</button></div></div>
+  <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><button class="btn solid" ${dup||!x.c?'disabled style="opacity:.5"':''} onclick="renderCp();cpE.querySelector('.btn.solid').textContent='✓ Salvo'">Salvar</button><span class="muted" style="font-size:11px">Não acumula com outro cupom. Toda alteração fica no histórico.</span></div>`;}
+function cpSet(k,v,quiet){CP[cpSel][k]=v;if(quiet)return;if(k==="c"){const e=cpE.querySelector(".code");e.textContent=v||"NOVO";cpE.querySelector(".cplink input").value="verssary.com.br/anunciar?cupom="+v;}if(k==="v"){renderCpSim();}}
+function renderCpSim(){const sc=window.scrollY,a=document.activeElement,pos=a&&a.selectionStart;renderCpE();const i=cpE.querySelector('input.sel');i.focus();if(pos!=null)i.setSelectionRange(pos,pos);scrollTo(0,sc);}
+function cpTog(k,v){const a=CP[cpSel][k];const i=a.indexOf(v);i>=0?a.splice(i,1):a.push(v);if(k==="pl")a.sort();renderCpE();}
+function cpSt(st){CP[cpSel].st=st;renderCp();}
+function cpNew(){CP.unshift({c:"",t:"pct",v:10,pl:[0,1,2,3],per:["m"],first:0,ren:0,lim:0,pc:1,u:0,ini:"19/12",fim:"—",st:"agend",ia:0,obs:""});cpSel=0;cpF="";document.querySelectorAll("#cpF span").forEach(y=>y.classList.toggle("on",y.dataset.f===""));renderCp();cpE.querySelector(".fld input").focus();}
+function cpDup(){const x=JSON.parse(JSON.stringify(CP[cpSel]));x.c=x.c+"2";x.u=0;x.st="agend";CP.unshift(x);cpSel=0;renderCp();}
+document.querySelectorAll("#cpF span").forEach(t=>t.onclick=()=>{document.querySelectorAll("#cpF span").forEach(y=>y.classList.remove("on"));t.classList.add("on");cpF=t.dataset.f;renderCp();});
+
 /* ===== Pagamentos ===== */
 const brl=v=>"R$ "+v.toLocaleString("pt-BR");
 const DAYS0=[1290,840,1497,596,1095,1990,349,746,1145,1594,897,1196,646,1795,445,994,1394,1225,1296];
@@ -1675,7 +1764,7 @@ function show(id){
 document.querySelectorAll(".sketchbar button").forEach(b=>b.onclick=()=>show(b.dataset.s));
 addEventListener("resize",carousel);
 
-render();renderPlans("m");renderPl();tick();setInterval(tick,1000);resetAuto();
+render();renderPlans("m");renderPl();renderCp();tick();setInterval(tick,1000);resetAuto();
 </script>
 </body>
 </html>
