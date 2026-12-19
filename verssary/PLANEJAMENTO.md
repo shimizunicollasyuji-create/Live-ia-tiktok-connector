@@ -37,6 +37,14 @@ No painel, os nomes ficam editáveis: dá para trocar depois sem mexer no códig
 - No painel: tela "Planos & rodízio" com a ordem atual e a próxima, uma contagem regressiva e a opção de fixar uma posição manualmente em casos especiais.
 - Argumento de venda: "todas passam pelo 1º lugar várias vezes por dia". Por exemplo, com 9 anúncios na Capa, cada uma fica 2h em 1º lugar a cada 18h.
 
+## 1.15 Formato dos cards na Home
+
+- **Topo da página:** mantém a estrutura da primeira sugestão: breadcrumb, H1 por cidade, busca por cidade, bairro e faixa de valor, e filtros rápidos em chips.
+- **Pódium (Capa):** carrossel com fotos **verticais 9:16**, só com o nome da anunciante. Mostra 4 por vez no computador, 3 no tablet e 2 no celular.
+- **Top 1, 2 e 3 (Editorial, Vitrine, Destaque):** fotos **horizontais 16:9** com nome, ✓ verificada, bairro, idade, valor, status online e número de fotos sobre a imagem. São 3, 4 e 5 colunas no computador; no celular, 1, 1 e 2.
+- Cada plano fica numa caixa própria, e a Capa tem o contorno dourado.
+- A anunciante envia duas fotos de capa: uma 9:16 (para quando estiver na Capa) e uma 16:9 (para os demais planos). Isso entra no passo "Fotos" do cadastro.
+
 ## 1.2 Identidade visual
 
 Cores do site atual: fundo creme (`#faf7f0` / `#f3eee2`), topo e rodapé pretos (`#0b0b0b`), dourado bronze nos títulos e destaques (`#8f6a1c`, `#d8b25a` sobre o preto), títulos com serifa (Noto Serif) e textos em Roboto. Cards brancos com a foto em cima e o nome em dourado com serifa embaixo.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VERSSARY — Esboço visual v0.2</title>
+<title>VERSSARY — Esboço visual v0.4</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Paleta tirada do site atual: creme + preto + dourado bronze */
@@ -57,6 +57,8 @@ header.site nav a:hover{color:var(--goldl)}
 
 /* seções de plano */
 .tier{padding:34px 28px}
+.tier>*,.rotbox{max-width:1240px;margin-left:auto;margin-right:auto}
+.rotbox{margin-top:24px;margin-bottom:24px}
 .tier.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .tier-h{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
 .tier-h h2{font-family:'Noto Serif',serif;font-size:40px;font-weight:500;color:var(--gold);letter-spacing:.02em;line-height:1}
@@ -84,8 +86,28 @@ header.site nav a:hover{color:var(--goldl)}
 .carousel{position:relative}
 .viewport{overflow:hidden}
 .track{display:flex;gap:16px;transition:transform .5s ease}
-.track .card{flex:0 0 calc((100% - 32px)/3)}
-.track .card .img{aspect-ratio:4/5}
+.track{--per:4}
+.track .card{flex:0 0 calc((100% - (var(--per) - 1)*16px)/var(--per))}
+.track .card .img{aspect-ratio:9/16}
+.track .card .lbl{padding:14px 8px}
+.track .card .nm{font-size:19px}
+/* cards 16:9 (Top 1/2/3), como no site atual */
+.wcard{border-radius:16px;overflow:hidden;background:var(--black);box-shadow:0 10px 24px -12px rgba(0,0,0,.45);transition:transform .2s}
+.wcard:hover{transform:translateY(-3px)}
+.wcard .img{position:relative;aspect-ratio:16/9;background:linear-gradient(120deg,var(--ph1),var(--ph2));display:flex;align-items:center;justify-content:center;cursor:pointer}
+.wcard .img .v{font-family:'Noto Serif';font-size:64px;color:rgba(255,255,255,.35)}
+.wcard .bot{padding:16px 22px 14px}
+.wcard .nm{font-family:'Noto Serif',serif;color:#fff;font-weight:700;font-size:24px;line-height:1.2}
+.wcard .more{background:none;border:0;color:#bdb39f;font:500 13px Roboto;margin-top:10px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.wcard .more i{font-style:normal;transition:transform .2s}
+.wcard.open .more i{transform:rotate(180deg)}
+.wcard .det{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;color:#d9d0bd;font-size:13px}
+.wcard.open .det{display:grid}
+.wcard .det b{display:block;color:#8d846f;font-size:11px;font-weight:500}
+.wcard .det .act{grid-column:span 2;display:flex;gap:8px;margin-top:4px}
+.wcard .det .act a{flex:1;justify-content:center}
+.g3 .wcard .nm{font-size:20px}.g4 .wcard .nm{font-size:17px}.g4 .wcard .bot{padding:12px 14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
 .arrow{position:absolute;top:42%;width:46px;height:46px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.9);color:var(--gold);font-size:20px;cursor:pointer;z-index:2}
 .arrow.l{left:-14px}.arrow.r{right:-14px}
 .pager{text-align:center;color:var(--muted);margin-top:12px;font-size:13px;display:flex;justify-content:center;gap:8px;align-items:center}
@@ -215,10 +237,40 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   header.site nav{display:none}
   .hero h1{font-size:34px}.hero .ph-hero{display:none}
   .g4,.g5,.g6{grid-template-columns:repeat(2,1fr)}
-  .track .card{flex:0 0 78%}
+  .g2,.g3{grid-template-columns:1fr}
   .tier-h h2{font-size:30px}
   .profile,.two,.plans,.kpis,.inbox,.admin{grid-template-columns:1fr}
 }
+/* v0.3: formato da v0.1 com as cores do site atual */
+.crumbs{padding:8px 28px;color:var(--muted);font-size:12px}
+.hero1{padding:22px 28px 10px;text-align:center}
+.hero1 h1{font-family:'Noto Serif',serif;font-size:40px;font-weight:500;line-height:1.15}
+.hero1 h1 em{font-style:normal;color:var(--gold)}
+.hero1 p{color:var(--muted);margin-top:6px}
+.search1{max-width:880px;margin:18px auto 0;display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px}
+.search1 select{flex:1;background:var(--cream);border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:11px 14px;font:14px Roboto}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line2);border-radius:99px;padding:6px 13px;color:var(--muted);font-size:13px;cursor:pointer;background:#fff}
+.chip.on{border-color:var(--gold);color:#fff;background:var(--gold)}
+.tier.box{margin:18px auto;max-width:1300px;border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff}
+.tier.box>*{max-width:none}
+.tier.box.coroa{border-color:var(--goldl);box-shadow:0 0 40px -14px rgba(184,138,46,.55)}
+.tier.box .tier-h h2{font-size:24px;font-weight:600}
+.tier.box .tier-h .ico{color:var(--gold2);font-size:18px}
+.tier.box .tier-h .badge{margin-left:auto}
+.card16{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:linear-gradient(120deg,var(--ph1),var(--ph2));cursor:pointer;border:1px solid var(--line);transition:transform .2s;display:flex;align-items:center;justify-content:center}
+.card16:hover{transform:translateY(-3px);border-color:var(--gold)}
+.card16 .v{font-family:'Noto Serif';font-size:48px;color:rgba(255,255,255,.35)}
+.card16 .top{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;font-size:10px;font-weight:500}
+.card16 .info{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff}
+.card16 .nm{font-family:'Noto Serif',serif;font-weight:700;font-size:16px}
+.card16 .vf{color:var(--goldl);font-size:12px}
+.card16 .mt{font-size:11px;color:#e4dccb}
+.card16 .pr{font-size:12px;color:var(--goldl);font-weight:700}
+.g5 .card16 .nm{font-size:13px}.g5 .card16 .mt{font-size:10px}
+.rotbox{max-width:1300px;margin:18px auto}
+@media (max-width:1356px){.rotbox,.tier.box{margin-left:28px;margin-right:28px}}
+@media (max-width:760px){header.site{padding:12px 14px}header.site .logo .word{font-size:16px;letter-spacing:.2em}header.site .right .btn:not(.dark){display:none}header.site .btn.dark{padding:8px 10px;font-size:12px}.rotbox{margin:14px 10px}.search1{flex-direction:column;border-radius:18px}.g3,.g4{grid-template-columns:1fr}.g5{grid-template-columns:repeat(2,1fr)}.hero1 h1{font-size:28px}.tier.box{margin:14px 10px}}
 </style>
 </head>
 <body>
@@ -230,29 +282,30 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <button data-s="cadastro">4 · Cadastro da criadora</button>
   <button data-s="admin">5 · Painel admin</button>
   <button data-s="atend">6 · Atendimento IA</button>
-  <span class="tag">Esboço v0.2 · cores do site atual · fotos substituídas por placeholders</span>
+  <span class="tag">Esboço v0.4 · cores do site atual · fotos substituídas por placeholders</span>
 </div>
 
 <!-- ================= 1. HOME ================= -->
 <section class="screen on" id="home">
 <header class="site">
   <a class="logo" href="#"><img class="v" src="assets/icone-v.png" alt="V"><span class="word">VERSSARY</span></a>
-  <nav><a href="#">Curitiba ▾</a><a href="#">Bairros</a><a href="#">Novidades</a><a href="#">Contato</a></nav>
-  <div class="right"><a class="btn dark" href="#" onclick="show('planos')">Anunciar na VERSSARY</a></div>
+  <nav><a href="#">Curitiba ▾</a><a href="#">Bairros</a><a href="#">Novidades</a><a href="#">Verificadas</a><a href="#">Blog</a></nav>
+  <div class="right"><a class="btn" href="#" style="background:transparent;color:var(--goldl);border-color:#5a4620">Entrar</a><a class="btn dark" href="#" onclick="show('planos')">Anunciar na VERSSARY</a></div>
 </header>
 
-<div class="searchbar">
-  <div class="field">📍 Buscar bairro em Curitiba</div>
-  <div class="field ref">☰ Refine por atendimento, características e localização <span class="ar">→</span></div>
-</div>
-
-<div class="hero">
-  <div style="max-width:62%">
-    <div class="kick">✓ PERFIS REAIS</div>
-    <h1>Mais que encontros,<br><em>experiências únicas.</em> <span class="note">H1 com palavra-chave</span></h1>
-    <p>Acompanhantes em Curitiba, Paraná, com discrição, liberdade e exclusividade.</p>
+<div class="crumbs">Início › Paraná › Curitiba <span class="note">SEO: breadcrumb + schema BreadcrumbList</span></div>
+<div class="hero1">
+  <h1>Acompanhantes em <em>Curitiba</em> <span class="note">H1 dinâmico por cidade</span></h1>
+  <p>Perfis verificados com documento e selfie · atualizados diariamente</p>
+  <div class="search1">
+    <select><option>📍 Curitiba</option><option>São José dos Pinhais</option><option>Londrina</option></select>
+    <select><option>Todos os bairros</option><option>Batel</option><option>Centro</option><option>Água Verde</option><option>Bigorrilho</option></select>
+    <select><option>Faixa de valor</option><option>até R$ 200</option><option>R$ 200–400</option><option>R$ 400+</option></select>
+    <button class="btn solid">Buscar</button>
   </div>
-  <div class="ph-hero">V</div>
+  <div class="chips">
+    <span class="chip on">✓ Verificadas</span><span class="chip">● Disponível agora</span><span class="chip">Com local</span><span class="chip">Atende em hotel</span><span class="chip">Com vídeo</span><span class="chip">Novas na semana</span>
+  </div>
 </div>
 
 <div class="rotbox">
@@ -262,8 +315,8 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <button class="btn" onclick="simulate()">▶ Simular +2h</button>
 </div>
 
-<div class="tier">
-  <div class="tier-h"><h2 id="t-0-name">PÓDIUM</h2><span class="desc" id="t-0-desc"></span><span class="rot">⟳ rotativo · 2h</span><a class="btn" href="#">Ver tudo →</a></div>
+<div class="tier box coroa">
+  <div class="tier-h"><span class="ico">👑</span><h2 id="t-0-name">PÓDIUM</h2><span class="desc" id="t-0-desc"></span><span class="rot">⟳ rotativo · 2h</span><span class="badge">MAIOR VISIBILIDADE</span></div>
   <div class="carousel">
     <button class="arrow l" onclick="move(-1)">←</button>
     <div class="viewport"><div class="track" id="track"></div></div>
@@ -272,19 +325,19 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <div class="pager" id="pager"></div>
 </div>
 
-<div class="tier alt">
-  <div class="tier-h"><h2 id="t-1-name">TOP 1</h2><span class="desc" id="t-1-desc"></span><span class="rot">⟳ rotativo · 2h</span></div>
-  <div class="grid g4" id="g1"></div>
+<div class="tier box">
+  <div class="tier-h"><span class="ico">★</span><h2 id="t-1-name">TOP 1</h2><span class="desc" id="t-1-desc"></span><span class="rot">⟳ rotativo · 2h</span></div>
+  <div class="grid g3" id="g1"></div>
 </div>
 
-<div class="tier">
-  <div class="tier-h"><h2 id="t-2-name">TOP 2</h2><span class="desc" id="t-2-desc"></span><span class="rot">⟳ rotativo · 2h</span></div>
-  <div class="grid g5" id="g2"></div>
+<div class="tier box">
+  <div class="tier-h"><span class="ico">★★</span><h2 id="t-2-name">TOP 2</h2><span class="desc" id="t-2-desc"></span><span class="rot">⟳ rotativo · 2h</span></div>
+  <div class="grid g4" id="g2"></div>
 </div>
 
-<div class="tier alt">
-  <div class="tier-h"><h2 id="t-3-name">TOP 3</h2><span class="desc" id="t-3-desc"></span><span class="rot">⟳ rotativo · 2h</span></div>
-  <div class="grid g6" id="g3"></div>
+<div class="tier box">
+  <div class="tier-h"><span class="ico">★★★</span><h2 id="t-3-name">TOP 3</h2><span class="desc" id="t-3-desc"></span><span class="rot">⟳ rotativo · 2h</span></div>
+  <div class="grid g5" id="g3"></div>
 </div>
 
 <div class="seo-block">
@@ -474,8 +527,8 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 <script>
 /* ===== Nomes dos planos (opção escolhida no esboço: "Passarela") ===== */
 const TIERS=[
-  {name:"CAPA",      pos:"Pódium · carrossel no topo", desc:"O topo absoluto da página, em carrossel", vagas:9},
-  {name:"EDITORIAL", pos:"Top 1", desc:"Primeira galeria, logo abaixo da Capa", vagas:8},
+  {name:"CAPA",      pos:"Pódium · carrossel no topo", desc:"O topo absoluto — carrossel", vagas:9},
+  {name:"EDITORIAL", pos:"Top 1", desc:"Primeira galeria abaixo da Capa", vagas:8},
   {name:"VITRINE",   pos:"Top 2", desc:"Seção intermediária da página", vagas:10},
   {name:"DESTAQUE",  pos:"Top 3", desc:"Acima dos perfis básicos", vagas:12},
 ];
@@ -492,6 +545,14 @@ const SLOT=2*60*60*1000;let sim=0;
 const block=()=>Math.floor(Date.now()/SLOT)+sim;
 function rotate(list,k){const s=k%list.length;return list.slice(s).concat(list.slice(0,s));}
 
+function podium(ad){
+  return `<div class="card" onclick="show('perfil')"><div class="img"><span class="v">V</span></div><div class="lbl"><div class="nm">${ad.n}</div></div></div>`;
+}
+function wide(ad){
+  return `<div class="card16" onclick="show('perfil')"><span class="v">V</span>
+  <div class="top">${ad.on?'<span class="pill ok">Online</span>':'<span class="pill">Hoje 18h</span>'}<span class="pill">📷 ${8+ad.a%9}</span></div>
+  <div class="info"><div class="nm">${ad.n} <span class="vf">✓</span></div><div class="mt">${ad.b} · ${ad.a} anos</div><div class="pr">R$ ${250+(ad.a%5)*50}/h</div></div></div>`;
+}
 function card(ad,i,cls=""){
   return `<div class="card ${cls}" onclick="show('perfil')"><div class="img"><span class="v">V</span>
   <div class="top">${ad.on?'<span class="pill ok">Online</span>':'<span class="pill">Hoje 18h</span>'}<span class="pill">✓ Verificada</span></div>
@@ -500,24 +561,25 @@ function card(ad,i,cls=""){
 
 /* carrossel */
 let page=0,per=3,timer;
-function perPage(){return innerWidth<760?1:3}
+function perPage(){return innerWidth<760?2:innerWidth<1100?3:4}
 function renderCarousel(list){
   per=perPage();
-  document.getElementById("track").innerHTML=list.map((a,i)=>card(a,i)).join("");
+  const tr=document.getElementById("track");tr.style.setProperty("--per",per);tr.innerHTML=list.map(a=>podium(a)).join("");
   const pages=Math.ceil(list.length/per);page=Math.min(page,pages-1);
   document.getElementById("pager").innerHTML=Array.from({length:pages},(_,i)=>`<span class="dot ${i===page?'on':''}" onclick="go(${i})"></span>`).join("")+` <span style="margin-left:6px">${page+1} / ${pages}</span>`;
   slide();
 }
 function slide(){const tr=document.getElementById("track");const w=tr.parentElement.clientWidth+16;tr.style.transform=`translateX(-${page*w}px)`;}
-function go(i){page=i;render();}
-function move(d){const pages=Math.ceil(ads[0].length/per);page=(page+d+pages)%pages;render();resetAuto();}
+const carousel=()=>renderCarousel(rotate(ads[0],block()));
+function go(i){page=i;carousel();}
+function move(d){const pages=Math.ceil(ads[0].length/per);page=(page+d+pages)%pages;carousel();resetAuto();}
 function resetAuto(){clearInterval(timer);timer=setInterval(()=>move(1),5000);}
 
 function render(){
   const k=block();
   TIERS.forEach((t,i)=>{document.getElementById(`t-${i}-name`).textContent=t.name;document.getElementById(`t-${i}-desc`).textContent=t.desc;});
   renderCarousel(rotate(ads[0],k));
-  ["g1","g2","g3"].forEach((id,j)=>{document.getElementById(id).innerHTML=rotate(ads[j+1],k).map((a,i)=>card(a,i,j>0?"sm":"")).join("");});
+  ["g1","g2","g3"].forEach((id,j)=>{document.getElementById(id).innerHTML=rotate(ads[j+1],k).map(a=>wide(a)).join("");});
   /* admin: ordem atual de cada plano */
   document.getElementById("rotAdmin").innerHTML=TIERS.map((t,i)=>{const r=rotate(ads[i],k);
     return `<div style="margin:8px 0 4px;font-size:12px"><b class="gold">${t.name}</b> <span class="muted">· ${t.pos}</span></div><div class="slots">${r.map((a,j)=>`<div class="slot ${j===0?'first':''}">${j+1}. ${a.n}</div>`).join("")}</div>`}).join("");
@@ -561,7 +623,7 @@ function show(id){
   scrollTo(0,0);if(id==="home")slide();
 }
 document.querySelectorAll(".sketchbar button").forEach(b=>b.onclick=()=>show(b.dataset.s));
-addEventListener("resize",()=>render());
+addEventListener("resize",carousel);
 
 render();renderPlans("m");tick();setInterval(tick,1000);resetAuto();
 </script>
