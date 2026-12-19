@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="assets/favicon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VERSSARY — Esboço visual v0.4</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -31,7 +32,8 @@ a{color:inherit;text-decoration:none}
 /* header preto como no site atual */
 header.site{display:flex;align-items:center;gap:18px;padding:14px 28px;background:var(--black)}
 header.site .logo{display:flex;align-items:center;gap:12px}
-header.site .logo img.v{height:38px}
+header.site .logo img.v{height:34px}
+header.site .logo img.wm{height:24px}
 header.site .logo .word{font-family:'Noto Serif',serif;color:var(--goldl);letter-spacing:.32em;font-size:22px;font-weight:600}
 header.site nav{display:flex;gap:22px;margin-left:28px;color:#cfc6b4;font-weight:500}
 header.site nav a:hover{color:var(--goldl)}
@@ -620,7 +622,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 <!-- ================= 1. HOME ================= -->
 <section class="screen on" id="home">
 <header class="site">
-  <a class="logo" href="#"><img class="v" src="assets/icone-v.png" alt="V"><span class="word">VERSSARY</span></a>
+  <a class="logo" href="#"><img class="v" src="assets/v-dourado-web.png" alt=""><img class="wm" src="assets/verssary-dourado-web.png" alt="VERSSARY"></a>
   <nav><a href="#">Curitiba ▾</a><a href="#">Bairros</a><a href="#">Novidades</a><a href="#">Verificadas</a><a href="#">Blog</a></nav>
   <div class="right"><a class="btn" href="#" style="background:transparent;color:var(--goldl);border-color:#5a4620">Entrar</a><a class="btn dark" href="#" onclick="show('planos')">Anunciar na VERSSARY</a></div>
 </header>
@@ -686,7 +688,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 <!-- ================= 2. PERFIL ================= -->
 <section class="screen" id="perfil">
 <header class="site">
-  <a class="logo" href="#"><img class="v" src="assets/icone-v.png" alt="V"><span class="word">VERSSARY</span></a>
+  <a class="logo" href="#"><img class="v" src="assets/v-dourado-web.png" alt=""><img class="wm" src="assets/verssary-dourado-web.png" alt="VERSSARY"></a>
   <div class="right"><a class="btn dark" href="#">Anunciar na VERSSARY</a></div>
 </header>
 <div style="padding:10px 28px;color:var(--muted);font-size:12px">Início › Curitiba › Batel › Angel <span class="note">URL: /curitiba/batel/angel</span></div>
@@ -721,7 +723,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 <!-- ================= 3. PLANOS ================= -->
 <section class="screen" id="planos">
 <header class="site">
-  <a class="logo" href="#"><img class="v" src="assets/icone-v.png" alt="V"><span class="word">VERSSARY</span></a>
+  <a class="logo" href="#"><img class="v" src="assets/v-dourado-web.png" alt=""><img class="wm" src="assets/verssary-dourado-web.png" alt="VERSSARY"></a>
   <div class="right"><a class="btn dark" href="#">Já sou anunciante</a></div>
 </header>
 <div class="plans-wrap">
@@ -736,7 +738,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 <!-- ================= 4. CADASTRO ================= -->
 <section class="screen" id="cadastro">
 <header class="site">
-  <a class="logo" href="#"><img class="v" src="assets/icone-v.png" alt="V"><span class="word">VERSSARY</span></a>
+  <a class="logo" href="#"><img class="v" src="assets/v-dourado-web.png" alt=""><img class="wm" src="assets/verssary-dourado-web.png" alt="VERSSARY"></a>
   <div class="right" style="color:#cfc6b4">Cadastro de criadora</div>
 </header>
 <div class="wizard">
@@ -1442,8 +1444,8 @@ const SIDE=[["OPERAÇÃO",[["geral","Visão geral","admin"],["apr","Aprovações
  ["RELACIONAMENTO",[["atend","Atendimento IA","atend",5],["ens","Agenda de ensaios","ensaios",2],["den","Denúncias","denuncias",7]]],
  ["CRESCIMENTO",[["","SEO & páginas"],["rel","Relatórios","relatorios"],["usr","Usuários & permissões","usuarios"],["cfg","Configurações","config"]]]];
 function buildSide(el,role){const on=el.dataset.on;
-  if(role==="equipe"){el.innerHTML='<div class="brand"><img src="assets/icone-v.png" alt=""><b class="serif" style="color:var(--goldl)">Equipe</b></div><div class="grp">AGENDAMENTO</div><a class="on">Agenda de ensaios</a><a>Meu perfil</a><a>Sair</a>';return;}
-  el.innerHTML='<div class="brand"><img src="assets/icone-v.png" alt=""><b class="serif" style="color:var(--goldl)">Admin</b></div>'+
+  if(role==="equipe"){el.innerHTML='<div class="brand"><img src="assets/v-dourado-web.png" alt=""><b class="serif" style="color:var(--goldl)">Equipe</b></div><div class="grp">AGENDAMENTO</div><a class="on">Agenda de ensaios</a><a>Meu perfil</a><a>Sair</a>';return;}
+  el.innerHTML='<div class="brand"><img src="assets/v-dourado-web.png" alt=""><b class="serif" style="color:var(--goldl)">Admin</b></div>'+
   SIDE.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([k,l,go,n])=>`<a class="${k&&k===on?'on':''}" ${go?`onclick="show('${go}')"`:''}>${l}${n?` <span class="n">${n}</span>`:''}</a>`).join("")).join("");}
 document.querySelectorAll("aside.side").forEach(el=>buildSide(el,"admin"));
 
@@ -2023,7 +2025,7 @@ function cfgBodyH(){switch(cfgTab){
   <div class="row">${F("Nome do site","VERSSARY")}${F("Domínio","verssary.com.br","","disabled style='opacity:.7'")}</div>
   <div class="row">${F("WhatsApp do suporte (para criadoras)","(41) 99999-0000")}${F("E-mail de contato","contato@verssary.com.br")}</div>
   <div class="row">${F("Cidade padrão da home","Curitiba")}${F("Fuso horário","América/São Paulo (Brasília)","","disabled style='opacity:.7'")}</div>
-  <div class="row"><div class="fld"><label>Logo</label><div class="upl"><img src="assets/logo-verssary.png" alt=""><div style="font-size:12px"><b>logo-verssary.png</b><div class="muted">PNG transparente ou SVG fica melhor</div></div><button class="btn" style="margin-left:auto;padding:6px 12px;font-size:12px">Trocar</button></div></div>
+  <div class="row"><div class="fld"><label>Logo</label><div class="upl"><img src="assets/verssary-dourado-web.png" alt=""><div style="font-size:12px"><b>verssary-dourado.png</b><div class="muted">PNG transparente ✓ · ícone V usado no favicon</div></div><button class="btn" style="margin-left:auto;padding:6px 12px;font-size:12px">Trocar</button></div></div>
    <div class="fld"><label>Cores do site</label><div class="swatch"><i style="background:#faf7f0"></i><i style="background:#0b0b0b"></i><i style="background:#8f6a1c"></i><i style="background:#d8b25a"></i><i style="background:#f5efe2"></i></div><div class="muted" style="font-size:11px;margin-top:5px">Creme, preto e dourado: as cores atuais do site.</div></div></div>`;
  case "pag":return `<h2>Pagamento</h2><div style="font-size:12px;background:#fbf0d9;border-radius:10px;padding:9px 12px;margin-top:8px">⚠ <b>A definir:</b> qual meio de pagamento você usa hoje? Muitos intermediários proíbem esta categoria de anúncio. As opções abaixo mostram como fica em cada caso.</div>
   <div class="fld" style="margin-top:12px"><label>Como a criadora paga</label><div class="seg" style="display:inline-flex"><span class="on">Pix direto na sua conta</span><span>Intermediário de pagamento</span></div></div>

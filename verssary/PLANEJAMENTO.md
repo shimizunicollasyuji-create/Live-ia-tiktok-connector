@@ -95,7 +95,7 @@ Padrões dos sites de anúncios do setor (ex.: Fatal Model, que funciona como ma
 **Limitações reais**
 - O Google classifica o site como adulto: ele **não aparece com SafeSearch ligado** e **Google Ads é proibido**. O tráfego virá do orgânico, de busca direta e de indicação.
 - Sem compra de backlinks em massa (risco de penalização). Prefira diretórios do nicho e menções.
-- Migração do site atual: **mapear todas as URLs antigas e redirecionar cada uma com 301**. É o passo mais importante para não perder as posições que o site já tem.
+- Migração do site atual: **não é necessária**. O site antigo tinha só 3 cadastros de teste, então o novo começa do zero, sem redirecionamentos.
 
 ---
 
@@ -345,8 +345,8 @@ Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova d
 
 | Fase | Entrega | Duração estimada |
 |---|---|---|
-| **0. Definições** | Aprovar o esboço, os nomes dos planos, levantar URLs atuais, escolher gateway e hospedagem | 1 semana |
-| **1. Site público + SEO** | Home, cidade, bairro, perfil, planos; SSR, schema, sitemap, redirecionamentos 301 | 3–4 semanas |
+| **0. Definições** | ✓ Esboço aprovado, ✓ nomes dos planos, ✓ logos; falta escolher pagamento (depois) e hospedagem | concluída |
+| **1. Site público + SEO** | Home, cidade, bairro, perfil, planos; SSR, schema, sitemap | 3–4 semanas |
 | **2. Cadastro + verificação** | Wizard da criadora, upload seguro, fila de aprovação | 2 semanas |
 | **3. Painel admin + pagamentos** | Módulos da seção 4, Pix com webhook, localidades, renovações | 3 semanas |
 | **4. Atendimento IA** | Chat no painel e/ou Telegram/WhatsApp, resumos, ações rápidas | 2 semanas |
@@ -354,11 +354,11 @@ Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova d
 
 ---
 
-## 10. O que preciso de você para seguir
+## 10. Situação das definições
 
-1. Aprovar ou ajustar o esboço e os **nomes dos planos**.
-2. Lista de **cidades e bairros** atendidos hoje (e próximas cidades).
-3. Acesso ou export do site atual (URLs, perfis) para a migração sem perder SEO.
-4. Logo em **PNG com fundo transparente ou SVG** (as atuais têm fundo preto).
-5. Gateway de pagamento atual, se existir.
-6. ~~Vagas por plano~~: definido, **sem limite**. Início **só em Curitiba**.
+1. ✓ **Esboço aprovado** (18 telas) e **nomes dos planos** (Signature, Prestige, Select, Essential).
+2. ✓ **Cidades**: só Curitiba no início. **Bairros**: a base começa com os 75 bairros oficiais de Curitiba. Cada bairro vira página no Google quando tiver anúncios; antes disso, fica fora do índice.
+3. ✓ **Site antigo**: não precisa migrar (só 3 cadastros de teste).
+4. ✓ **Logos** com fundo transparente: `assets/v-dourado.png` (ícone e favicon) e `assets/verssary-dourado.png` (nome).
+5. ⏳ **Pagamento / Pix**: será definido depois. O sistema nasce com a cobrança separada do resto, para ligar o meio escolhido sem refazer nada.
+6. ✓ **Vagas por plano**: sem limite.
