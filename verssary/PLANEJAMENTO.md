@@ -148,7 +148,15 @@ Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programa
 - Cores por situação: confirmado, aguardando confirmação, realizado e livre.
 - **Remarcar / Faltou → remarcar:** escolhe o ensaio, clica em outro horário livre (ou abre um novo) e ele muda. O horário antigo volta a ficar livre.
 - **Aguardando agendamento:** quem pagou o plano e ainda não marcou. A IA envia o link logo após o pagamento e lembra a cada 3 dias.
-- **Etapas:** Agendado → Confirmado → Realizado → Em edição → Fotos entregues → Publicado no perfil, com checklist (pagamento, presença, lembrete na véspera, capas 9:16 e 16:9).
+- **Passo a passo de cada ensaio (no lugar de caixinhas soltas):** cada etapa é um cartão com **um botão grande** para a próxima ação, e a etapa da vez fica destacada:
+  1. Pagamento do plano: **automático** (vem do módulo de pagamentos).
+  2. Lembrete na véspera: **automático**, com botão "Reenviar".
+  3. Presença confirmada: a criadora confirma pelo link da mensagem, ou a equipe toca em **"✓ Confirmou"**.
+  4. Ensaio realizado: **"✓ Realizado"**, liberado depois da confirmação.
+  5. Capas fotografadas: toca em **9:16** e **16:9** quando cada uma estiver feita.
+  6. Fotos entregues: **"📤 Enviar fotos"**, que vai para a edição e a publicação no perfil.
+- Cada marcação registra **quem fez e quando** (ex.: "Carla (equipe) · 19/12 14:32") e tem "desfazer" para erros de toque.
+- **Acesso "Equipe de agendamento":** menu só com a Agenda. Pode abrir horários, agendar, remarcar e marcar etapas. **Não vê** pagamentos, valores, documentos nem as outras áreas. Configurado em *Usuários & permissões*.
 - **Visão da criadora:** vê só os horários livres que você abriu, escolhe e confirma. Se tiver um imprevisto, remarca pelo painel dela.
 
 ### 4.3 Pagamentos
