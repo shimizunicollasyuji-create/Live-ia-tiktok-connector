@@ -140,6 +140,17 @@ Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programa
 
 ---
 
+### 4.2 Agenda de ensaios
+
+- **Calendário semanal** (com visões de mês e lista) com horários de 1h30, em cores: confirmado, aguardando confirmação, realizado, livre, bloqueado ou feriado. Clicar num horário livre agenda; clicar num ensaio abre os detalhes.
+- **Aguardando agendamento:** quem pagou o plano e ainda não marcou o ensaio. A IA do atendimento envia o link de agendamento logo após o pagamento e lembra a cada 3 dias.
+- **Etapas de cada ensaio:** Agendado → Confirmado → Realizado → Em edição → Fotos entregues → Publicado no perfil, com checklist (pagamento, presença, lembrete de 24h, capas 9:16 e 16:9).
+- **Pós-ensaio:** acompanha a edição e publica as fotos direto no perfil da anunciante.
+- **Visão da criadora:** no painel dela, escolhe o dia e o horário entre os livres. Remarcação grátis até 24h antes, com lembrete na véspera.
+- **Horários & regras (configurável):** dias e horários de atendimento, duração, fotógrafos, bloqueios e feriados, regra de 1 ensaio por anúncio e o que acontece se ela faltar.
+
+---
+
 ## 5. Cadastro e verificação (obrigatório, não opcional)
 
 Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova de vida) → Perfil → Fotos → Plano e pagamento → Revisão manual → Publicado.
