@@ -256,6 +256,19 @@ Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programa
 - **Regras automáticas**: suspensão imediata em casos críticos (sempre ligada), 3 denúncias de golpe em 24h suspendem o anúncio, troca de WhatsApp com denúncia sobe a prioridade, busca reversa de fotos, agrupamento e proteção contra denúncia em massa (limite por aparelho e captcha).
 - **No site**: botão "Denunciar anúncio" em todo perfil e link no rodapé, com lista de motivos.
 
+### 4.11 Relatórios
+
+- **Período**: 7 dias, mês atual ou 30 dias; exportar planilha.
+- **Indicadores**: receita, visitas, cliques no WhatsApp, taxa de clique e renovação, com comparação com o período anterior.
+- **Gráfico por dia**: visitas, cliques ou receita.
+- **De onde vêm as visitas**: Google orgânico, direto, redes sociais, outros sites.
+- **Desempenho por plano**: visualizações e cliques por anúncio, receita e renovação. Serve de argumento de venda (ex.: Signature recebe 2,9× mais cliques que Essential).
+- **Bairros**: visitas, anúncios e visitas por anúncio, com destaque "falta oferta" para captar criadoras.
+- **Funil de cadastro**: iniciaram → enviaram documento → aprovadas → pagaram → no ar, com a taxa de cada etapa.
+- **Google (Search Console)**: páginas indexadas, cliques, posição média e posição das principais buscas por bairro.
+- **Relatório mensal automático para a criadora** (Signature e Prestige) pelo WhatsApp: visualizações, cliques, vezes em 1º lugar, dicas e lembrete de renovação.
+- **Resumos para o dono**: diário (WhatsApp), semanal (e-mail), alertas (queda de visitas, pagamentos recusados, denúncia crítica) e fechamento do mês para a contabilidade.
+
 ## 5. Cadastro e verificação (obrigatório, não opcional)
 
 Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova de vida) → Perfil → Fotos → Plano e pagamento → Revisão manual → Publicado.

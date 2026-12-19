@@ -303,6 +303,25 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 .cdays span,.cslots span{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;text-align:center}
 .cdays span.on,.cslots span.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 @media (max-width:900px){.cal-wrap{grid-template-columns:1fr}}
+/* relatórios */
+.rp2{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start}
+.rp2b{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+#rpSvg{width:100%;height:230px;display:block}
+#rpSvg .gl{stroke:#efe6d2}#rpSvg text{font:10px Roboto;fill:var(--muted)}
+#rpSvg .ln{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linejoin:round}
+#rpSvg .ar{fill:url(#rpGr)}
+#rpSvg circle.h{fill:transparent;cursor:pointer}#rpSvg circle.h:hover{fill:var(--gold)}
+.hb{display:grid;grid-template-columns:120px 1fr 46px;gap:8px;align-items:center;font-size:12px;margin:7px 0}
+.hb .bar{margin:0}.hb b{text-align:right}
+.fun{display:flex;flex-direction:column;gap:5px}
+.fun div{display:grid;grid-template-columns:150px 1fr 70px;gap:8px;align-items:center;font-size:12px}
+.fun i{display:block;height:22px;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--goldl))}
+.fun span:last-child{text-align:right;color:var(--muted)}
+.kw td:nth-child(2){font-weight:700}.up{color:var(--ok);font-size:11px}.dn{color:var(--bad);font-size:11px}
+.cr-rep{background:var(--black);color:var(--cream);border-radius:14px;padding:14px;font-size:12px}
+.cr-rep b.g{color:var(--goldl);font:700 20px 'Noto Serif',serif;display:block}
+.cr-rep .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.cr-rep .gr div{background:#1b1914;border-radius:10px;padding:8px}
 /* denúncias */
 #dnT tbody tr{cursor:pointer}#dnT tr.on td{background:var(--cream)}
 .sev{font-size:10px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap;letter-spacing:.3px}
@@ -552,6 +571,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <button data-s="planosadm">13 · Admin: Planos & rodízio</button>
   <button data-s="cupons">14 · Admin: Cupons</button>
   <button data-s="denuncias">15 · Admin: Denúncias</button>
+  <button data-s="relatorios">16 · Admin: Relatórios</button>
   <span class="tag">Esboço v0.4 · cores do site atual · fotos substituídas por placeholders</span>
 </div>
 
@@ -1050,6 +1070,47 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 </div>
 </section>
 
+<!-- ================= 16. RELATÓRIOS ================= -->
+<section class="screen" id="relatorios">
+<div class="admin">
+  <aside class="side" data-on="rel"></aside>
+  <main class="main">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><h1>Relatórios</h1><div class="muted">Como o site está indo: dinheiro, visitas, planos, bairros, cadastro de criadoras e Google.</div></div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="seg" id="rpP"><span data-n="7">7 dias</span><span class="on" data-n="19">Dezembro</span><span data-n="30">30 dias</span></div><button class="btn" onclick="this.textContent='✓ Planilha gerada'">⬇ Exportar planilha</button></div>
+    </div>
+    <div class="kpis" id="rpK"></div>
+    <div class="rp2">
+      <div class="panel"><h3><span id="rpTit">Visitas por dia</span><div class="seg" id="rpM" style="font-size:12px"><span class="on" data-m="vis">Visitas</span><span data-m="clk">Cliques no WhatsApp</span><span data-m="rec">Receita</span></div></h3><svg id="rpSvg" viewBox="0 0 640 230" preserveAspectRatio="none"></svg><div class="muted" style="font-size:11px" id="rpNote"></div></div>
+      <div class="panel"><h3>De onde vêm as visitas</h3><div id="rpSrc"></div><p class="muted" style="font-size:11px;margin-top:8px">O Google orgânico é o canal principal: por isso o foco em SEO (páginas por bairro, perfis indexados).</p></div>
+    </div>
+    <div class="rp2b">
+      <div class="panel" style="overflow:auto"><h3>Desempenho por plano <span class="muted" style="font-weight:400;font-size:11px" id="rpPlN"></span></h3><table class="t" id="rpPl"></table><p class="muted" style="font-size:11px;margin-top:8px" id="rpPlTip"></p></div>
+      <div class="panel" style="overflow:auto"><h3>Bairros <span class="muted" style="font-weight:400;font-size:11px">visitas por anúncio mostra onde falta oferta</span></h3><table class="t" id="rpBa"></table></div>
+    </div>
+    <div class="rp2b">
+      <div class="panel"><h3>Funil de cadastro das criadoras <span class="muted" style="font-weight:400;font-size:11px">dezembro</span></h3><div class="fun" id="rpFun"></div><p class="muted" style="font-size:11px;margin-top:8px">Maior perda: entre iniciar o cadastro e enviar o documento. A IA do atendimento chama quem parou no meio.</p></div>
+      <div class="panel" style="overflow:auto"><h3>Google <span class="muted" style="font-weight:400;font-size:11px">dados do Search Console</span></h3>
+        <div style="display:flex;gap:18px;font-size:12px;margin-bottom:8px;flex-wrap:wrap"><div><span class="muted">Páginas indexadas</span><b class="serif gold" style="display:block;font-size:20px">54</b></div><div><span class="muted">Cliques do Google</span><b class="serif gold" style="display:block;font-size:20px" id="rpG">19,3 mil</b></div><div><span class="muted">Posição média</span><b class="serif gold" style="display:block;font-size:20px">6,2</b></div></div>
+        <table class="t kw" id="rpKw"></table></div>
+    </div>
+    <div class="rp2b">
+      <div class="panel"><h3>Relatório automático para a criadora <span class="muted" style="font-weight:400;font-size:11px">todo dia 1º, pelo WhatsApp</span></h3>
+        <div class="cr-rep"><span style="color:var(--goldl);font-size:11px;letter-spacing:1px">VERSSARY · SEU MÊS</span><b class="g">Angel · Dezembro</b>
+          <div class="gr"><div><span style="color:#a99f88">Visualizações</span><b style="display:block;font-size:16px">1.240</b></div><div><span style="color:#a99f88">Cliques no WhatsApp</span><b style="display:block;font-size:16px">186</b></div><div><span style="color:#a99f88">Vezes em 1º lugar</span><b style="display:block;font-size:16px">17</b></div></div>
+          <div style="margin-top:10px;color:#cfc6b2">Seu melhor horário foi entre 20h e 0h. Perfis com 8 fotos ou mais recebem 30% mais cliques. Seu plano vence em 12/01. <span style="color:var(--goldl)">Renovar →</span></div></div>
+        <p class="muted" style="font-size:11px;margin-top:8px">Incluído no Signature e no Prestige (“Relatório de cliques”). Ajuda na renovação: ela vê o retorno do que pagou.</p></div>
+      <div class="panel"><h3>Resumos automáticos para você</h3>
+        <div class="sw"><div><b>Resumo diário</b><small>receita, novos cadastros e pendências, às 8h no WhatsApp</small></div><input type="checkbox" checked></div>
+        <div class="sw"><div><b>Resumo semanal</b><small>comparação com a semana anterior, toda segunda por e-mail</small></div><input type="checkbox" checked></div>
+        <div class="sw"><div><b>Alertas</b><small>queda de visitas acima de 20%, pagamento recusado em série, denúncia crítica</small></div><input type="checkbox" checked></div>
+        <div class="sw"><div><b>Fechamento do mês</b><small>planilha com todas as transações para a contabilidade</small></div><input type="checkbox" checked></div>
+      </div>
+    </div>
+  </main>
+</div>
+</section>
+
 <!-- ================= 11. CRIADORAS ================= -->
 <section class="screen" id="criadoras">
 <div class="admin">
@@ -1286,7 +1347,7 @@ const SIDE=[["OPERAÇÃO",[["geral","Visão geral","admin"],["apr","Aprovações
  ["ESTRUTURA DO SITE",[["loc","Localidades","loc"],["","Categorias & filtros"]]],
  ["FINANCEIRO",[["pag","Pagamentos","pagamentos",3],["","Assinaturas & renovações"],["cup","Cupons","cupons"]]],
  ["RELACIONAMENTO",[["atend","Atendimento IA","atend",5],["ens","Agenda de ensaios","ensaios",2],["den","Denúncias","denuncias",7]]],
- ["CRESCIMENTO",[["","SEO & páginas"],["","Relatórios"],["","Usuários & permissões"],["","Configurações"]]]];
+ ["CRESCIMENTO",[["","SEO & páginas"],["rel","Relatórios","relatorios"],["","Usuários & permissões"],["","Configurações"]]]];
 function buildSide(el,role){const on=el.dataset.on;
   if(role==="equipe"){el.innerHTML='<div class="brand"><img src="assets/icone-v.png" alt=""><b class="serif" style="color:var(--goldl)">Equipe</b></div><div class="grp">AGENDAMENTO</div><a class="on">Agenda de ensaios</a><a>Meu perfil</a><a>Sair</a>';return;}
   el.innerHTML='<div class="brand"><img src="assets/icone-v.png" alt=""><b class="serif" style="color:var(--goldl)">Admin</b></div>'+
@@ -1849,6 +1910,49 @@ document.querySelectorAll("#pFilt span").forEach(x=>x.onclick=()=>{document.quer
 renderTx();
 const REN=[["Bianca R.","Signature mensal",499,"amanhã",1],["Lara","Prestige mensal",299,"em 2 dias",1],["Helena","Essential mensal",149,"em 3 dias",0],["Clara","Select mensal",199,"em 4 dias",1],["Sofia T.","Prestige semanal",99,"em 6 dias",0]];
 ren.innerHTML=REN.map(([n,p,v,q,a])=>`<div class="wi"><div><b>${n}</b> <span class="muted">· ${p}</span><div class="wm">vence ${q} · ${a?'⟳ renovação automática':'✉ lembrete enviado'}</div></div><b>${brl(v)}</b></div>`).join("")+'<div class="muted" style="font-size:11px;margin-top:6px">Lembretes automáticos 3 dias e 1 dia antes. Sem pagamento, o anúncio sai do ar sozinho no vencimento.</div>';
+
+/* ===== Relatórios ===== */
+const RDT=i=>new Date(2026,10,20+i);
+const VIS0=Array.from({length:30},(_,i)=>1450+i*12+180*Math.sin(i/1.7)+([5,6].includes(RDT(i).getDay())?260:0));
+const scaleTo=(a,from,tot)=>{const s=a.slice(from).reduce((x,y)=>x+y,0);return a.map((v,i)=>Math.round(i>=from?v*tot/s:v*tot/s));};
+const VIS=scaleTo(VIS0,11,31200);
+const CLK=scaleTo(VIS.map((v,i)=>v*(0.14+0.02*Math.sin(i/2.3))),11,4812);
+const REC=[880,1020,610,1390,940,770,1180,520,1310,990,860].concat(DAYS);
+let rpN=19,rpMet="vis";
+const nf=v=>v>=10000?(v/1000).toFixed(1).replace(".",",")+" mil":v.toLocaleString("pt-BR");
+function renderRp(){
+  const sl=a=>a.slice(-rpN),sum=a=>a.reduce((x,y)=>x+y,0),V=sum(sl(VIS)),C=sum(sl(CLK)),Rc=sum(sl(REC)),f=V/31200;
+  const prev=a=>rpN*2<=30?sum(a.slice(-rpN*2,-rpN)):0;
+  const dl=(a,cur)=>{const p=prev(a);if(!p)return rpN===19?"mês ainda aberto":"últimos 30 dias";const d=Math.round((cur/p-1)*100);return `<em style="color:${d>=0?'var(--ok)':'var(--bad)'}">${d>=0?'▲':'▼'} ${Math.abs(d)}% vs 7 dias antes</em>`;};
+  rpK.innerHTML=[["Receita",brl(Rc),dl(REC,Rc)],["Visitas",nf(V),dl(VIS,V)],["Cliques no WhatsApp",nf(C),dl(CLK,C)],["Taxa de clique",(C/V*100).toFixed(1).replace(".",",")+"%","visitas que viram contato"],["Renovação",rpN===7?"84%":"81%","anúncios que renovaram"]].map(([l,v,x])=>`<div class="kpi"><span>${l}</span><b>${v}</b><span>${x}</span></div>`).join("");
+  rpChart();
+  rpSrc.innerHTML=[["Google orgânico",62],["Direto / favoritos",21],["Redes sociais",11],["Outros sites",6]].map(([n,p])=>`<div class="hb"><span>${n}</span><div class="bar"><i style="width:${p/62*100}%"></i></div><b>${p}%</b></div>`).join("");
+  const PLD=[["Signature",9,11800,1950,7984,88],["Prestige",7,7100,1120,5382,82],["Select",9,6300,930,2786,76],["Essential",11,6000,812,2278,71]];
+  rpPlN.textContent=rpN===19?"dezembro":`últimos ${rpN} dias`;
+  rpPl.innerHTML=`<thead><tr><th>Plano</th><th>Anúncios</th><th>Visual. por anúncio</th><th>Cliques por anúncio</th><th>Receita</th><th>Renovação</th></tr></thead><tbody>`+PLD.map(([n,a,v,c,r,rn])=>`<tr><td><span class="pbadge ${n==='Signature'?'sig':''}">${n}</span></td><td>${a}</td><td>${Math.round(v*f/a).toLocaleString("pt-BR")}</td><td><b>${Math.round(c*f/a)}</b></td><td style="white-space:nowrap">${brl(Math.round(r*Rc/sum(REC.slice(11))))}</td><td>${rn}%</td></tr>`).join("")+'</tbody>';
+  rpPlTip.innerHTML=`Um anúncio Signature recebe <b>${(1950/9/(812/11)).toFixed(1).replace(".",",")}× mais cliques</b> que um Essential. Use esse número para vender o upgrade.`;
+  const BA=LOC[0].cid[0].bai.filter(b=>b.ads>0).map(b=>({...b,pa:Math.round(b.vis/b.ads)})).sort((a,b)=>b.vis-a.vis).slice(0,8);
+  const mx=Math.max(...BA.map(b=>b.pa));
+  rpBa.innerHTML=`<thead><tr><th>Bairro</th><th>Visitas</th><th>Anúncios</th><th>Visitas por anúncio</th></tr></thead><tbody>`+BA.map(b=>`<tr><td><b>${b.n}</b></td><td>${Math.round(b.vis*f).toLocaleString("pt-BR")}</td><td>${b.ads}</td><td>${Math.round(b.pa*f)}${b.pa>=mx*0.95?' <span class="st wa">falta oferta</span>':''}</td></tr>`).join("")+'</tbody>';
+  const FU=[["Iniciaram o cadastro",48],["Enviaram documento",39],["Aprovadas",31],["Pagaram o plano",26],["No ar",24]];
+  rpFun.innerHTML=FU.map(([l,v],i)=>`<div><span>${l}</span><i style="width:${v/48*100}%"></i><span><b style="color:var(--txt)">${v}</b>${i?` · ${Math.round(v/FU[i-1][1]*100)}%`:''}</span></div>`).join("");
+  rpG.textContent=nf(Math.round(19300*f));
+  rpKw.innerHTML=`<thead><tr><th>Busca no Google</th><th>Posição</th><th>Variação</th><th>Página</th></tr></thead><tbody>`+[["acompanhantes curitiba",4,2,"/curitiba"],["acompanhantes batel",2,1,"/curitiba/batel"],["acompanhante ecoville",1,3,"/curitiba/ecoville"],["acompanhante água verde",3,0,"/curitiba/agua-verde"],["acompanhantes centro curitiba",5,-1,"/curitiba/centro"]].map(([k,p,d,u])=>`<tr><td>${k}</td><td>${p}º</td><td>${d>0?`<span class="up">▲ ${d}</span>`:d<0?`<span class="dn">▼ ${-d}</span>`:'<span class="muted">=</span>'}</td><td class="muted" style="font-size:11px">${u}</td></tr>`).join("")+'</tbody>';}
+function rpChart(){const a={vis:VIS,clk:CLK,rec:REC}[rpMet].slice(-rpN),W=640,H=230,pl=44,pr=24,pt=14,pb=24;
+  const mx=Math.max(...a)*1.12,x=i=>pl+(W-pl-pr)*(a.length===1?0:i/(a.length-1)),y=v=>pt+(H-pt-pb)*(1-v/mx);
+  const fmt=v=>rpMet==="rec"?"R$ "+Math.round(v).toLocaleString("pt-BR"):Math.round(v).toLocaleString("pt-BR");
+  let g='<defs><linearGradient id="rpGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b88a2e" stop-opacity=".28"/><stop offset="1" stop-color="#b88a2e" stop-opacity="0"/></linearGradient></defs>';
+  [0.25,0.5,0.75].forEach(t=>{const v=mx*t;g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-6}" y="${y(v)+3}" text-anchor="end">${Math.round(v).toLocaleString("pt-BR")}</text>`;});
+  const pts=a.map((v,i)=>`${x(i)},${y(v)}`).join(" ");
+  g+=`<polygon class="ar" points="${x(0)},${y(0)} ${pts} ${x(a.length-1)},${y(0)}"/><polyline class="ln" points="${pts}"/>`;
+  const st=a.length>20?5:a.length>10?3:1;
+  a.forEach((v,i)=>{const d=RDT(30-a.length+i),lb=`${d.getDate()}/${d.getMonth()+1}`;if((a.length-1-i)%st===0)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${lb}</text>`;g+=`<circle class="h" cx="${x(i)}" cy="${y(v)}" r="5"><title>${lb}: ${fmt(v)}</title></circle>`;});
+  const l=a.length-1;g+=`<circle cx="${x(l)}" cy="${y(a[l])}" r="4" fill="#8f6a1c"/><text x="${x(l)-6}" y="${y(a[l])-9}" text-anchor="end" style="fill:#8f6a1c;font-weight:700">${fmt(a[l])}</text>`;
+  rpSvg.innerHTML=g;rpTit.textContent={vis:"Visitas por dia",clk:"Cliques no WhatsApp por dia",rec:"Receita por dia"}[rpMet];
+  rpNote.textContent="Passe o mouse nos pontos para ver o valor do dia. Fins de semana têm mais visitas.";}
+document.querySelectorAll("#rpP span").forEach(t=>t.onclick=()=>{document.querySelectorAll("#rpP span").forEach(y=>y.classList.remove("on"));t.classList.add("on");rpN=+t.dataset.n;renderRp();});
+document.querySelectorAll("#rpM span").forEach(t=>t.onclick=()=>{document.querySelectorAll("#rpM span").forEach(y=>y.classList.remove("on"));t.classList.add("on");rpMet=t.dataset.m;rpChart();});
+renderRp();
 
 function show(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
