@@ -303,6 +303,30 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 .cdays span,.cslots span{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;text-align:center}
 .cdays span.on,.cslots span.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 @media (max-width:900px){.cal-wrap{grid-template-columns:1fr}}
+/* configurações */
+.cfg-wrap{display:grid;grid-template-columns:220px 1fr;gap:14px;align-items:start}
+.cfg-nav{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;position:sticky;top:64px}
+.cfg-nav a{display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:9px;font-size:13px;cursor:pointer;color:var(--txt)}
+.cfg-nav a.on{background:var(--cream);color:var(--gold);font-weight:700}
+.cfg-nav a small{margin-left:auto;font-size:10px;color:var(--bad)}
+.cfg-sec h2{font:600 20px 'Noto Serif',serif;margin-bottom:2px}
+.cfg-sec .row{margin-top:12px}
+.swatch{display:flex;gap:8px;margin-top:6px}.swatch i{width:34px;height:34px;border-radius:9px;border:1px solid var(--line)}
+.upl{display:flex;align-items:center;gap:12px;border:1px dashed var(--line2);border-radius:12px;padding:10px;background:var(--bg)}
+.upl img{height:40px;background:#000;border-radius:8px;padding:4px}
+.tplL{display:flex;flex-direction:column;gap:4px}.tplL span{padding:8px 10px;border-radius:9px;font-size:13px;cursor:pointer;border:1px solid transparent}
+.tplL span.on{background:var(--cream);border-color:var(--line2);color:var(--gold);font-weight:700}
+.wapv{background:#e9dfcf;border-radius:14px;padding:14px;min-height:140px}
+.wapv .bb{background:#fff;border-radius:10px 10px 10px 2px;padding:9px 11px;font-size:13px;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-wrap}
+.wapv .bb small{display:block;text-align:right;color:var(--muted);font-size:10px;margin-top:4px}
+.vars{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.vars span{font:11px ui-monospace,Menlo,monospace;background:var(--cream);border:1px solid var(--line2);border-radius:6px;padding:2px 6px;cursor:pointer}
+.intg{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #f0e8d8;font-size:13px}.intg:first-child{border-top:0}
+.intg .ic{width:36px;height:36px;border-radius:10px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.intg small{display:block;color:var(--muted);font-size:11px}
+.savebar{position:sticky;bottom:12px;margin-top:14px;background:var(--black);color:var(--cream);border-radius:14px;padding:10px 14px;display:none;align-items:center;gap:10px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.savebar.on{display:flex}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.pills span{font-size:12px;background:#f8e2e0;color:#a2332b;border-radius:99px;padding:3px 9px}
+.pills span b{cursor:pointer;margin-left:5px}
 /* usuários */
 #usT tbody tr{cursor:pointer}#usT tr.on td{background:var(--cream)}
 .role{font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap;border:1px solid var(--line2);background:#fff;color:var(--gold)}
@@ -589,6 +613,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <button data-s="denuncias">15 · Admin: Denúncias</button>
   <button data-s="relatorios">16 · Admin: Relatórios</button>
   <button data-s="usuarios">17 · Admin: Usuários & permissões</button>
+  <button data-s="config">18 · Admin: Configurações</button>
   <span class="tag">Esboço v0.4 · cores do site atual · fotos substituídas por placeholders</span>
 </div>
 
@@ -1162,6 +1187,23 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 </div>
 </section>
 
+<!-- ================= 18. CONFIGURAÇÕES ================= -->
+<section class="screen" id="config">
+<div class="admin">
+  <aside class="side" data-on="cfg"></aside>
+  <main class="main">
+    <div><h1>Configurações</h1><div class="muted">Regras gerais do site. Cada área tem sua página; só o Dono e o Admin mudam isto.</div></div>
+    <div class="cfg-wrap" style="margin-top:16px">
+      <nav class="cfg-nav" id="cfgNav"></nav>
+      <div>
+        <div class="panel cfg-sec" id="cfgBody" style="margin:0"></div>
+        <div class="savebar" id="cfgSave"><span>● Alterações não salvas</span><button class="btn" style="margin-left:auto;padding:7px 14px;background:transparent;color:var(--cream);border-color:#5a4620" onclick="cfgRender()">Descartar</button><button class="btn solid" style="padding:7px 14px" onclick="cfgSaved()">Salvar alterações</button></div>
+      </div>
+    </div>
+  </main>
+</div>
+</section>
+
 <!-- ================= 11. CRIADORAS ================= -->
 <section class="screen" id="criadoras">
 <div class="admin">
@@ -1398,7 +1440,7 @@ const SIDE=[["OPERAÇÃO",[["geral","Visão geral","admin"],["apr","Aprovações
  ["ESTRUTURA DO SITE",[["loc","Localidades","loc"],["","Categorias & filtros"]]],
  ["FINANCEIRO",[["pag","Pagamentos","pagamentos",3],["","Assinaturas & renovações"],["cup","Cupons","cupons"]]],
  ["RELACIONAMENTO",[["atend","Atendimento IA","atend",5],["ens","Agenda de ensaios","ensaios",2],["den","Denúncias","denuncias",7]]],
- ["CRESCIMENTO",[["","SEO & páginas"],["rel","Relatórios","relatorios"],["usr","Usuários & permissões","usuarios"],["","Configurações"]]]];
+ ["CRESCIMENTO",[["","SEO & páginas"],["rel","Relatórios","relatorios"],["usr","Usuários & permissões","usuarios"],["cfg","Configurações","config"]]]];
 function buildSide(el,role){const on=el.dataset.on;
   if(role==="equipe"){el.innerHTML='<div class="brand"><img src="assets/icone-v.png" alt=""><b class="serif" style="color:var(--goldl)">Equipe</b></div><div class="grp">AGENDAMENTO</div><a class="on">Agenda de ensaios</a><a>Meu perfil</a><a>Sair</a>';return;}
   el.innerHTML='<div class="brand"><img src="assets/icone-v.png" alt=""><b class="serif" style="color:var(--goldl)">Admin</b></div>'+
@@ -1962,6 +2004,80 @@ renderTx();
 const REN=[["Bianca R.","Signature mensal",499,"amanhã",1],["Lara","Prestige mensal",299,"em 2 dias",1],["Helena","Essential mensal",149,"em 3 dias",0],["Clara","Select mensal",199,"em 4 dias",1],["Sofia T.","Prestige semanal",99,"em 6 dias",0]];
 ren.innerHTML=REN.map(([n,p,v,q,a])=>`<div class="wi"><div><b>${n}</b> <span class="muted">· ${p}</span><div class="wm">vence ${q} · ${a?'⟳ renovação automática':'✉ lembrete enviado'}</div></div><b>${brl(v)}</b></div>`).join("")+'<div class="muted" style="font-size:11px;margin-top:6px">Lembretes automáticos 3 dias e 1 dia antes. Sem pagamento, o anúncio sai do ar sozinho no vencimento.</div>';
 
+/* ===== Configurações ===== */
+const CFGT=[["geral","🏷️","Geral"],["pag","💳","Pagamento",1],["msg","💬","Mensagens automáticas"],["cad","🪪","Cadastro e fotos"],["ens","📷","Ensaios"],["site","🔞","Site e aviso 18+"],["int","🔌","Integrações"],["lgpd","🛡️","Privacidade e dados"]];
+const TPL={boas:["Boas-vindas","Oi, {nome}! Seu cadastro na VERSSARY foi recebido ✨ Agora é só enviar a selfie com documento para a gente aprovar."],
+ pago:["Pagamento confirmado","Pagamento confirmado, {nome}! Seu plano {plano} está ativo até {vencimento}. Já pode escolher o dia do seu ensaio: {link}"],
+ ens:["Ensaio marcado","Seu ensaio está marcado para {data_ensaio} 📷 Endereço: {endereco}. Duração média de 2h. Precisa remarcar? Responda esta mensagem."],
+ ar:["Anúncio no ar","Seu anúncio está no ar, {nome}! 🎉 Veja como ficou: {link}"],
+ venc:["Lembrete de vencimento","Oi, {nome}! Seu plano {plano} vence em {vencimento}. Para continuar aparecendo, renove pelo Pix: {link}"],
+ rep:["Foto reprovada","{nome}, uma das suas fotos não foi aprovada: {motivo}. Envie outra pelo painel e a gente revisa rapidinho."]};
+const TVAR={nome:"Angel",plano:"Signature",vencimento:"18/01",link:"verssary.com.br/c/8f2k",data_ensaio:"sáb, 21/12 às 15h",endereco:"Rua Exemplo, 123 – Batel",motivo:"aparece o rosto de outra pessoa"};
+let cfgTab="geral",tplSel="pago",proib=["menor","novinha","colegial","sem camisinha","drogas","pagamento adiantado"];
+function cfgNavR(){cfgNav.innerHTML=CFGT.map(([k,i,l,w])=>`<a class="${k===cfgTab?'on':''}" onclick="cfgTab='${k}';cfgRender()"><span>${i}</span>${l}${w?'<small>a definir</small>':''}</a>`).join("");}
+const F=(l,v,ph="",ex="")=>`<div class="fld"><label>${l}</label><input value="${v}" placeholder="${ph}" ${ex}></div>`;
+const SW=(b,sm,on,dis)=>`<div class="sw"><div><b>${b}</b><small>${sm}</small></div><input type="checkbox" ${on?'checked':''} ${dis?'disabled':''}></div>`;
+const SL=(b,sm,opts,sel)=>`<div class="sw"><div><b>${b}</b><small>${sm}</small></div><select class="sel" style="width:auto;padding:7px 10px">${opts.map(o=>`<option ${o===sel?'selected':''}>${o}</option>`).join("")}</select></div>`;
+function cfgBodyH(){switch(cfgTab){
+ case "geral":return `<h2>Geral</h2><div class="muted" style="font-size:13px">Identidade do site e contato público.</div>
+  <div class="row">${F("Nome do site","VERSSARY")}${F("Domínio","verssary.com.br","","disabled style='opacity:.7'")}</div>
+  <div class="row">${F("WhatsApp do suporte (para criadoras)","(41) 99999-0000")}${F("E-mail de contato","contato@verssary.com.br")}</div>
+  <div class="row">${F("Cidade padrão da home","Curitiba")}${F("Fuso horário","América/São Paulo (Brasília)","","disabled style='opacity:.7'")}</div>
+  <div class="row"><div class="fld"><label>Logo</label><div class="upl"><img src="assets/logo-verssary.png" alt=""><div style="font-size:12px"><b>logo-verssary.png</b><div class="muted">PNG transparente ou SVG fica melhor</div></div><button class="btn" style="margin-left:auto;padding:6px 12px;font-size:12px">Trocar</button></div></div>
+   <div class="fld"><label>Cores do site</label><div class="swatch"><i style="background:#faf7f0"></i><i style="background:#0b0b0b"></i><i style="background:#8f6a1c"></i><i style="background:#d8b25a"></i><i style="background:#f5efe2"></i></div><div class="muted" style="font-size:11px;margin-top:5px">Creme, preto e dourado: as cores atuais do site.</div></div></div>`;
+ case "pag":return `<h2>Pagamento</h2><div style="font-size:12px;background:#fbf0d9;border-radius:10px;padding:9px 12px;margin-top:8px">⚠ <b>A definir:</b> qual meio de pagamento você usa hoje? Muitos intermediários proíbem esta categoria de anúncio. As opções abaixo mostram como fica em cada caso.</div>
+  <div class="fld" style="margin-top:12px"><label>Como a criadora paga</label><div class="seg" style="display:inline-flex"><span class="on">Pix direto na sua conta</span><span>Intermediário de pagamento</span></div></div>
+  <div class="row">${F("Chave Pix","financeiro@verssary.com.br")}${F("Nome que aparece no Pix","VERSSARY ANUNCIOS LTDA")}</div>
+  ${SL("Confirmação do Pix","automática exige integração com o banco; manual: alguém do Financeiro marca como pago",["Automática pelo banco","Manual (Financeiro confere)"],"Automática pelo banco")}
+  ${SL("Pix expira em","depois disso a cobrança é cancelada e a IA oferece um novo",["1 hora","24 horas","48 horas"],"24 horas")}
+  ${SW("Renovação automática","gera a cobrança sozinho antes do vencimento",1)}
+  ${SL("Lembretes de vencimento","pelo WhatsApp",["3 dias e 1 dia antes","5, 3 e 1 dia antes","1 dia antes"],"3 dias e 1 dia antes")}
+  ${SL("Tolerância depois do vencimento","tempo no ar depois de vencer, antes de sair",["Nenhuma","1 dia","2 dias"],"Nenhuma")}
+  ${SW("Emitir recibo para a criadora","PDF enviado junto da confirmação",1)}`;
+ case "msg":{const t=TPL[tplSel];return `<h2>Mensagens automáticas</h2><div class="muted" style="font-size:13px">Textos que o sistema envia pelo WhatsApp. Os campos entre chaves são preenchidos sozinhos.</div>
+  <div style="display:grid;grid-template-columns:190px 1fr 1fr;gap:14px;margin-top:14px;align-items:start"><div class="tplL">${Object.entries(TPL).map(([k,[l]])=>`<span class="${k===tplSel?'on':''}" onclick="tplSel='${k}';cfgRender()">${l}</span>`).join("")}</div>
+  <div class="fld"><label>Texto</label><textarea id="tplTx" rows="7" oninput="TPL[tplSel][1]=this.value;tplPv();cfgDirty()">${t[1]}</textarea><div class="vars">${Object.keys(TVAR).map(v=>`<span onclick="tplIns('${v}')">{${v}}</span>`).join("")}</div>
+   <label style="display:flex;gap:7px;font-size:13px;margin-top:10px;color:var(--txt)"><input type="checkbox" checked style="width:auto"> Mensagem ativa</label></div>
+  <div class="fld"><label>Como ela recebe</label><div class="wapv"><div class="bb" id="tplPv"></div></div><button class="btn" style="margin-top:8px;padding:6px 12px;font-size:12px" onclick="this.textContent='✓ Enviado para você'">Enviar teste para meu WhatsApp</button></div></div>`;}
+ case "cad":return `<h2>Cadastro e fotos</h2><div class="muted" style="font-size:13px">Regras que valem para todo cadastro e anúncio.</div>
+  ${SW("Idade mínima: 18 anos","conferida no documento; não pode ser alterada",1,1)}
+  ${SW("Selfie segurando o documento","obrigatória para aprovar",1,1)}
+  <div class="row" style="grid-template-columns:repeat(3,1fr)">${F("Fotos mínimas por anúncio","4")}${F("Fotos máximas","20")}${F("Tamanho máximo por foto","15 MB")}</div>
+  ${SW("Marca d’água VERSSARY nas fotos","dificulta cópia por outros sites",1)}
+  ${SW("Apagar dados de localização das fotos","remove GPS e informações do aparelho ao enviar",1,1)}
+  ${SW("Rosto pode ser ocultado","a criadora escolhe mostrar ou não o rosto no anúncio",1)}
+  <div class="fld" style="margin-top:12px"><label>Termos proibidos em nome e descrição (bloqueia e manda para revisão)</label><div class="pills" id="prb">${proib.map((w,i)=>`<span>${w}<b onclick="proib.splice(${i},1);cfgRender();cfgDirty()">×</b></span>`).join("")}</div>
+   <div style="display:flex;gap:6px;margin-top:8px"><input class="sel" id="prbIn" placeholder="adicionar termo" style="max-width:260px" onkeydown="if(event.key==='Enter'&&this.value.trim()){proib.push(this.value.trim());cfgRender();cfgDirty()}"><span class="muted" style="font-size:11px;align-self:center">Enter para adicionar</span></div></div>`;
+ case "ens":return `<h2>Ensaios</h2><div class="muted" style="font-size:13px">Usado pela agenda de ensaios e pela IA ao marcar horários.</div>
+  <div class="row">${F("Endereço do estúdio (sempre o mesmo)","Rua Exemplo, 123 – Batel, Curitiba")}${F("Duração média","2 horas")}</div>
+  ${SL("Antecedência mínima para marcar","",["12 horas","24 horas","48 horas"],"24 horas")}
+  ${SL("Remarcar até","depois disso, só falando com a equipe",["2 horas antes","12 horas antes","24 horas antes"],"12 horas antes")}
+  ${SL("Lembretes para a criadora","pelo WhatsApp",["24h e 2h antes","24h antes","2h antes"],"24h e 2h antes")}
+  ${SW("Não existe cancelamento, só remarcação","o ensaio já está incluso no plano",1,1)}
+  ${SW("A IA pode marcar e remarcar sozinha","só nos horários livres da agenda",1)}`;
+ case "site":return `<h2>Site e aviso 18+</h2>
+  ${SW("Aviso de conteúdo adulto na entrada","“Tenho 18 anos ou mais”; a escolha fica salva no aparelho",1,1)}
+  <div class="fld" style="margin-top:10px"><label>Texto do aviso</label><textarea rows="2" oninput="cfgDirty()">Este site contém anúncios de acompanhantes para maiores de 18 anos. Ao entrar, você confirma que tem 18 anos ou mais.</textarea></div>
+  ${SW("Modo manutenção","mostra uma página de “voltamos já” para visitantes; o painel continua funcionando",0)}
+  ${SW("Aviso de cookies","exigido pela LGPD",1)}
+  <div class="fld" style="margin-top:12px"><label>Páginas legais</label>${[["Termos de uso","10/12"],["Política de privacidade (LGPD)","10/12"],["Política contra exploração e menores","10/12"],["Regras para anunciantes","02/12"]].map(([n,d])=>`<div class="intg"><div class="ic">📄</div><div><b>${n}</b><small>atualizada em ${d}</small></div><button class="btn" style="margin-left:auto;padding:6px 12px;font-size:12px">Editar</button></div>`).join("")}</div>`;
+ case "int":return `<h2>Integrações</h2><div class="muted" style="font-size:13px">Serviços externos ligados ao site.</div><div style="margin-top:8px">`+[["🔎","Google Search Console","páginas indexadas e posição no Google · usado em Relatórios","ok","Conectado"],["📈","Google Analytics","visitas e origem do tráfego","ok","Conectado"],["💬","WhatsApp","envio das mensagens automáticas e atendimento da IA","wa","Configurar"],["💳","Pagamento","confirmação automática do Pix","wa","A definir"],["🖼️","Armazenamento de fotos","fotos e vídeos com cópia em CDN (carrega rápido)","ok","Conectado"],["💾","Backup","cópia diária do banco de dados · último: hoje 03:00","ok","Ativo"]].map(([i,n,d,c,l])=>`<div class="intg"><div class="ic">${i}</div><div><b>${n}</b><small>${d}</small></div><span class="st ${c}" style="margin-left:auto;flex:none">${l}</span></div>`).join("")+`</div>`;
+ case "lgpd":return `<h2>Privacidade e dados</h2><div class="muted" style="font-size:13px">Regras da LGPD. Os prazos devem ser confirmados com um advogado.</div>
+  <div class="row">${F("Encarregado de dados (LGPD)","Nome do responsável")}${F("E-mail para pedidos de dados","privacidade@verssary.com.br")}</div>
+  ${SL("Guardar documentos e selfies depois que a conta é encerrada","",["6 meses","1 ano","5 anos"],"6 meses")}
+  ${SL("Registros de acesso ao site","o Marco Civil da Internet exige guardar por no mínimo 6 meses",["6 meses","1 ano"],"6 meses")}
+  ${SW("Criadora pode pedir para apagar a conta","pelo painel dela; a equipe conclui em até 15 dias",1)}
+  ${SW("Criadora pode baixar os próprios dados","arquivo com cadastro, anúncios e pagamentos",1)}
+  ${SW("Documentos criptografados","só Dono e Admin abrem; cada abertura fica registrada",1,1)}
+  ${SW("Não apagar dados de casos em denúncia crítica","guardados enquanto o caso estiver aberto",1,1)}`;}}
+function cfgRender(){cfgNavR();cfgBody.innerHTML=cfgBodyH();cfgSave.classList.remove("on");if(cfgTab==="msg")tplPv();}
+function cfgDirty(){cfgSave.classList.add("on");}
+function cfgSaved(){cfgSave.classList.remove("on");const b=document.createElement("div");b.className="st ok";b.style.cssText="position:fixed;bottom:20px;right:24px;padding:8px 14px;font-size:13px;z-index:99";b.textContent="✓ Configurações salvas";document.body.appendChild(b);setTimeout(()=>b.remove(),1800);}
+function tplPv(){const el=document.getElementById("tplPv");if(!el)return;el.innerHTML=TPL[tplSel][1].replace(/[<>]/g,"").replace(/\{(\w+)\}/g,(m,k)=>TVAR[k]?`<b>${TVAR[k]}</b>`:m)+'<small>14:32 ✓✓</small>';}
+function tplIns(v){const t=document.getElementById("tplTx"),a=t.selectionStart,z=t.selectionEnd;t.value=t.value.slice(0,a)+"{"+v+"}"+t.value.slice(z);TPL[tplSel][1]=t.value;t.focus();t.selectionStart=t.selectionEnd=a+v.length+2;tplPv();cfgDirty();}
+cfgBody.addEventListener("input",e=>{if(e.target.id!=="prbIn")cfgDirty();});cfgBody.addEventListener("change",()=>cfgDirty());
+cfgBody.addEventListener("click",e=>{const s=e.target.closest(".seg span");if(s){s.parentElement.querySelectorAll("span").forEach(x=>x.classList.toggle("on",x===s));cfgDirty();}});
+
 /* ===== Usuários & permissões ===== */
 const PERF=["Dono","Admin","Moderação","Atendimento","Agendamento","Financeiro"];
 const PDESC={Dono:"Acesso total, inclusive usuários e exportação",Admin:"Tudo do dia a dia, menos usuários e exportação",Moderação:"Aprovações, anúncios e denúncias",Atendimento:"Conversas com criadoras e IA",Agendamento:"Só a agenda de ensaios, com o passo a passo simples",Financeiro:"Pagamentos, cupons e relatórios"};
@@ -2056,7 +2172,7 @@ function show(id){
 document.querySelectorAll(".sketchbar button").forEach(b=>b.onclick=()=>show(b.dataset.s));
 addEventListener("resize",carousel);
 
-render();renderPlans("m");renderPl();renderCp();renderDn();renderUs();tick();setInterval(tick,1000);resetAuto();
+render();renderPlans("m");renderPl();renderCp();renderDn();renderUs();cfgRender();tick();setInterval(tick,1000);resetAuto();
 </script>
 </body>
 </html>

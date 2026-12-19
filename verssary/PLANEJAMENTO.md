@@ -285,6 +285,18 @@ Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programa
 - **Registro de atividade**: quem fez o quê e quando, inclusive quem abriu documentos. Não pode ser apagado.
 - **Segurança**: 2 etapas obrigatória, tempo de sessão, aviso ao Dono de login em aparelho novo, telefone e e-mail das criadoras mascarados para quem não é Admin, horário de acesso da equipe (opcional).
 
+### 4.13 Configurações
+
+Página com menu lateral próprio e barra "Alterações não salvas" (Salvar / Descartar). Só Dono e Admin mudam.
+- **Geral**: nome do site, domínio, WhatsApp e e-mail de suporte, cidade padrão, logo, cores.
+- **Pagamento** (a definir): Pix direto ou intermediário, chave Pix, confirmação automática ou manual, validade do Pix, renovação automática, lembretes, tolerância depois do vencimento, recibo.
+- **Mensagens automáticas** (WhatsApp): boas-vindas, pagamento confirmado, ensaio marcado, anúncio no ar, lembrete de vencimento, foto reprovada. Cada uma tem editor com campos automáticos ({nome}, {plano}, {vencimento}, {link}...), prévia como balão de WhatsApp e envio de teste.
+- **Cadastro e fotos**: idade mínima 18 e selfie com documento (fixos), quantidade e tamanho de fotos, marca d'água, remoção de GPS das fotos, rosto pode ser ocultado, lista de termos proibidos.
+- **Ensaios**: endereço fixo do estúdio, duração média 2h, antecedência mínima, prazo para remarcar, lembretes, sem cancelamento (só remarcação), IA pode marcar e remarcar.
+- **Site e aviso 18+**: aviso de entrada (fixo), modo manutenção, aviso de cookies, páginas legais (termos, privacidade, política contra exploração e menores, regras para anunciantes).
+- **Integrações**: Search Console, Analytics, WhatsApp, pagamento, armazenamento de fotos com CDN, backup diário.
+- **Privacidade e dados**: encarregado LGPD, prazos de guarda (confirmar com advogado; registros de acesso por no mínimo 6 meses pelo Marco Civil), exclusão e download dos dados pela criadora, documentos criptografados, dados de denúncia crítica preservados.
+
 ## 5. Cadastro e verificação (obrigatório, não opcional)
 
 Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova de vida) → Perfil → Fotos → Plano e pagamento → Revisão manual → Publicado.
