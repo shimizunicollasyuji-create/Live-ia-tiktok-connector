@@ -303,6 +303,24 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 .cdays span,.cslots span{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;text-align:center}
 .cdays span.on,.cslots span.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 @media (max-width:900px){.cal-wrap{grid-template-columns:1fr}}
+/* criadoras */
+.cr-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
+#crT tbody tr{cursor:pointer}#crT tr.on td{background:var(--cream)}
+.av{width:34px;height:34px;border-radius:99px;background:linear-gradient(160deg,var(--ph1),var(--ph2));display:inline-flex;align-items:center;justify-content:center;color:#fff;font:700 13px 'Noto Serif';vertical-align:middle;margin-right:8px;flex:none}
+.av.big{width:64px;height:64px;font-size:24px;margin:0}
+.pbadge{font-size:10px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--cream);border:1px solid var(--line2);color:var(--gold)}
+.pbadge.sig{background:var(--black);color:var(--goldl);border-color:var(--black)}
+.bulk{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--black);color:#efe6d2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.bulk .btn{padding:6px 12px;font-size:12px}
+.dtabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px -16px 12px;padding:0 16px}
+.dtabs span{padding:8px 12px;font-size:13px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.dtabs span.on{color:var(--gold);border-color:var(--gold);font-weight:700}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini div{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px}
+.mini b{display:block;font-family:'Noto Serif';font-size:20px;color:var(--gold)}
+.mini span{font-size:11px;color:var(--muted)}
+.note-in{width:100%;background:#fffdf6;border:1px dashed var(--line2);border-radius:10px;padding:10px;font:13px Roboto;resize:vertical}
+@media (max-width:1100px){.cr-wrap{grid-template-columns:1fr}}
 /* aprovações */
 .ap-wrap{display:grid;grid-template-columns:300px 1fr;gap:14px}
 .ap-wrap .panel{margin:0}
@@ -466,6 +484,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <button data-s="ensaios">8 · Admin: Ensaios</button>
   <button data-s="pagamentos">9 · Admin: Pagamentos</button>
   <button data-s="aprov">10 · Admin: Aprovações</button>
+  <button data-s="criadoras">11 · Admin: Criadoras</button>
   <span class="tag">Esboço v0.4 · cores do site atual · fotos substituídas por placeholders</span>
 </div>
 
@@ -851,6 +870,33 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 </div>
 </section>
 
+<!-- ================= 11. CRIADORAS ================= -->
+<section class="screen" id="criadoras">
+<div class="admin">
+  <aside class="side" data-on="cri"></aside>
+  <main class="main">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><h1>Criadoras</h1><div class="muted">Todas as anunciantes num lugar só: plano, vencimento, desempenho, pagamentos, ensaios e conversas.</div></div>
+      <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn">⇩ Exportar</button><button class="btn solid" onclick="alert('Abre o mesmo cadastro da criadora (com verificação 18+), preenchido pela equipe. Vai para Aprovações.')">+ Cadastrar criadora</button></div>
+    </div>
+    <div class="kpis" id="crK"></div>
+    <div class="panel" style="margin-bottom:14px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <div class="seg" id="crF"><span class="on" data-f="">Todas</span><span data-f="ativa">Ativas</span><span data-f="vence">Vencendo</span><span data-f="inativa">Inativas</span><span data-f="analise">Em análise</span><span data-f="bloq">Bloqueadas</span></div>
+        <select class="sel" style="width:auto;padding:8px 12px" id="crP" onchange="renderCr()"><option value="">Todos os planos</option><option>Signature</option><option>Prestige</option><option>Select</option><option>Essential</option></select>
+        <select class="sel" style="width:auto;padding:8px 12px" id="crB" onchange="renderCr()"><option value="">Todos os bairros</option></select>
+        <input class="msearch" style="margin:0;flex:1;min-width:180px" placeholder="Buscar nome, telefone ou bairro..." oninput="crQ=this.value;renderCr()">
+      </div>
+      <div id="crBulk" class="bulk" style="display:none"></div>
+    </div>
+    <div class="cr-wrap">
+      <div class="panel" style="margin:0;overflow:auto"><table class="t" id="crT"></table></div>
+      <div class="panel" style="margin:0" id="crD"></div>
+    </div>
+  </main>
+</div>
+</section>
+
 <!-- ================= 10. APROVAÇÕES ================= -->
 <section class="screen" id="aprov">
 <div class="admin">
@@ -1056,7 +1102,7 @@ function renderPlans(k){
 document.querySelectorAll(".toggle span").forEach(s=>s.onclick=()=>{document.querySelectorAll(".toggle span").forEach(x=>x.classList.remove("on"));s.classList.add("on");renderPlans(s.dataset.p)});
 
 /* ===== Sidebar compartilhada do admin ===== */
-const SIDE=[["OPERAÇÃO",[["geral","Visão geral","admin"],["apr","Aprovações","aprov",7],["","Criadoras"],["","Anúncios"],["","Planos & rodízio"]]],
+const SIDE=[["OPERAÇÃO",[["geral","Visão geral","admin"],["apr","Aprovações","aprov",7],["cri","Criadoras","criadoras"],["","Anúncios"],["","Planos & rodízio"]]],
  ["ESTRUTURA DO SITE",[["loc","Localidades","loc"],["","Categorias & filtros"]]],
  ["FINANCEIRO",[["pag","Pagamentos","pagamentos",3],["","Assinaturas & renovações"],["","Cupons"]]],
  ["RELACIONAMENTO",[["atend","Atendimento IA","atend",5],["ens","Agenda de ensaios","ensaios",2],["","Denúncias",0,1]]],
@@ -1220,6 +1266,50 @@ function rcView(){const W=WEEKS[1];const days=W.it.map((l,i)=>[l,i]).filter(([l]
   cSlots.innerHTML=cdSel===null?'':W.it[cdSel].filter(x=>!x.n).sort((a,b)=>tm(a.t)-tm(b.t)).map(x=>`<span onclick="this.parentNode.querySelectorAll('span').forEach(s=>s.classList.remove('on'));this.classList.add('on')">${x.t} – ${fm(tm(x.t)+DUR*60)}</span>`).join("");}
 renderCal();
 
+/* ===== Criadoras ===== */
+const CR=[
+ ["Angel","Batel","Signature","ativa",27,612,"conf"],["Valentina","Bigorrilho","Signature","ativa",21,540,"conf"],["Bianca R.","Batel","Signature","analise",0,0,"—"],
+ ["Yasmin","Centro","Signature","ativa",18,488,"aguard"],["Nina","Água Verde","Prestige","vence",1,301,"agend"],["Lara","Ecoville","Prestige","vence",2,276,"agend"],
+ ["Luna M.","Bigorrilho","Prestige","ativa",14,350,"edicao"],["Duda","Portão","Prestige","ativa",25,229,"agend"],["Alice","Cabral","Select","ativa",9,198,"agend"],
+ ["Pietra","Juvevê","Select","ativa",19,176,"agend"],["Sofia T.","Portão","Select","ativa",30,0,"aguard"],["Helena","Cabral","Essential","vence",3,121,"pub"],
+ ["Giovana","Rebouças","Essential","ativa",16,98,"agend"],["Mel","Centro","Essential","inativa",-4,0,"pub"],["Clara","Juvevê","Select","inativa",-21,0,"pub"],
+ ["Kiara L.","Água Verde","Essential","analise",0,0,"—"],["Paola S.","Centro","Signature","bloq",0,0,"—"]
+].map(([n,b,p,st,d,cl,e],i)=>({id:i,n,b,p,st,d,cl,e,tel:"(41) 9"+String(8100+i*137).slice(0,4)+"-"+String(1000+i*271).slice(-4),desde:["mar/2025","jun/2025","ago/2025","out/2025","nov/2025","dez/2025"][i%6],pago:[2994,1797,0,1497,594,897,1196,598,796,398,199,447,298,745,597,0,0][i],note:""}));
+const STC={ativa:["ok","Ativa"],vence:["wa","Vencendo"],inativa:["in","Inativa"],analise:["wa","Em análise"],bloq:["bd","Bloqueada"]};
+const ENS={conf:"✓ publicado",agend:"📅 agendado",aguard:"⏳ não agendou",edicao:"✂ em edição",pub:"✓ publicado","—":"—"};
+let crF="",crQ="",crSel=0,crTab="res";const crChk=new Set();
+crB.innerHTML+=[...new Set(CR.map(c=>c.b))].sort().map(b=>`<option>${b}</option>`).join("");
+function renderCr(){
+  const act=CR.filter(c=>c.st==="ativa"||c.st==="vence");
+  crK.innerHTML=[["Criadoras",CR.length,"cadastradas"],["Ativas",act.length,"anúncio no ar"],["Vencendo em 7 dias",CR.filter(c=>c.st==="vence").length,"lembrete automático ✓"],["Inativas",CR.filter(c=>c.st==="inativa").length,"podem voltar: campanha"],["Valor médio por criadora","R$ "+Math.round(CR.reduce((a,c)=>a+c.pago,0)/act.length).toLocaleString("pt-BR"),"total pago desde a entrada"]]
+    .map(([l,v,s])=>`<div class="kpi"><span>${l}</span><b>${v}</b><span>${s}</span></div>`).join("");
+  const q=slug(crQ),L=CR.filter(c=>(!crF||c.st===crF)&&(!crP.value||c.p===crP.value)&&(!crB.value||c.b===crB.value)&&(!q||slug(c.n+" "+c.b+" "+c.tel).includes(q)));
+  crT.innerHTML=`<thead><tr><th><input type="checkbox" onclick="L_all(this.checked)"></th><th>Criadora</th><th>Plano</th><th>Status</th><th>Vence</th><th>Cliques 30d</th><th>Ensaio</th></tr></thead><tbody>`+
+   L.map(c=>`<tr class="${c.id===crSel?'on':''}" onclick="crSel=${c.id};renderCr()"><td onclick="event.stopPropagation()"><input type="checkbox" ${crChk.has(c.id)?'checked':''} onchange="this.checked?crChk.add(${c.id}):crChk.delete(${c.id});renderCr()"></td><td style="white-space:nowrap"><span class="av">${c.n[0]}</span><b>${c.n}</b><div class="muted" style="font-size:11px;margin-left:42px;margin-top:-8px">${c.b}</div></td><td><span class="pbadge ${c.p==='Signature'?'sig':''}">${c.p}</span></td><td><span class="st ${STC[c.st][0]}">${STC[c.st][1]}</span></td><td style="white-space:nowrap">${c.st==="ativa"||c.st==="vence"?(c.d<=3?`<b style="color:var(--warn)">${c.d} dia${c.d>1?'s':''}</b>`:c.d+" dias"):c.st==="inativa"?`<span class="muted">venceu há ${-c.d}d</span>`:'—'}</td><td>${c.cl||'—'}</td><td style="font-size:12px;white-space:nowrap">${ENS[c.e]}</td></tr>`).join("")+(L.length?'':'<tr><td colspan="7" class="muted">Nenhuma criadora encontrada.</td></tr>')+'</tbody>';
+  window._L=L;
+  crBulk.style.display=crChk.size?'flex':'none';
+  crBulk.innerHTML=`<b>${crChk.size} selecionada${crChk.size>1?'s':''}</b><button class="btn" onclick="bulk('msg')">💬 Enviar mensagem</button><button class="btn" onclick="bulk('up')">⭐ Oferecer upgrade</button><button class="btn" onclick="bulk('reat')">✨ Campanha de reativação (IA)</button><button class="btn" onclick="crChk.clear();renderCr()" style="margin-left:auto">Limpar</button>`;
+  renderCrD();
+}
+function L_all(v){(window._L||[]).forEach(c=>v?crChk.add(c.id):crChk.delete(c.id));renderCr();}
+function bulk(k){const n=crChk.size;alert({msg:`Mensagem para ${n} criadora(s) pelo canal de cada uma.`,up:`A IA envia para ${n} criadora(s) a oferta do plano acima do atual, com o preço e a posição.`,reat:`A IA manda para ${n} criadora(s) inativa(s): "Sentimos sua falta! Volte esta semana com 10% de desconto", com o link de pagamento.`}[k]);crChk.clear();renderCr();}
+function renderCrD(){const c=CR.find(x=>x.id===crSel);if(!c){crD.innerHTML="";return;}
+  const ativo=c.st==="ativa"||c.st==="vence";const tier=TIERS.findIndex(t=>cap(t.name)===c.p);const pos=ativo?((c.id*3+block())%ads[Math.max(0,tier)].length)+1:null;
+  let h=`<div style="display:flex;gap:12px;align-items:center"><span class="av big">${c.n[0]}</span><div style="flex:1"><div class="serif gold" style="font-size:24px;line-height:1.1">${c.n} ${c.st!=="analise"&&c.st!=="bloq"?'<span style="font-size:13px;color:var(--ok)">✓ verificada</span>':''}</div><div class="muted" style="font-size:12px">${c.b}, Curitiba · cliente desde ${c.desde} · ${c.tel}</div><div style="margin-top:6px;display:flex;gap:6px;align-items:center"><span class="pbadge ${c.p==='Signature'?'sig':''}" style="flex:none">${c.p}</span><span class="st ${STC[c.st][0]}" style="flex:none;width:auto">${STC[c.st][1]}</span></div></div></div>
+   <div class="dtabs">${[["res","Resumo"],["pag","Pagamentos"],["ens","Ensaio"],["hist","Histórico & notas"]].map(([k,l])=>`<span class="${crTab===k?'on':''}" onclick="crTab='${k}';renderCrD()">${l}</span>`).join("")}</div>`;
+  if(crTab==="res"){
+    h+=`<div class="mini"><div><b>${c.cl||0}</b><span>cliques no WhatsApp (30d)</span></div><div><b>${(c.cl*7).toLocaleString("pt-BR")}</b><span>visitas ao perfil (30d)</span></div><div><b>${pos?pos+'º':'—'}</b><span>${pos?'posição agora no '+c.p+' · sobe a cada 2h':'fora do ar'}</span></div></div>
+    <div class="sec-h">Plano</div><div class="kv" style="margin-top:0"><div><b>Plano atual</b>${c.p} mensal</div><div><b>${c.st==="inativa"?"Venceu":"Vence"}</b>${ativo?`em ${c.d} dia${c.d>1?'s':''}`:c.st==="inativa"?`há ${-c.d} dias`:'—'}</div><div><b>Renovação</b>${c.id%2?'⟳ automática':'✉ manual (lembrete)'}</div><div><b>Total pago</b>R$ ${c.pago.toLocaleString("pt-BR")}</div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">${c.st==="bloq"?'<button class="btn">Ver registro do bloqueio</button>':c.st==="analise"?`<button class="btn solid" onclick="show('aprov')">Abrir em Aprovações</button>`:`<button class="btn solid" onclick="alert('Gera Pix de renovação e envia pela IA.')">💠 ${c.st==="inativa"?"Reativar":"Renovar"}</button><button class="btn" onclick="alert('Escolha o novo plano: a diferença é calculada proporcionalmente aos dias restantes.')">⇅ Trocar plano</button><button class="btn" onclick="alert('Anúncio pausado: sai do site e do rodízio, os dias restantes ficam guardados.')">⏸ Pausar anúncio</button><button class="btn" onclick="show('home')">Ver anúncio</button>`}<button class="btn" onclick="show('atend')">💬 Conversa</button></div>
+    <div class="sec-h">Dados <span style="text-transform:none;letter-spacing:0;font-weight:400">· nome civil e documento só para Admin</span></div><div class="kv" style="margin-top:0"><div><b>Nome artístico</b>${c.n.split(" ")[0]}</div><div><b>Nome civil</b>•••••• <a class="gold" style="font-size:11px;cursor:pointer" onclick="this.parentNode.innerHTML='<b>Nome civil</b>(visível · acesso registrado)'">mostrar</a></div><div><b>Canal preferido</b>${["WhatsApp","Chat do painel","Telegram"][c.id%3]}</div><div><b>Verificação</b>${c.st==="analise"?"pendente":c.st==="bloq"?"🚩 bloqueada":"✓ documento + selfie"}</div></div>`;
+  }
+  if(crTab==="pag"){h+=`<table class="t"><tr><th>Data</th><th>Plano</th><th>Valor</th><th>Status</th></tr>${c.pago?[["19/12",c.p+" mensal",c.p==="Signature"?499:c.p==="Prestige"?299:c.p==="Select"?199:149,"ok","Pago"],["19/11",c.p+" mensal",c.p==="Signature"?499:c.p==="Prestige"?299:c.p==="Select"?199:149,"ok","Pago"],["12/11",c.p+" semanal",c.p==="Signature"?199:99,"ok","Pago"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>R$ ${r[2]}</td><td><span class="st ${r[3]}">${r[4]}</span></td></tr>`).join(""):'<tr><td colspan="4" class="muted">Nenhum pagamento ainda.</td></tr>'}</table><button class="btn" style="margin-top:10px" onclick="show('pagamentos')">Abrir em Pagamentos →</button>`;}
+  if(crTab==="ens"){h+=`<div class="kv" style="margin-top:0"><div><b>Ensaio incluso</b>${ENS[c.e]}</div><div><b>Local</b>Estúdio VERSSARY</div></div><p class="muted" style="font-size:12px;margin-top:10px">Capas atuais: 9:16 ${c.e==="pub"||c.e==="conf"?"✓":"⏳"} · 16:9 ${c.e==="pub"||c.e==="conf"?"✓":"⏳"}</p><button class="btn" style="margin-top:10px" onclick="show('ensaios')">Abrir na Agenda →</button>`;}
+  if(crTab==="hist"){h+=`<textarea class="note-in" rows="3" placeholder="Nota interna (só a equipe vê)..." oninput="CR[${c.id}].note=this.value">${c.note}</textarea>
+    <div class="tl" style="margin-top:14px">${c.st==="bloq"?'<div class="bad">Bloqueada em Aprovações: telefone e pagador repetidos<small>hoje</small></div>':''}<div class="ok">Renovou ${c.p} mensal (Pix)<small>19/12</small></div><div class="ok">Ensaio realizado e capas publicadas<small>15/12</small></div><div class="wait">Perguntou sobre o rodízio (IA respondeu)<small>10/12</small></div><div class="ok">Upgrade Select → ${c.p}<small>19/11</small></div><div class="ok">Cadastro aprovado · documento verificado<small>${c.desde}</small></div></div>`;}
+  crD.innerHTML=h;}
+document.querySelectorAll("#crF span").forEach(t=>t.onclick=()=>{document.querySelectorAll("#crF span").forEach(y=>y.classList.remove("on"));t.classList.add("on");crF=t.dataset.f;renderCr();});
+
 /* ===== Aprovações ===== */
 const C_=(s,l,d)=>({s,l,d});
 const APQ=[
@@ -1328,6 +1418,7 @@ function tabAi(t){document.querySelectorAll("#aiTabs span").forEach(x=>x.classLi
 document.querySelectorAll("#aiTabs span").forEach(x=>x.onclick=()=>tabAi(x.dataset.t));
 document.querySelectorAll("#aiF span").forEach(x=>x.onclick=()=>{aiF=x.dataset.f;tabAi("conv");});
 renderAi();
+renderCr();
 
 /* ===== Pagamentos ===== */
 const brl=v=>"R$ "+v.toLocaleString("pt-BR");

@@ -198,6 +198,19 @@ Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programa
 
 ---
 
+### 4.6 Criadoras
+
+- **Indicadores:** total, ativas, vencendo em 7 dias, inativas (podem voltar) e valor médio pago por criadora.
+- **Lista** com filtros (ativas, vencendo, inativas, em análise, bloqueadas), plano, bairro e busca por nome, telefone ou bairro. Mostra plano, status, dias para vencer (destaque quando faltam 3 dias ou menos), cliques no WhatsApp em 30 dias e situação do ensaio.
+- **Ficha da criadora**, em abas:
+  - **Resumo:** cliques, visitas, **posição atual no rodízio**, plano, vencimento, renovação automática ou manual, total pago. Ações: Renovar/Reativar (Pix pela IA), Trocar plano (diferença proporcional), Pausar anúncio (guarda os dias restantes), Ver anúncio, Conversa.
+  - **Pagamentos** e **Ensaio** (com atalhos para os módulos).
+  - **Histórico & notas:** linha do tempo de tudo o que aconteceu e notas internas.
+- **Dados sensíveis:** o nome civil e o documento ficam escondidos ("mostrar" só para Admin, com o acesso registrado).
+- **Ações em massa:** selecionar várias e enviar mensagem, oferecer upgrade ou disparar uma **campanha de reativação pela IA** (ex.: "Volte esta semana com 10% de desconto").
+
+---
+
 ## 5. Cadastro e verificação (obrigatório, não opcional)
 
 Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova de vida) → Perfil → Fotos → Plano e pagamento → Revisão manual → Publicado.
