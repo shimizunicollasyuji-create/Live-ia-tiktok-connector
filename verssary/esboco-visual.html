@@ -303,6 +303,29 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 .cdays span,.cslots span{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;text-align:center}
 .cdays span.on,.cslots span.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 @media (max-width:900px){.cal-wrap{grid-template-columns:1fr}}
+/* Pagamentos */
+.chart{position:relative;height:250px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line);padding:10px 0 0 42px}
+.chart .gl{position:absolute;left:0;right:0;border-top:1px dashed #efe7d6;font-size:10px;color:var(--muted)}
+.chart .gl span{position:absolute;left:0;top:-14px;background:#fff;padding-right:4px;z-index:1}
+.chart .gl{z-index:2}
+.chart .bw{flex:1;height:100%;display:flex;align-items:flex-end;cursor:pointer;position:relative}
+.chart .b{width:100%;max-width:26px;margin:0 auto;background:var(--gold2);border-radius:4px 4px 0 0;transition:background .15s}
+.chart .bw:hover .b,.chart .bw.today .b{background:var(--gold)}
+.chart .bw.today .b{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--gold)}
+.tip{position:absolute;pointer-events:none;background:var(--black);color:#efe6d2;font-size:12px;padding:6px 9px;border-radius:8px;white-space:nowrap;display:none;z-index:3;transform:translate(-50%,-110%)}
+.tip b{color:var(--goldl)}
+.xax{display:flex;gap:2px;font-size:10px;color:var(--muted);margin-top:4px;padding-left:42px}
+.xax span{flex:1;text-align:center}
+.pl{margin-top:10px;font-size:13px}
+.pl .r{display:flex;justify-content:space-between}
+.pl .bar{height:10px}
+#txT tr.on td{background:var(--cream)}
+#txT tbody tr{cursor:pointer}
+.tl{border-left:2px solid var(--line2);margin:12px 0 4px 6px;padding-left:14px;font-size:12px}
+.tl div{position:relative;padding:3px 0}
+.tl div::before{content:"";position:absolute;left:-20px;top:8px;width:10px;height:10px;border-radius:9px;background:var(--line2)}
+.tl div.ok::before{background:var(--ok)}.tl div.bad::before{background:var(--bad)}.tl div.wait::before{background:#e0b45a}
+.tl small{color:var(--muted);margin-left:6px}
 /* v0.3: formato da v0.1 com as cores do site atual */
 .crumbs{padding:8px 28px;color:var(--muted);font-size:12px}
 .hero1{padding:22px 28px 10px;text-align:center}
@@ -346,6 +369,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <button data-s="atend">6 · Atendimento IA</button>
   <button data-s="loc">7 · Admin: Localidades</button>
   <button data-s="ensaios">8 · Admin: Ensaios</button>
+  <button data-s="pagamentos">9 · Admin: Pagamentos</button>
   <span class="tag">Esboço v0.4 · cores do site atual · fotos substituídas por placeholders</span>
 </div>
 
@@ -671,6 +695,63 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 </div>
 </section>
 
+<!-- ================= 9. PAGAMENTOS ================= -->
+<section class="screen" id="pagamentos">
+<div class="admin">
+  <aside class="side" data-on="pag"></aside>
+  <main class="main">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><h1>Pagamentos</h1><div class="muted">Pix confirmado sozinho por webhook: pagou, o anúncio entra no ar e o ensaio é liberado. <span class="st ok">● Gateway online</span></div></div>
+      <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <div class="seg"><span>Hoje</span><span>7 dias</span><span class="on">Dezembro</span><span>Personalizado</span></div>
+        <button class="btn">⇩ Exportar CSV</button><button class="btn solid" onclick="alert('Abre formulário: criadora, plano, período, valor, cupom → gera Pix copia-e-cola e link de pagamento.')">+ Cobrança manual</button>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Recebido em dezembro</span><b id="pkMes">–</b><em>▲ 12% vs novembro</em></div>
+      <div class="kpi"><span>Recebido hoje</span><b id="pkHoje">–</b><span>4 pagamentos</span></div>
+      <div class="kpi"><span>Pendentes</span><b>R$ 646</b><span>4 cobranças · Pix gerado</span></div>
+      <div class="kpi"><span>Falhas / recusados</span><b style="color:var(--bad)">R$ 298</b><span>2 · tentar de novo</span></div>
+      <div class="kpi"><span>Renovações (7 dias)</span><b>R$ 3.184</b><span>11 anúncios vencendo</span></div>
+    </div>
+
+    <div class="two">
+      <div class="panel">
+        <h3>Recebido por dia — dezembro <span class="muted" style="font-weight:400;font-size:12px">média <b id="pkMed" style="color:var(--txt)"></b>/dia</span></h3>
+        <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+        <div class="xax" id="xax"></div>
+      </div>
+      <div class="panel">
+        <h3>Receita por plano — dezembro</h3>
+        <div id="byPlan"></div>
+        <div class="kv" style="margin-top:14px"><div><b>Pix</b>82% · R$ 15.113</div><div><b>Cartão</b>18% · R$ 3.317</div><div><b>Mensal × semanal</b>71% × 29%</div><div><b>Ticket médio</b>R$ 288</div></div>
+      </div>
+    </div>
+
+    <div class="cal-wrap" style="margin-top:14px">
+      <div class="panel" style="margin:0">
+        <h3>Transações</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+          <div class="seg" id="pFilt"><span class="on" data-f="">Todas</span><span data-f="pago">Pagas</span><span data-f="pend">Pendentes</span><span data-f="falha">Recusadas</span><span data-f="reemb">Reembolsadas</span></div>
+          <input class="msearch" style="margin:0;flex:1;min-width:160px" placeholder="Buscar criadora, ID ou valor..." oninput="pq=this.value;renderTx()">
+        </div>
+        <table class="t" id="txT"></table>
+      </div>
+      <div>
+        <div class="panel">
+          <h3>Detalhe <span class="st" id="txSt"></span></h3>
+          <div id="txDet"></div>
+        </div>
+        <div class="panel">
+          <h3>Renovações próximas</h3>
+          <div id="ren"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</section>
+
 <!-- ================= 6. ATENDIMENTO ================= -->
 <section class="screen" id="atend">
 <div class="inbox">
@@ -796,7 +877,7 @@ document.querySelectorAll(".toggle span").forEach(s=>s.onclick=()=>{document.que
 /* ===== Sidebar compartilhada do admin ===== */
 const SIDE=[["OPERAÇÃO",[["geral","Visão geral","admin"],["","Aprovações",0,7],["","Criadoras"],["","Anúncios"],["","Planos & rodízio"]]],
  ["ESTRUTURA DO SITE",[["loc","Localidades","loc"],["","Categorias & filtros"]]],
- ["FINANCEIRO",[["","Pagamentos",0,3],["","Assinaturas & renovações"],["","Cupons"]]],
+ ["FINANCEIRO",[["pag","Pagamentos","pagamentos",3],["","Assinaturas & renovações"],["","Cupons"]]],
  ["RELACIONAMENTO",[["atend","Atendimento IA","atend",5],["ens","Agenda de ensaios","ensaios",2],["","Denúncias",0,1]]],
  ["CRESCIMENTO",[["","SEO & páginas"],["","Relatórios"],["","Usuários & permissões"],["","Configurações"]]]];
 document.querySelectorAll("aside.side").forEach(el=>{const on=el.dataset.on;
@@ -911,6 +992,54 @@ document.getElementById("wait").innerHTML=WAIT.map(([n,p,d])=>`<div class="wi"><
     cSlots.innerHTML=HORAS.map((t,r)=>W.g[r][dsel]===null?`<span onclick="this.parentNode.querySelectorAll('span').forEach(s=>s.classList.remove('on'));this.classList.add('on')">${t}</span>`:'').join("")||'<span class="muted">Sem horários</span>';}
   cDays.addEventListener('pick',e=>{dsel=e.detail;rc();});rc();})();
 renderCal();
+
+/* ===== Pagamentos ===== */
+const brl=v=>"R$ "+v.toLocaleString("pt-BR");
+const DAYS0=[1290,840,1497,596,1095,1990,349,746,1145,1594,897,1196,646,1795,445,994,1394,1225,1296];
+const DAYS=DAYS0.map(v=>Math.round(v*18430/21030));DAYS[0]+=18430-DAYS.reduce((a,b)=>a+b,0);
+const DMES=DAYS.reduce((a,b)=>a+b,0);
+pkMes.textContent=brl(DMES);pkHoje.textContent=brl(DAYS[DAYS.length-1]);pkMed.textContent=brl(Math.round(DMES/DAYS.length));
+(function(){const max=1800;let h=[500,1000,1500].map(v=>`<div class="gl" style="bottom:${v/max*235}px"><span>${v.toLocaleString("pt-BR")}</span></div>`).join("");
+  h+=DAYS.map((v,i)=>`<div class="bw ${i===DAYS.length-1?'today':''}" data-i="${i}"><div class="b" style="height:${v/max*235}px"></div></div>`).join("");
+  chart.innerHTML=h+'<div class="tip" id="tip"></div>';
+  xax.innerHTML=DAYS.map((_,i)=>`<span>${(i+1)%3===1||i===DAYS.length-1?i+1:''}</span>`).join("");
+  chart.querySelectorAll(".bw").forEach(b=>{b.onmouseenter=()=>{const i=+b.dataset.i;const t=document.getElementById("tip");t.innerHTML=`${i+1}/12${i===DAYS.length-1?' (hoje)':''} · <b>${brl(DAYS[i])}</b>`;t.style.display="block";t.style.left=(b.offsetLeft+b.offsetWidth/2)+"px";t.style.top=(chart.clientHeight-parseFloat(b.firstChild.style.height))+"px";};
+    b.onmouseleave=()=>document.getElementById("tip").style.display="none";});
+  const PL=[["Signature",7984],["Prestige",5382],["Select",2786],["Essential",2278]];
+  byPlan.innerHTML=PL.map(([n,v])=>`<div class="pl"><div class="r"><span>${n}</span><b>${brl(v)} <span class="muted" style="font-weight:400">· ${Math.round(v/DMES*100)}%</span></b></div><div class="bar"><i style="width:${v/PL[0][1]*100}%"></i></div></div>`).join("");
+})();
+const TX=[
+ {id:"VS-10482",d:"19/12 14:32",n:"Angel",p:"Signature",per:"Mensal",v:499,m:"Pix",st:"pago"},
+ {id:"VS-10481",d:"19/12 13:05",n:"Nina",p:"Prestige",per:"Semanal",v:99,m:"Pix",st:"pend"},
+ {id:"VS-10480",d:"19/12 11:47",n:"Mel",p:"Essential",per:"Mensal",v:149,m:"Cartão",st:"falha"},
+ {id:"VS-10479",d:"19/12 10:20",n:"Alice",p:"Select",per:"Mensal",v:199,m:"Pix",st:"pago",auto:1},
+ {id:"VS-10478",d:"19/12 09:02",n:"Valentina",p:"Signature",per:"Semanal",v:199,m:"Pix",st:"pago"},
+ {id:"VS-10477",d:"18/12 22:41",n:"Yasmin",p:"Signature",per:"Mensal",v:499,m:"Cartão",st:"pago"},
+ {id:"VS-10476",d:"18/12 19:15",n:"Pietra",p:"Select",per:"Mensal",v:199,m:"Pix",st:"pend"},
+ {id:"VS-10475",d:"18/12 16:30",n:"Duda",p:"Prestige",per:"Mensal",v:299,m:"Pix",st:"pago",cupom:"ESTREIA10"},
+ {id:"VS-10474",d:"18/12 15:02",n:"Kiara",p:"Essential",per:"Mensal",v:149,m:"Cartão",st:"falha"},
+ {id:"VS-10473",d:"18/12 11:10",n:"Manu",p:"Signature",per:"Mensal",v:499,m:"Pix",st:"pend"},
+ {id:"VS-10470",d:"17/12 18:44",n:"Lis",p:"Essential",per:"Mensal",v:149,m:"Pix",st:"reemb"},
+ {id:"VS-10468",d:"17/12 10:05",n:"Giovana",p:"Essential",per:"Mensal",v:149,m:"Pix",st:"pend"}];
+const STL={pago:["ok","Pago"],pend:["wa","Aguardando"],falha:["bd","Recusado"],reemb:["in","Reembolsado"]};
+let pf="",pq="",ptx=0;
+function renderTx(){const q=slug(pq);
+  const rows=TX.map((t,i)=>[t,i]).filter(([t])=>(!pf||t.st===pf)&&(!q||slug(t.n+" "+t.id+" "+t.v).includes(q)));
+  txT.innerHTML=`<thead><tr><th>Data</th><th>Criadora</th><th>Plano</th><th>Valor</th><th>Método</th><th>Status</th></tr></thead><tbody>`+
+   rows.map(([t,i])=>`<tr class="${i===ptx?'on':''}" onclick="ptx=${i};renderTx()"><td>${t.d}</td><td><b>${t.n}</b></td><td>${t.p} <span class="muted">${t.per.toLowerCase()}</span></td><td>${brl(t.v)}</td><td>${t.m}</td><td><span class="st ${STL[t.st][0]}">${STL[t.st][1]}</span>${t.auto?' <span class="muted" style="font-size:11px">⟳ renovação</span>':''}</td></tr>`).join("")+
+   (rows.length?'':'<tr><td colspan="6" class="muted">Nenhuma transação.</td></tr>')+'</tbody>';
+  const t=TX[ptx];txSt.className="st "+STL[t.st][0];txSt.textContent=STL[t.st][1];
+  const tl={pago:`<div class="ok">Cobrança criada<small>${t.d}</small></div><div class="ok">${t.m==='Pix'?'Pix gerado e enviado':'Cartão aprovado'}<small>+1 min</small></div><div class="ok">Pagamento confirmado (webhook)<small>+3 min</small></div><div class="ok">Anúncio ativado no plano ${t.p}<small>automático</small></div><div class="ok">Ensaio liberado para agendar<small>automático</small></div>`,
+    pend:`<div class="ok">Cobrança criada<small>${t.d}</small></div><div class="ok">Pix copia-e-cola enviado<small>+1 min</small></div><div class="wait">Aguardando pagamento<small>expira em 24h</small></div>`,
+    falha:`<div class="ok">Cobrança criada<small>${t.d}</small></div><div class="bad">Cartão recusado: saldo insuficiente<small>+1 min</small></div><div class="wait">IA ofereceu Pix como alternativa<small>+2 min</small></div>`,
+    reemb:`<div class="ok">Pago<small>${t.d}</small></div><div class="bad">Reembolso solicitado: cadastro reprovado na verificação<small>+1 dia</small></div><div class="ok">Valor devolvido<small>+1 dia</small></div>`}[t.st];
+  const act={pago:'<button class="btn">🧾 Recibo</button><button class="btn" style="color:var(--bad)">Reembolsar</button>',pend:'<button class="btn solid">Reenviar Pix</button><button class="btn">Copiar link</button><button class="btn">Marcar como pago</button>',falha:'<button class="btn solid">Gerar Pix</button><button class="btn">Tentar cartão de novo</button>',reemb:'<button class="btn">🧾 Comprovante</button>'}[t.st];
+  txDet.innerHTML=`<div class="serif gold" style="font-size:22px">${t.n} · ${brl(t.v)}</div><div class="muted" style="font-size:12px">${t.id} · ${t.p} ${t.per.toLowerCase()} · ${t.m}${t.cupom?' · cupom '+t.cupom:''}</div><div class="tl">${tl}</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${act}<button class="btn">Ver criadora</button></div>`;
+}
+document.querySelectorAll("#pFilt span").forEach(x=>x.onclick=()=>{document.querySelectorAll("#pFilt span").forEach(y=>y.classList.remove("on"));x.classList.add("on");pf=x.dataset.f;renderTx();});
+renderTx();
+const REN=[["Bianca R.","Signature mensal",499,"amanhã",1],["Lara","Prestige mensal",299,"em 2 dias",1],["Helena","Essential mensal",149,"em 3 dias",0],["Clara","Select mensal",199,"em 4 dias",1],["Sofia T.","Prestige semanal",99,"em 6 dias",0]];
+ren.innerHTML=REN.map(([n,p,v,q,a])=>`<div class="wi"><div><b>${n}</b> <span class="muted">· ${p}</span><div class="wm">vence ${q} · ${a?'⟳ renovação automática':'✉ lembrete enviado'}</div></div><b>${brl(v)}</b></div>`).join("")+'<div class="muted" style="font-size:11px;margin-top:6px">Lembretes automáticos 3 dias e 1 dia antes. Sem pagamento, o anúncio sai do ar sozinho no vencimento.</div>';
 
 function show(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));

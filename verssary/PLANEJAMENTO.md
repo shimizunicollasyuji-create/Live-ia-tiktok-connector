@@ -151,6 +151,19 @@ Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programa
 
 ---
 
+### 4.3 Pagamentos
+
+- **Indicadores:** recebido no período, recebido hoje, pendentes, falhas e renovações previstas para os próximos 7 dias.
+- **Gráfico de recebimento por dia** e **receita por plano**, além da divisão Pix × cartão, mensal × semanal e o ticket médio.
+- **Transações** com filtro (pagas, pendentes, recusadas, reembolsadas) e busca. Ao clicar, aparece a **linha do tempo** de cada cobrança: criada → Pix enviado → pago (webhook) → anúncio ativado → ensaio liberado.
+- **Ações:** reenviar Pix, copiar link, marcar como pago (baixa manual), gerar Pix quando o cartão é recusado, reembolsar, recibo.
+- **Cobrança manual:** escolhe criadora, plano, período e cupom, e gera o Pix copia-e-cola e o link de pagamento.
+- **Renovações:** lista de vencimentos, renovação automática ou lembretes 3 dias e 1 dia antes. Sem pagamento, o anúncio sai do ar sozinho no vencimento.
+- **Automação ligada aos outros módulos:** o pagamento confirmado ativa o anúncio no plano, entra no fim da fila do rodízio, libera o ensaio e avisa a criadora.
+- Exportação em CSV para a contabilidade.
+
+---
+
 ## 5. Cadastro e verificação (obrigatório, não opcional)
 
 Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova de vida) → Perfil → Fotos → Plano e pagamento → Revisão manual → Publicado.
