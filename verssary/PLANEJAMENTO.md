@@ -107,18 +107,36 @@ Padrões dos sites de anúncios do setor (ex.: Fatal Model, que funciona como ma
 | Aprovações | Fila de cadastros: documento, selfie, fotos, moderação de texto |
 | Criadoras | Ficha completa, histórico de planos, notas internas, bloqueio |
 | Anúncios | Editar, pausar, trocar de posição, agendar início |
-| Planos & rodízio | Vagas por plano e cidade, ordem atual do rodízio de 2h, lista de espera, nomes editáveis |
+| Planos & rodízio | **Sem limite de vagas.** Ordem atual do rodízio de 2h, preços, nomes editáveis |
 | Pagamentos | Pix, cartão, status, comprovantes, conciliação |
 | Assinaturas | Renovação, lembretes automáticos (3 dias e 1 dia antes), expiração automática |
 | Cupons | Descontos, primeira semana grátis, indicação |
 | Atendimento IA | Caixa de entrada unificada com resumo e ações |
 | Agenda de ensaios | Calendário do fotógrafo, vinculado ao plano pago |
 | Denúncias | Reclamações de clientes, perfis suspeitos |
+| **Localidades** | Estados → cidades → bairros (detalhes abaixo) |
+| Categorias & filtros | Opções dos filtros (atende em hotel, com local etc.) editáveis |
 | SEO & páginas | Textos de cidades e bairros, titles, FAQ, redirecionamentos |
 | Relatórios | Receita por plano e por cidade, conversão, churn |
 | Usuários & permissões | Admin, moderador, atendimento (cada papel vê só o que precisa) |
 
 **Painel da criadora** (área logada dela): editar perfil e fotos, ver cliques e visitas, renovar ou fazer upgrade do plano, agendar o ensaio, falar com o suporte.
+
+---
+
+### 4.1 Localidades (Estados → Cidades → Bairros)
+
+Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programar nada:
+
+- **Navegação em 3 colunas:** clicar no estado mostra as cidades; clicar na cidade mostra os bairros. Cada coluna tem busca, contagem, status e arrastar para ordenar.
+- **Botões + Estado / + Cidade / + Bairro** e importação por CSV. Tudo nasce como **rascunho** e só aparece no site quando você ativa.
+- **Status:** Ativo (público), Rascunho (só no painel) ou Oculto.
+- **Cada localidade ativa vira uma página:** `/pr`, `/curitiba`, `/curitiba/batel`. O slug é gerado sozinho, sem acentos.
+- **SEO por página:** title e meta description com contador de caracteres, texto único, perguntas frequentes (schema FAQ) e prévia de como aparece no Google. Botão "✨ Gerar texto com IA" para o rascunho do texto.
+- **Bairros vizinhos:** alimentam os links internos e o "perto de você" do site.
+- **Proteção de SEO:** bairro sem anúncio fica fora do Google (noindex) automaticamente até ter perfis, para não gerar página vazia.
+- **Ligação com o resto do sistema:** a lista de localidades ativas alimenta a busca do site, o menu, o sitemap e o campo de cidade e bairro no cadastro da criadora.
+- **Estrutura de banco:** `estados (id, nome, uf, status, ordem)` → `cidades (id, estado_id, nome, slug, status, seo...)` → `bairros (id, cidade_id, nome, slug, status, vizinhos[], seo...)`.
 
 ---
 
@@ -143,9 +161,9 @@ Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova d
 
 ## 7. Atendimento automatizado com IA
 
-**Fluxo:** a criadora envia mensagem → a IA responde dúvidas frequentes (planos, valores, vagas, ensaio, status do cadastro e do pagamento) → gera o **resumo** (situação, ação necessária, dados, prioridade) → passa para você só o que precisa de decisão humana.
+**Fluxo:** a criadora envia mensagem → a IA responde dúvidas frequentes (planos, valores, ensaio, status do cadastro e do pagamento) → gera o **resumo** (situação, ação necessária, dados, prioridade) → passa para você só o que precisa de decisão humana.
 
-**Ações com um clique a partir do resumo:** abrir cadastro, reservar vaga, gerar Pix, confirmar ensaio.
+**Ações com um clique a partir do resumo:** abrir cadastro, ativar plano, gerar Pix, confirmar ensaio.
 
 **Canais, com ressalvas:**
 - **WhatsApp Business API:** a política comercial da Meta proíbe serviços sexuais para adultos, e o número pode ser banido. Use para o atendimento *às anunciantes* sobre planos e pagamentos, nunca para conteúdo explícito, e tenha um plano B.
@@ -173,7 +191,7 @@ Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova d
 | **0. Definições** | Aprovar o esboço, os nomes dos planos, levantar URLs atuais, escolher gateway e hospedagem | 1 semana |
 | **1. Site público + SEO** | Home, cidade, bairro, perfil, planos; SSR, schema, sitemap, redirecionamentos 301 | 3–4 semanas |
 | **2. Cadastro + verificação** | Wizard da criadora, upload seguro, fila de aprovação | 2 semanas |
-| **3. Painel admin + pagamentos** | Módulos da seção 4, Pix com webhook, vagas, renovações | 3 semanas |
+| **3. Painel admin + pagamentos** | Módulos da seção 4, Pix com webhook, localidades, renovações | 3 semanas |
 | **4. Atendimento IA** | Chat no painel e/ou Telegram/WhatsApp, resumos, ações rápidas | 2 semanas |
 | **5. Crescimento** | Textos de cidades, blog, relatórios, novas cidades | contínuo |
 
@@ -186,4 +204,4 @@ Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova d
 3. Acesso ou export do site atual (URLs, perfis) para a migração sem perder SEO.
 4. Logo em **PNG com fundo transparente ou SVG** (as atuais têm fundo preto).
 5. Gateway de pagamento atual, se existir.
-6. Quantas vagas por plano por cidade (no esboço: Signature 9, Prestige 8, Select 10, Essential 12).
+6. ~~Vagas por plano~~: definido, **sem limite**. Início **só em Curitiba**.

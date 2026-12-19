@@ -241,6 +241,30 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   .tier-h h2{font-size:30px}
   .profile,.two,.plans,.kpis,.inbox,.admin{grid-template-columns:1fr}
 }
+/* Localidades */
+.miller{display:grid;grid-template-columns:1fr 1.2fr 1.4fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.mcol{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:330px}
+.mcol:last-child{border-right:0}
+.mh{display:flex;justify-content:space-between;padding:12px 14px 6px}
+.msearch{margin:0 12px 8px;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--cream);font:13px Roboto}
+.mlist{overflow:auto;max-height:300px}
+.mi{display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;border-top:1px solid #f3ecdd}
+.mi:hover{background:#fffaf0}
+.mi.on{background:var(--cream);box-shadow:inset 3px 0 0 var(--gold)}
+.mi .h{color:#c9bc9f;cursor:grab}
+.mi .n{font-weight:500}.mi .m{color:var(--muted);font-size:11px;margin-left:auto;white-space:nowrap}
+.mi .ch{color:var(--gold)}
+.sel{width:100%;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:11px;font:14px Roboto}
+.fld textarea{width:100%;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:11px;font:14px Roboto;resize:vertical}
+.url{background:#fff;border:1px dashed var(--line2);border-radius:10px;padding:10px;color:var(--gold);font-family:monospace;font-size:13px}
+.toggles{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px}
+.toggles label{display:flex;gap:6px;align-items:center}
+.cnt{float:right;font-size:11px}.cnt.ok{color:var(--ok)}.cnt.bad{color:var(--bad)}
+.faq{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:6px;font-size:13px;background:var(--cream)}
+.faq.dashed{border-style:dashed;background:#fff;color:var(--gold);cursor:pointer}
+.serp{border:1px solid var(--line);border-radius:10px;padding:12px;font-family:Arial,sans-serif;background:#fff}
+.serp .su{font-size:12px;color:#202124}.serp .stt{color:#1a0dab;font-size:18px;margin:2px 0}.serp .sd{font-size:13px;color:#4d5156}
+.side a{cursor:pointer}
 /* v0.3: formato da v0.1 com as cores do site atual */
 .crumbs{padding:8px 28px;color:var(--muted);font-size:12px}
 .hero1{padding:22px 28px 10px;text-align:center}
@@ -282,6 +306,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <button data-s="cadastro">4 · Cadastro da criadora</button>
   <button data-s="admin">5 · Painel admin</button>
   <button data-s="atend">6 · Atendimento IA</button>
+  <button data-s="loc">7 · Admin: Localidades</button>
   <span class="tag">Esboço v0.4 · cores do site atual · fotos substituídas por placeholders</span>
 </div>
 
@@ -298,7 +323,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <h1>Acompanhantes em <em>Curitiba</em> <span class="note">H1 dinâmico por cidade</span></h1>
   <p>Perfis verificados com documento e selfie · atualizados diariamente</p>
   <div class="search1">
-    <select><option>📍 Curitiba</option><option>São José dos Pinhais</option><option>Londrina</option></select>
+    <select><option>📍 Curitiba</option></select>
     <select><option>Todos os bairros</option><option>Batel</option><option>Centro</option><option>Água Verde</option><option>Bigorrilho</option></select>
     <select><option>Faixa de valor</option><option>até R$ 200</option><option>R$ 200–400</option><option>R$ 400+</option></select>
     <button class="btn solid">Buscar</button>
@@ -432,17 +457,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 <!-- ================= 5. ADMIN ================= -->
 <section class="screen" id="admin">
 <div class="admin">
-  <aside class="side">
-    <div class="brand"><img src="assets/icone-v.png" alt=""><b class="serif" style="color:var(--goldl)">Admin</b></div>
-    <div class="grp">OPERAÇÃO</div>
-    <a class="on" href="#">Visão geral</a><a href="#">Aprovações <span class="n">7</span></a><a href="#">Criadoras</a><a href="#">Anúncios</a><a href="#">Planos & rodízio</a>
-    <div class="grp">FINANCEIRO</div>
-    <a href="#">Pagamentos <span class="n">3</span></a><a href="#">Assinaturas & renovações</a><a href="#">Cupons</a>
-    <div class="grp">RELACIONAMENTO</div>
-    <a href="#">Atendimento IA <span class="n">5</span></a><a href="#">Agenda de ensaios</a><a href="#">Denúncias <span class="n">1</span></a>
-    <div class="grp">CRESCIMENTO</div>
-    <a href="#">SEO & páginas</a><a href="#">Cidades & bairros</a><a href="#">Relatórios</a><a href="#">Configurações</a>
-  </aside>
+  <aside class="side" data-on="geral"></aside>
   <main class="main">
     <div style="display:flex;align-items:center"><h1>Visão geral</h1><span class="muted" style="margin-left:auto">Curitiba ▾ · Dezembro/2026</span></div>
     <div class="kpis">
@@ -481,7 +496,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
           </table>
         </div>
         <div class="panel">
-          <h3>Vagas por plano — Curitiba</h3>
+          <h3>Anúncios por plano — Curitiba <span class="muted" style="font-weight:400;font-size:11px">sem limite de vagas</span></h3>
           <div id="vagas"></div>
         </div>
         <div class="panel">
@@ -489,6 +504,60 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
           <div style="font-size:13px">23 conversas · <span class="gold">18 resolvidas pela IA</span> · 5 precisam de você</div>
           <div class="bar"><i style="width:78%"></i></div>
         </div>
+      </div>
+    </div>
+  </main>
+</div>
+</section>
+
+<!-- ================= 7. LOCALIDADES ================= -->
+<section class="screen" id="loc">
+<div class="admin">
+  <aside class="side" data-on="loc"></aside>
+  <main class="main">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><h1>Localidades</h1><div class="muted">Estrutura do site: cada estado, cidade e bairro <b>ativo</b> vira uma página própria no Google.</div></div>
+      <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="addLoc('e')">+ Estado</button><button class="btn" onclick="addLoc('c')">+ Cidade</button><button class="btn solid" onclick="addLoc('b')">+ Bairro</button><button class="btn">⇪ Importar CSV</button>
+      </div>
+    </div>
+    <div class="kpis" id="locKpis" style="grid-template-columns:repeat(4,1fr)"></div>
+
+    <div class="miller">
+      <div class="mcol"><div class="mh"><b>Estados</b><span class="muted" id="cntE"></span></div><input class="msearch" placeholder="Buscar estado..." oninput="filt(this,'colE')"><div class="mlist" id="colE"></div></div>
+      <div class="mcol"><div class="mh"><b>Cidades</b><span class="muted" id="cntC"></span></div><input class="msearch" placeholder="Buscar cidade..." oninput="filt(this,'colC')"><div class="mlist" id="colC"></div></div>
+      <div class="mcol"><div class="mh"><b>Bairros</b><span class="muted" id="cntB"></span></div><input class="msearch" placeholder="Buscar bairro..." oninput="filt(this,'colB')"><div class="mlist" id="colB"></div></div>
+    </div>
+
+    <div class="two" style="margin-top:14px">
+      <div class="panel">
+        <h3><span>Editar <span class="badge" id="edTipo">BAIRRO</span> <span id="edNome" class="serif gold" style="font-size:18px;margin-left:6px"></span></span><span class="st" id="edSt"></span></h3>
+        <div class="row" style="margin-top:4px">
+          <div class="fld"><label>Nome</label><input id="fNome"></div>
+          <div class="fld"><label>Slug (endereço)</label><input id="fSlug"></div>
+          <div class="fld"><label>Pertence a</label><input id="fPai" disabled></div>
+          <div class="fld"><label>Status</label><select id="fSt" class="sel"><option value="ativo">Ativo (público)</option><option value="rascunho">Rascunho (só no painel)</option><option value="oculto">Oculto</option></select></div>
+        </div>
+        <div class="fld" style="margin-top:14px"><label>URL da página</label><div class="url" id="fUrl"></div></div>
+        <div class="fld" style="margin-top:14px" id="vizWrap"><label>Bairros vizinhos (links internos e "perto de você")</label><div class="tags" id="fViz"></div></div>
+        <div class="toggles">
+          <label><input type="checkbox" checked> Mostrar no menu e na busca</label>
+          <label><input type="checkbox" checked id="fIdx"> Indexar no Google</label>
+          <label><input type="checkbox" checked> Exibir no cadastro da criadora</label>
+        </div>
+        <div class="alert" id="fWarn" style="display:none"></div>
+        <div class="kv" style="grid-template-columns:repeat(3,1fr)"><div><b>Anúncios ativos</b><span id="fAds"></span></div><div><b>Visitas (30 dias)</b><span id="fVis"></span></div><div><b>Ordem de exibição</b>arrastar ⇅ na lista</div></div>
+      </div>
+      <div class="panel">
+        <h3>SEO da página</h3>
+        <div class="fld"><label>Title <span class="cnt" id="cT"></span></label><input id="fTitle" oninput="cnt()"></div>
+        <div class="fld" style="margin-top:12px"><label>Meta description <span class="cnt" id="cD"></span></label><textarea id="fDesc" rows="3" oninput="cnt()"></textarea></div>
+        <div class="fld" style="margin-top:12px"><label>Texto da página (300–600 palavras, único)</label><textarea rows="4" id="fTxt"></textarea></div>
+        <div class="fld" style="margin-top:12px"><label>Perguntas frequentes (vira schema FAQ)</label>
+          <div class="faq">+ Quais são os bairros mais procurados?</div><div class="faq">+ Os perfis são verificados?</div><div class="faq dashed">+ Adicionar pergunta</div></div>
+        <div class="fld" style="margin-top:12px"><label>Prévia no Google</label>
+          <div class="serp"><div class="su" id="sU"></div><div class="stt" id="sT"></div><div class="sd" id="sD"></div></div></div>
+        <div style="display:flex;gap:8px;margin-top:14px"><button class="btn solid">Salvar</button><button class="btn">Ver página</button><button class="btn" style="margin-left:auto">✨ Gerar texto com IA</button></div>
       </div>
     </div>
   </main>
@@ -510,16 +579,16 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
       <div class="m in">Oi! Quero anunciar no plano que fica lá em cima, mas a selfie com documento deu erro no cadastro 😕<small>14:02</small></div>
       <div class="m bot" id="botmsg"></div>
       <div class="m in">Quero sim. E o ensaio de fotos já entra?<small>14:04</small></div>
-      <div class="m bot">Entra sim! Todo anúncio ganha 1 ensaio. Datas livres: 20/12 10h e 21/12 15h. Vou chamar a equipe para validar seu documento manualmente e reservar a vaga. ✨<small>14:04 · IA → encaminhado</small></div>
+      <div class="m bot">Entra sim! Todo anúncio ganha 1 ensaio. Datas livres: 20/12 10h e 21/12 15h. Vou chamar a equipe para validar seu documento manualmente e ativar seu anúncio. ✨<small>14:04 · IA → encaminhado</small></div>
     </div>
     <div class="comp"><input placeholder="Responder como equipe VERSSARY..."><button class="btn">✨ Sugerir resposta</button><button class="btn solid">Enviar</button></div>
   </div>
   <aside class="summary">
     <h3>✨ Resumo da IA</h3>
     <div class="blk"><b>Situação</b><span id="sumtxt"></span></div>
-    <div class="blk"><b>Ação necessária</b>1) Validar documento manualmente<br>2) Reservar a última vaga do plano em Curitiba<br>3) Confirmar ensaio (20/12 ou 21/12)</div>
+    <div class="blk"><b>Ação necessária</b>1) Validar documento manualmente<br>2) Ativar o plano após o pagamento<br>3) Confirmar ensaio (20/12 ou 21/12)</div>
     <div class="blk"><b>Prioridade</b><span class="st bd">Alta</span> receita potencial R$ 499</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn solid" href="#">Abrir cadastro</a><a class="btn" href="#">Reservar vaga</a><a class="btn" href="#">Gerar Pix</a></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn solid" href="#">Abrir cadastro</a><a class="btn" href="#">Ativar plano</a><a class="btn" href="#">Gerar Pix</a></div>
   </aside>
 </div>
 </section>
@@ -527,10 +596,10 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 <script>
 /* ===== Nomes dos planos (opção escolhida: "Grife") ===== */
 const TIERS=[
-  {name:"SIGNATURE", pos:"Pódium · carrossel no topo", desc:"O topo absoluto — carrossel", vagas:9},
-  {name:"PRESTIGE",  pos:"Top 1", desc:"Primeira galeria abaixo da Signature", vagas:8},
-  {name:"SELECT",    pos:"Top 2", desc:"Seção intermediária da página", vagas:10},
-  {name:"ESSENTIAL", pos:"Top 3", desc:"Acima dos perfis básicos", vagas:12},
+  {name:"SIGNATURE", pos:"Pódium · carrossel no topo", desc:"O topo absoluto — carrossel"},
+  {name:"PRESTIGE",  pos:"Top 1", desc:"Primeira galeria abaixo da Signature"},
+  {name:"SELECT",    pos:"Top 2", desc:"Seção intermediária da página"},
+  {name:"ESSENTIAL", pos:"Top 3", desc:"Acima dos perfis básicos"},
 ];
 const names=["Angel","Karolzinha","Mia","Luna","Bianca","Nina","Sofia","Mel","Alice","Kiara","Lara","Júlia","Valentina","Helena","Maya","Clara","Lívia","Bruna","Duda","Yasmin","Pietra","Giovana","Manu","Laís","Rafa","Cecília","Aurora","Lis","Vitória","Malu","Jade","Elisa","Lorena","Bella","Íris","Ágata"];
 const bairros=["Batel","Centro","Água Verde","Bigorrilho","Portão","Cabral","Ecoville","Juvevê"];
@@ -583,10 +652,10 @@ function render(){
   /* admin: ordem atual de cada plano */
   document.getElementById("rotAdmin").innerHTML=TIERS.map((t,i)=>{const r=rotate(ads[i],k);
     return `<div style="margin:8px 0 4px;font-size:12px"><b class="gold">${t.name}</b> <span class="muted">· ${t.pos}</span></div><div class="slots">${r.map((a,j)=>`<div class="slot ${j===0?'first':''}">${j+1}. ${a.n}</div>`).join("")}</div>`}).join("");
-  document.getElementById("vagas").innerHTML=TIERS.map((t,i)=>`<div style="font-size:12px;margin-top:8px">${t.name} · ${ads[i].length}/${t.vagas}<div class="bar"><i style="width:${ads[i].length/t.vagas*100}%"></i></div></div>`).join("");
+  const tot=ads.reduce((x,l)=>x+l.length,0);document.getElementById("vagas").innerHTML=TIERS.map((t,i)=>`<div style="font-size:12px;margin-top:8px">${cap(t.name)} · <b>${ads[i].length}</b> anúncios<div class="bar"><i style="width:${ads[i].length/tot*100}%"></i></div></div>`).join("");
   TIERS.forEach((t,i)=>document.querySelectorAll(".pn"+i).forEach(e=>e.textContent=t.name.charAt(0)+t.name.slice(1).toLowerCase()));
   document.getElementById("p-badge").textContent=TIERS[0].name;
-  document.getElementById("botmsg").innerHTML=`Oi, Bianca! O plano do topo é o <b>${cap(TIERS[0].name)}</b>: o carrossel no alto da página, R$ 499/30 dias ou R$ 199/7 dias. As posições giram a cada 2h, então todas passam pelo 1º lugar. Em Curitiba resta <b>1 vaga</b>. Sobre a selfie: tente com boa luz e o documento ao lado do rosto. Quer o link para reenviar?<small>14:02 · IA</small>`;
+  document.getElementById("botmsg").innerHTML=`Oi, Bianca! O plano do topo é o <b>${cap(TIERS[0].name)}</b>: o carrossel no alto da página, R$ 499/30 dias ou R$ 199/7 dias. As posições giram a cada 2h, então todas passam pelo 1º lugar. Sobre a selfie: tente com boa luz e o documento ao lado do rosto. Quer o link para reenviar?<small>14:02 · IA</small>`;
   document.getElementById("sumtxt").textContent=`Quer o plano ${cap(TIERS[0].name)} (mensal). Selfie de verificação falhou. Interesse alto.`;
 }
 const cap=s=>s.charAt(0)+s.slice(1).toLowerCase();
@@ -616,6 +685,67 @@ function renderPlans(k){
   <ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn ${p.hl?'':'solid'}" style="justify-content:center" href="#">Quero o ${nm}</a></div>`}).join("");
 }
 document.querySelectorAll(".toggle span").forEach(s=>s.onclick=()=>{document.querySelectorAll(".toggle span").forEach(x=>x.classList.remove("on"));s.classList.add("on");renderPlans(s.dataset.p)});
+
+/* ===== Sidebar compartilhada do admin ===== */
+const SIDE=[["OPERAÇÃO",[["geral","Visão geral","admin"],["","Aprovações",0,7],["","Criadoras"],["","Anúncios"],["","Planos & rodízio"]]],
+ ["ESTRUTURA DO SITE",[["loc","Localidades","loc"],["","Categorias & filtros"]]],
+ ["FINANCEIRO",[["","Pagamentos",0,3],["","Assinaturas & renovações"],["","Cupons"]]],
+ ["RELACIONAMENTO",[["atend","Atendimento IA","atend",5],["","Agenda de ensaios"],["","Denúncias",0,1]]],
+ ["CRESCIMENTO",[["","SEO & páginas"],["","Relatórios"],["","Usuários & permissões"],["","Configurações"]]]];
+document.querySelectorAll("aside.side").forEach(el=>{const on=el.dataset.on;
+  el.innerHTML='<div class="brand"><img src="assets/icone-v.png" alt=""><b class="serif" style="color:var(--goldl)">Admin</b></div>'+
+  SIDE.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([k,l,go,n])=>`<a class="${k&&k===on?'on':''}" ${go?`onclick="show('${go}')"`:''}>${l}${n?` <span class="n">${n}</span>`:''}</a>`).join("")).join("");});
+
+/* ===== Localidades: Estado → Cidade → Bairro ===== */
+const slug=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const B=(n,a,v)=>({n,st:"ativo",ads:a,vis:v});
+const LOC=[{n:"Paraná",uf:"PR",st:"ativo",cid:[
+  {n:"Curitiba",st:"ativo",bai:[B("Batel",12,4210),B("Centro",9,3380),B("Água Verde",8,2650),B("Bigorrilho",7,2140),B("Ecoville",6,1720),B("Portão",5,1310),B("Cabral",4,990),B("Juvevê",3,760),B("Rebouças",3,640),B("Mercês",2,410),B("Alto da XV",2,380),B("Champagnat",2,350),B("Cristo Rei",1,170),{n:"Jardim Botânico",st:"ativo",ads:0,vis:90},{n:"Santa Felicidade",st:"rascunho",ads:0,vis:0}]}
+]}];
+const VIZ={"Batel":["Bigorrilho","Água Verde","Centro","Champagnat"],"Centro":["Batel","Alto da XV","Rebouças","Mercês"]};
+let sel={e:0,c:0,b:0,lvl:"b"};
+const stp=s=>`<span class="st ${s==='ativo'?'ok':s==='rascunho'?'wa':'bd'}">${s}</span>`;
+function sumAds(c){return c.bai.reduce((x,b)=>x+b.ads,0)}
+function renderLoc(){
+  const E=LOC,e=E[sel.e],C=e?e.cid:[],c=C[sel.c],Bs=c?c.bai:[];
+  const li=(arr,lvl,meta)=>arr.map((x,i)=>`<div class="mi ${sel[lvl]===i&&(lvl==='b'||true)?'on':''}" onclick="pick('${lvl}',${i})"><span class="h">⋮⋮</span><span class="n">${x.n}${x.uf?' · '+x.uf:''}</span><span class="m">${meta(x)} ${stp(x.st)}</span>${lvl!=='b'?'<span class="ch">›</span>':''}</div>`).join("")||'<div class="muted" style="padding:14px;font-size:12px">Nada cadastrado. Use o botão “+”.</div>';
+  colE.innerHTML=li(E,'e',x=>`${x.cid.length} cid.`);colC.innerHTML=li(C,'c',x=>`${x.bai.length} bairros · ${sumAds(x)} anúnc.`);colB.innerHTML=li(Bs,'b',x=>`${x.ads} anúnc.`);
+  cntE.textContent=E.length;cntC.textContent=C.length;cntB.textContent=Bs.length;
+  const all=E.flatMap(e=>e.cid),allB=all.flatMap(c=>c.bai);
+  locKpis.innerHTML=[["Estados ativos",E.filter(x=>x.st==="ativo").length],["Cidades ativas",all.filter(x=>x.st==="ativo").length],["Bairros ativos",allB.filter(x=>x.st==="ativo").length],["Páginas no Google",E.filter(x=>x.st==="ativo").length+all.filter(x=>x.st==="ativo").length+allB.filter(x=>x.st==="ativo"&&x.ads>0).length]].map(([l,v])=>`<div class="kpi"><span>${l}</span><b>${v}</b></div>`).join("");
+  /* editor */
+  const it=sel.lvl==='e'?e:sel.lvl==='c'?c:Bs[sel.b];if(!it)return;
+  const tipo={e:"ESTADO",c:"CIDADE",b:"BAIRRO"}[sel.lvl];
+  edTipo.textContent=tipo;edNome.textContent=it.n;edSt.outerHTML=`<span class="st ${it.st==='ativo'?'ok':it.st==='rascunho'?'wa':'bd'}" id="edSt">${it.st}</span>`;
+  fNome.value=it.n;fSlug.value=slug(it.n);fSt.value=it.st;
+  fPai.value=sel.lvl==='e'?'Brasil':sel.lvl==='c'?e.n:`${c.n} · ${e.uf}`;
+  const url=sel.lvl==='e'?`/${slug(e.uf)}`:sel.lvl==='c'?`/${slug(c.n)}`:`/${slug(c.n)}/${slug(it.n)}`;
+  fUrl.textContent="verssary.com.br"+url;
+  vizWrap.style.display=sel.lvl==='b'?'':'none';
+  fViz.innerHTML=(VIZ[it.n]||["Batel","Centro"]).map(v=>`<span>${v} ✕</span>`).join("")+'<span style="border-style:dashed;color:var(--gold)">+ adicionar</span>';
+  const ads=sel.lvl==='b'?it.ads:sel.lvl==='c'?sumAds(it):it.cid.reduce((x,c)=>x+sumAds(c),0);
+  const vis=sel.lvl==='b'?it.vis:sel.lvl==='c'?it.bai.reduce((x,b)=>x+b.vis,0):it.cid.reduce((x,c)=>x+c.bai.reduce((y,b)=>y+b.vis,0),0);
+  fAds.textContent=ads;fVis.textContent=vis.toLocaleString("pt-BR");
+  const noAds=sel.lvl==='b'&&it.ads===0;fIdx.checked=!noAds&&it.st==='ativo';
+  fWarn.style.display=noAds||it.st!=='ativo'?'':'none';
+  fWarn.textContent=it.st!=='ativo'?'⚠️ Em rascunho: a página não aparece no site nem no Google até ser ativada.':'⚠️ Bairro sem anúncios: a página fica fora do Google (noindex) automaticamente até ter perfis, para não gerar página vazia.';
+  const onde=sel.lvl==='b'?`no ${it.n}, ${c.n}`:sel.lvl==='c'?`em ${it.n}`:`no ${it.n}`;
+  fTitle.value=`Acompanhantes ${onde} | VERSSARY`;
+  fDesc.value=`Acompanhantes ${onde} com perfis verificados por documento e selfie. Fotos reais, valores e contato direto. Atualizado diariamente.`;
+  fTxt.value=`Texto único sobre ${it.n}: perfil do bairro, dicas de segurança, como escolher...`;
+  sU.textContent="verssary.com.br › "+url.split("/").filter(Boolean).join(" › ");cnt();
+}
+function cnt(){const t=fTitle.value.length,d=fDesc.value.length;
+  cT.textContent=t+"/60";cT.className="cnt "+(t<=60?"ok":"bad");cD.textContent=d+"/160";cD.className="cnt "+(d<=160?"ok":"bad");
+  sT.textContent=fTitle.value;sD.textContent=fDesc.value;}
+function pick(l,i){sel[l]=i;if(l==='e'){sel.c=0;sel.b=0}if(l==='c')sel.b=0;sel.lvl=l;renderLoc();}
+function filt(inp,id){const q=slug(inp.value);document.querySelectorAll('#'+id+' .mi').forEach(m=>m.style.display=slug(m.textContent).includes(q)?'':'none');}
+function addLoc(l){const n=prompt({e:"Nome do novo estado:",c:"Nome da nova cidade em "+LOC[sel.e].n+":",b:"Nome do novo bairro em "+LOC[sel.e].cid[sel.c].n+":"}[l]);if(!n)return;
+  if(l==='e'){LOC.push({n,uf:n.slice(0,2).toUpperCase(),st:"rascunho",cid:[]});pick('e',LOC.length-1);}
+  if(l==='c'){LOC[sel.e].cid.push({n,st:"rascunho",bai:[]});pick('c',LOC[sel.e].cid.length-1);}
+  if(l==='b'){const a=LOC[sel.e].cid[sel.c].bai;a.push({n,st:"rascunho",ads:0,vis:0});pick('b',a.length-1);}}
+fSt.onchange=()=>{const e=LOC[sel.e],c=e.cid[sel.c];const it=sel.lvl==='e'?e:sel.lvl==='c'?c:c.bai[sel.b];it.st=fSt.value;renderLoc();};
+renderLoc();
 
 function show(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
