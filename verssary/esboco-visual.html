@@ -303,6 +303,17 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 .cdays span,.cslots span{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;text-align:center}
 .cdays span.on,.cslots span.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 @media (max-width:900px){.cal-wrap{grid-template-columns:1fr}}
+/* calendário com horários variáveis */
+.cal2{display:grid;grid-template-columns:46px repeat(6,1fr);gap:0 6px}
+.cal2 .dh{text-align:center;font-size:12px;color:var(--muted);padding-bottom:6px}
+.cal2 .dh b{display:block;font-family:'Noto Serif';font-size:18px;color:var(--txt)}
+.cal2 .dh.today b{color:#fff;background:var(--gold);border-radius:99px;width:32px;height:32px;line-height:32px;margin:0 auto}
+.cal2 .hrs{position:relative}
+.cal2 .hrs span{position:absolute;right:4px;font-size:10px;color:var(--muted);transform:translateY(-50%)}
+.cal2 .col{position:relative;border-radius:10px;background:repeating-linear-gradient(#fff 0 39px,#f1e9d9 39px 40px);border:1px solid #efe6d4;cursor:copy}
+.cal2 .col.off{background:repeating-linear-gradient(45deg,#eee6d6 0 6px,#f8f3e8 6px 12px);cursor:default;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+.cal2 .ev{position:absolute;left:3px;right:3px;min-height:0}
+.cal2.moving .ev.free{border-color:var(--gold);background:#fffaf0;color:var(--gold);font-weight:700}
 /* Pagamentos */
 .chart{position:relative;height:250px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line);padding:10px 0 0 42px}
 .chart .gl{position:absolute;left:0;right:0;border-top:1px dashed #efe7d6;font-size:10px;color:var(--muted)}
@@ -633,16 +644,16 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
   <aside class="side" data-on="ens"></aside>
   <main class="main">
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <div><h1>Agenda de ensaios</h1><div class="muted">1 ensaio fotográfico incluso em todo anúncio pago · Estúdio VERSSARY, Curitiba</div></div>
+      <div><h1>Agenda de ensaios</h1><div class="muted">1 ensaio incluso em todo anúncio pago · Estúdio VERSSARY (sempre no mesmo local) · duração média de 2h</div></div>
       <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <div class="seg"><span class="on">Semana</span><span>Mês</span><span>Lista</span></div>
-        <button class="btn">⚙ Horários & regras</button><button class="btn solid">+ Novo ensaio</button>
+        <button class="btn" onclick="alert('Clique em qualquer espaço vazio do calendário para abrir um horário de 2h naquele dia e hora.')">+ Abrir horário</button><button class="btn solid" onclick="alert('Clique em um horário livre (tracejado) para agendar uma criadora.')">+ Agendar ensaio</button>
       </div>
     </div>
     <div class="kpis" style="grid-template-columns:repeat(5,1fr)">
-      <div class="kpi"><span>Ensaios nesta semana</span><b id="kWeek">–</b><span>de <b style="display:inline;font-size:12px;font-family:Roboto" id="kCap">–</b> horários</span></div>
+      <div class="kpi"><span>Ensaios nesta semana</span><b id="kWeek">–</b><span><b style="display:inline;font-size:12px;font-family:Roboto" id="kCap">–</b> horários livres abertos</span></div>
       <div class="kpi"><span>Aguardando agendar</span><b>4</b><span>pagaram, ainda não marcaram</span></div>
-      <div class="kpi"><span>Aguardando confirmação</span><b id="kPend">–</b><span>lembrete automático 24h antes</span></div>
+      <div class="kpi"><span>Aguardando confirmação</span><b id="kPend">–</b><span>lembrete automático na véspera</span></div>
       <div class="kpi"><span>Fotos em edição</span><b>2</b><span>prazo de entrega: 3 dias</span></div>
       <div class="kpi"><span>Comparecimento</span><b>94%</b><em>▲ últimos 30 dias</em></div>
     </div>
@@ -651,9 +662,10 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
       <div class="panel" style="margin:0">
         <div class="cal-h">
           <button class="btn" onclick="wk(-1)">←</button><b class="serif" style="font-size:18px" id="wkLbl"></b><button class="btn" onclick="wk(1)">→</button>
-          <div class="legend"><span><i class="lg conf"></i>Confirmado</span><span><i class="lg pend"></i>Aguardando confirmação</span><span><i class="lg done"></i>Realizado</span><span><i class="lg free"></i>Livre</span><span><i class="lg blk"></i>Bloqueado</span></div>
+          <div class="legend"><span><i class="lg conf"></i>Confirmado</span><span><i class="lg pend"></i>Aguardando confirmação</span><span><i class="lg done"></i>Realizado</span><span><i class="lg free"></i>Livre</span><span><i class="lg blk"></i>Sem ensaios</span></div>
         </div>
-        <div class="cal" id="cal"></div>
+        <div class="muted" style="font-size:12px;margin-bottom:8px" id="calHint">Os dias e horários variam: clique num espaço vazio para <b>abrir um horário</b> (2h) e num horário livre para <b>agendar</b>.</div>
+        <div class="cal2" id="cal"></div>
       </div>
 
       <div>
@@ -683,11 +695,11 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
         <h3>Como a criadora vê <span class="muted" style="font-weight:400;font-size:11px">no painel dela, após o pagamento</span></h3>
         <div class="cview">
           <div class="serif gold" style="font-size:18px">📷 Seu ensaio está incluso!</div>
-          <div class="muted" style="font-size:13px;margin:4px 0 10px">Escolha um horário. Duração: 1h30 · Estúdio VERSSARY</div>
+          <div class="muted" style="font-size:13px;margin:4px 0 10px">Escolha um dos horários disponíveis. Duração média: 2h · Estúdio VERSSARY</div>
           <div id="cDays" class="cdays"></div>
           <div id="cSlots" class="cslots"></div>
           <button class="btn solid" style="width:100%;justify-content:center;margin-top:12px">Confirmar horário</button>
-          <div class="muted" style="font-size:11px;margin-top:8px">Remarcação grátis até 24h antes · lembrete por mensagem na véspera</div>
+          <div class="muted" style="font-size:11px;margin-top:8px">Imprevisto? É só remarcar pelo painel · lembrete por mensagem na véspera</div>
         </div>
       </div>
     </div>
@@ -935,62 +947,78 @@ function addLoc(l){const n=prompt({e:"Nome do novo estado:",c:"Nome da nova cida
 fSt.onchange=()=>{const e=LOC[sel.e],c=e.cid[sel.c];const it=sel.lvl==='e'?e:sel.lvl==='c'?c:c.bai[sel.b];it.st=fSt.value;renderLoc();};
 renderLoc();
 
-/* ===== Agenda de ensaios ===== */
-const HORAS=["10:00","11:30","14:00","15:30","17:00","18:30"];
-const E_=(n,plan,st,foto)=>({n,plan,st,foto:foto||"Rafa (fotógrafa)"});
+/* ===== Agenda de ensaios (dias e horários variáveis, 2h) ===== */
+const H0=8,H1=22,PX=40,DUR=2;
+const fm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const tm=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
+const ev=(t,n,plan,st)=>n?{t,n,plan,st}:{t};
 const WEEKS=[
  {lbl:"14 – 19 de dezembro",days:[["Seg",14],["Ter",15],["Qua",16],["Qui",17],["Sex",18],["Sáb",19]],today:5,
-  g:[[E_("Angel","Signature","done"),null,E_("Mia","Prestige","done"),null,null,"Bloqueado"],
-     [E_("Bianca R.","Signature","done"),E_("Kiara","Select","done"),null,null,null,"Bloqueado"],
-     [null,E_("Luna M.","Prestige","done"),null,E_("Sofia T.","Select","done"),null,null],
-     [E_("Helena","Essential","done"),null,null,null,E_("Maya","Prestige","done"),null],
-     [null,null,E_("Clara","Essential","done"),null,null,null],
-     ["Bloqueado","Bloqueado",null,null,null,"Bloqueado"]]},
+  it:[[ev("10:00","Angel","Signature","done"),ev("15:00","Helena","Essential","done")],
+      [ev("13:30","Bianca R.","Signature","done"),ev("16:00","Kiara","Select","done")],
+      [ev("11:00","Luna M.","Prestige","done"),ev("18:30","Clara","Essential","done")],
+      "off",
+      [ev("14:00","Sofia T.","Select","done"),ev("16:30","Maya","Prestige","done")],
+      [ev("10:00","Mia","Prestige","done")]]},
  {lbl:"21 – 26 de dezembro",days:[["Seg",21],["Ter",22],["Qua",23],["Qui",24],["Sex",25],["Sáb",26]],today:-1,
-  g:[[E_("Alice","Select","conf"),null,E_("Nina","Prestige","conf"),null,"Feriado",null],
-     [null,E_("Valentina","Signature","conf"),null,E_("Júlia","Essential","pend"),"Feriado","Bloqueado"],
-     [E_("Pietra","Select","pend"),null,null,"Véspera de Natal","Feriado",E_("Lara","Prestige","conf")],
-     [null,E_("Giovana","Essential","conf"),E_("Manu","Signature","pend"),"Véspera de Natal","Feriado",null],
-     [E_("Duda","Prestige","conf"),null,null,"Véspera de Natal","Feriado","Bloqueado"],
-     [null,null,null,"Véspera de Natal","Feriado","Bloqueado"]]}];
-let wi=1,selEv=null;
-function wk(d){wi=Math.max(0,Math.min(WEEKS.length-1,wi+d));selEv=null;renderCal();}
+  it:[[ev("09:30","Alice","Select","conf"),ev("14:00","Pietra","Select","pend"),ev("17:00")],
+      [ev("11:00","Valentina","Signature","conf"),ev("15:30","Giovana","Essential","conf"),ev("19:00")],
+      [ev("10:00","Nina","Prestige","conf"),ev("13:00"),ev("16:00","Manu","Signature","pend")],
+      [ev("09:00","Júlia","Essential","pend"),ev("11:30")],
+      "Natal",
+      [ev("10:30"),ev("14:00","Lara","Prestige","conf")]]}];
+let wi=1,selEv=null,moving=null;
+function wk(d){wi=Math.max(0,Math.min(WEEKS.length-1,wi+d));selEv=null;moving=null;renderCal();}
 function renderCal(){
-  const W=WEEKS[wi];wkLbl.textContent=W.lbl;
+  const W=WEEKS[wi];wkLbl.textContent=W.lbl;const H=(H1-H0)*PX;
   let h='<div></div>'+W.days.map(([d,n],i)=>`<div class="dh ${i===W.today?'today':''}">${d}<b>${n}</b></div>`).join("");
-  let booked=0,cap=0,pend=0,first=null;
-  HORAS.forEach((t,r)=>{h+=`<div class="tm">${t}</div>`;W.days.forEach((_,c)=>{const x=W.g[r][c];
-    if(x===null){cap++;h+=`<div class="ev free" onclick="newEv(${r},${c})">+ livre</div>`;}
-    else if(typeof x==="string"){h+=`<div class="ev blk">${x}</div>`;}
-    else{cap++;booked++;if(x.st==='pend')pend++;if(!first)first=[r,c];const on=selEv&&selEv[0]===r&&selEv[1]===c;
-      h+=`<div class="ev ${x.st} ${on?'sel':''}" onclick="pickEv(${r},${c})"><b>${x.n}</b>${x.plan}<br>${x.st==='pend'?'⏳ confirmar':x.st==='done'?'✓ realizado':'✓ confirmado'}</div>`;}});});
-  cal.innerHTML=h;kWeek.textContent=booked;kCap.textContent=cap;kPend.textContent=pend;
+  h+=`<div class="hrs" style="height:${H}px">${Array.from({length:H1-H0},(_,i)=>`<span style="top:${i*PX}px">${String(H0+i).padStart(2,"0")}h</span>`).join("")}</div>`;
+  let booked=0,free=0,pend=0,first=null;
+  W.it.forEach((list,c)=>{
+    if(typeof list==="string"){h+=`<div class="col off" style="height:${H}px">${list==='off'?'Sem ensaios':list}</div>`;return;}
+    h+=`<div class="col" style="height:${H}px" onclick="openSlot(event,${c})">`+list.map((x,k)=>{
+      const top=(tm(x.t)-H0*60)/60*PX,ht=DUR*PX-4,end=fm(tm(x.t)+DUR*60);
+      if(!x.n){free++;return `<div class="ev free" style="top:${top}px;height:${ht}px;flex-direction:column" onclick="event.stopPropagation();freeClick(${c},${k})">${moving?'⇢ mover p/ cá':'+ livre'}<span style="font-size:10px">${x.t}–${end}</span></div>`;}
+      booked++;if(x.st==='pend')pend++;if(!first)first=[c,k];const on=selEv&&selEv[0]===c&&selEv[1]===k;
+      return `<div class="ev ${x.st} ${on?'sel':''}" style="top:${top}px;height:${ht}px" onclick="event.stopPropagation();pickEv(${c},${k})"><b>${x.n}</b>${x.t}–${end}<br>${x.plan} · ${x.st==='pend'?'⏳ confirmar':x.st==='done'?'✓ realizado':'✓ confirmado'}</div>`;}).join("")+'</div>';});
+  cal.innerHTML=h;cal.classList.toggle("moving",!!moving);
+  calHint.innerHTML=moving?`<b style="color:var(--gold)">Remarcando ${WEEKS[moving[0]].it[moving[1]][moving[2]].n}:</b> clique num horário livre (ou num espaço vazio para abrir um novo). <a class="gold" onclick="moving=null;renderCal()" style="cursor:pointer">cancelar</a>`:'Os dias e horários variam: clique num espaço vazio para <b>abrir um horário</b> (2h) e num horário livre para <b>agendar</b>.';
+  kWeek.textContent=booked;kCap.textContent=free;kPend.textContent=pend;
   if(!selEv&&first){selEv=first;return renderCal();}
-  renderDet();
+  renderDet();rcView();
 }
-function pickEv(r,c){selEv=[r,c];renderCal();}
-function newEv(r,c){const W=WEEKS[wi];const n=prompt(`Agendar ensaio em ${W.days[c][0]} ${W.days[c][1]}/12 às ${HORAS[r]}. Nome da criadora:`);if(!n)return;W.g[r][c]=E_(n,"Prestige","pend");selEv=[r,c];renderCal();}
+function openSlot(e,c){const r=e.currentTarget.getBoundingClientRect();let m=H0*60+Math.round(((e.clientY-r.top)/PX*60)/30)*30;m=Math.min(m,(H1-DUR)*60);
+  const list=WEEKS[wi].it[c];if(list.some(x=>Math.abs(tm(x.t)-m)<DUR*60)){alert("Já existe um horário nesse intervalo.");return;}
+  if(moving){const src=WEEKS[moving[0]].it[moving[1]],x=src[moving[2]],old=x.t;src[moving[2]]=ev(old);x.t=fm(m);x.st='pend';list.push(x);moving=null;selEv=[c,list.length-1];renderCal();return;}
+  if(confirm(`Abrir horário livre de ${fm(m)} às ${fm(m+DUR*60)} em ${WEEKS[wi].days[c][0]} ${WEEKS[wi].days[c][1]}/12?`)){list.push(ev(fm(m)));renderCal();}}
+function freeClick(c,k){const list=WEEKS[wi].it[c],slot=list[k];
+  if(moving){const src=WEEKS[moving[0]].it[moving[1]],x=src[moving[2]],old=x.t;src[moving[2]]=ev(old);x.t=slot.t;x.st='pend';list[k]=x;moving=null;selEv=[c,k];renderCal();return;}
+  const n=prompt(`Agendar em ${WEEKS[wi].days[c][0]} ${WEEKS[wi].days[c][1]}/12, ${slot.t}–${fm(tm(slot.t)+DUR*60)}. Nome da criadora:`);if(!n)return;
+  list[k]=ev(slot.t,n,"Prestige","pend");selEv=[c,k];renderCal();}
+function pickEv(c,k){selEv=[c,k];renderCal();}
 function renderDet(){
-  if(!selEv){det.innerHTML='<div class="muted">Clique em um ensaio no calendário.</div>';return;}
-  const W=WEEKS[wi],[r,c]=selEv,x=W.g[r][c];if(!x||typeof x!=="object")return;
+  const W=WEEKS[wi];if(!selEv||typeof W.it[selEv[0]]==="string"){det.innerHTML='<div class="muted">Clique em um ensaio no calendário.</div>';dSt.textContent="";return;}
+  const [c,k]=selEv,x=W.it[c][k];if(!x||!x.n){det.innerHTML='<div class="muted">Clique em um ensaio no calendário.</div>';dSt.textContent="";return;}
   const steps=["Agendado","Confirmado","Realizado","Em edição","Fotos entregues","Publicado"];
-  const k=x.st==='pend'?0:x.st==='conf'?1:2;
-  dSt.className="st "+(x.st==='pend'?'wa':x.st==='done'?'ok':'in');dSt.textContent=steps[k];
+  const st=x.st==='pend'?0:x.st==='conf'?1:2;
+  dSt.className="st "+(x.st==='pend'?'wa':x.st==='done'?'ok':'in');dSt.textContent=steps[st];
   det.innerHTML=`<div class="serif gold" style="font-size:22px">${x.n}</div>
    <div class="muted" style="font-size:12px">Plano ${x.plan} · ensaio incluso</div>
-   <div class="kv" style="margin-top:10px"><div><b>Data</b>${W.days[c][0]}, ${W.days[c][1]}/12</div><div><b>Horário</b>${HORAS[r]} – ${HORAS[r].replace(/^(\d\d):(\d\d)/,(m,h,mi)=>{let t=+h*60+ +mi+90;return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")})}</div><div><b>Local</b>Estúdio VERSSARY</div><div><b>Fotógrafa</b>${x.foto}</div></div>
-   <div class="pipe">${steps.map((_,i)=>`<span class="${i<=k?'on':''}" title="${steps[i]}"></span>`).join("")}</div>
-   <div class="chk"><label><input type="checkbox" checked> Pagamento do plano confirmado</label><label><input type="checkbox" ${k>=1?'checked':''}> Criadora confirmou presença</label><label><input type="checkbox" ${k>=1?'checked':''}> Lembrete 24h enviado</label><label><input type="checkbox" ${k>=2?'checked':''}> Capa 9:16 e 16:9 fotografadas</label></div>
-   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">${x.st==='done'?'<button class="btn solid">Enviar para edição</button>':`<button class="btn solid" onclick="doneEv()">${x.st==='pend'?'Confirmar':'Marcar como realizado'}</button>`}<button class="btn">Remarcar</button><button class="btn">💬 Mensagem</button><button class="btn" style="color:var(--bad)">Cancelar</button></div>`;
+   <div class="kv" style="margin-top:10px"><div><b>Data</b>${W.days[c][0]}, ${W.days[c][1]}/12</div><div><b>Horário</b>${x.t} – ${fm(tm(x.t)+DUR*60)} <span class="muted">(~2h)</span></div></div>
+   <div class="pipe">${steps.map((_,i)=>`<span class="${i<=st?'on':''}" title="${steps[i]}"></span>`).join("")}</div>
+   <div class="chk"><label><input type="checkbox" checked> Pagamento do plano confirmado</label><label><input type="checkbox" ${st>=1?'checked':''}> Criadora confirmou presença</label><label><input type="checkbox" ${st>=1?'checked':''}> Lembrete na véspera enviado</label><label><input type="checkbox" ${st>=2?'checked':''}> Capas 9:16 e 16:9 fotografadas</label></div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">${x.st==='done'?'<button class="btn solid">Enviar para edição</button>':`<button class="btn solid" onclick="doneEv()">${x.st==='pend'?'Confirmar':'Marcar como realizado'}</button>`}${x.st!=='done'?`<button class="btn" onclick="moving=[wi,${c},${k}];renderCal()">⇄ Remarcar</button><button class="btn" onclick="moving=[wi,${c},${k}];renderCal()">Faltou → remarcar</button>`:''}<button class="btn">💬 Mensagem</button></div>
+   <div class="muted" style="font-size:11px;margin-top:8px">Não existe cancelamento: se a criadora faltar ou tiver um imprevisto, o ensaio só é remarcado.</div>`;
 }
-function doneEv(){const x=WEEKS[wi].g[selEv[0]][selEv[1]];x.st=x.st==='pend'?'conf':'done';renderCal();}
+function doneEv(){const x=WEEKS[wi].it[selEv[0]][selEv[1]];x.st=x.st==='pend'?'conf':'done';renderCal();}
 const WAIT=[["Yasmin","Signature",3],["Nina","Prestige 7",2],["Mel","Essential",5],["Alice B.","Select",1]];
 document.getElementById("wait").innerHTML=WAIT.map(([n,p,d])=>`<div class="wi"><div><b>${n}</b> <span class="muted">· ${p}</span><div class="wm">pagou há ${d} dia${d>1?'s':''}${d>=5?' · <span style="color:var(--bad)">⚠ lembrar</span>':''}</div></div><button class="btn" onclick="this.outerHTML='<span class=&quot;st ok&quot; style=&quot;margin-left:auto&quot;>✓ link enviado</span>'">Enviar link de agendamento</button></div>`).join("")+'<div class="muted" style="font-size:11px;margin-top:6px">A IA do atendimento envia o link sozinha logo após o pagamento e lembra a cada 3 dias.</div>';
-/* visão da criadora */
-(function(){const W=WEEKS[1];let dsel=0;
-  function rc(){cDays.innerHTML=W.days.map(([d,n],i)=>{const free=HORAS.some((_,r)=>W.g[r][i]===null);return free?`<span class="${i===dsel?'on':''}" onclick="this.parentNode.dispatchEvent(new CustomEvent('pick',{detail:${i}}))">${d}<br><b>${n}/12</b></span>`:''}).join("");
-    cSlots.innerHTML=HORAS.map((t,r)=>W.g[r][dsel]===null?`<span onclick="this.parentNode.querySelectorAll('span').forEach(s=>s.classList.remove('on'));this.classList.add('on')">${t}</span>`:'').join("")||'<span class="muted">Sem horários</span>';}
-  cDays.addEventListener('pick',e=>{dsel=e.detail;rc();});rc();})();
+/* visão da criadora: só horários livres abertos */
+let cdSel=null;
+function rcView(){const W=WEEKS[1];const days=W.it.map((l,i)=>[l,i]).filter(([l])=>typeof l!=="string"&&l.some(x=>!x.n));
+  if(cdSel===null||!days.some(([,i])=>i===cdSel))cdSel=days.length?days[0][1]:null;
+  cDays.innerHTML=days.map(([,i])=>`<span class="${i===cdSel?'on':''}" onclick="cdSel=${i};rcView()">${W.days[i][0]}<br><b>${W.days[i][1]}/12</b></span>`).join("")||'<span class="muted">Sem horários abertos</span>';
+  cSlots.innerHTML=cdSel===null?'':W.it[cdSel].filter(x=>!x.n).sort((a,b)=>tm(a.t)-tm(b.t)).map(x=>`<span onclick="this.parentNode.querySelectorAll('span').forEach(s=>s.classList.remove('on'));this.classList.add('on')">${x.t} – ${fm(tm(x.t)+DUR*60)}</span>`).join("");}
 renderCal();
 
 /* ===== Pagamentos ===== */

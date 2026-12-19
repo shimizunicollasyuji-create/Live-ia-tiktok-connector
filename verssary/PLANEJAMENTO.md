@@ -142,14 +142,14 @@ Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programa
 
 ### 4.2 Agenda de ensaios
 
-- **Calendário semanal** (com visões de mês e lista) com horários de 1h30, em cores: confirmado, aguardando confirmação, realizado, livre, bloqueado ou feriado. Clicar num horário livre agenda; clicar num ensaio abre os detalhes.
-- **Aguardando agendamento:** quem pagou o plano e ainda não marcou o ensaio. A IA do atendimento envia o link de agendamento logo após o pagamento e lembra a cada 3 dias.
-- **Etapas de cada ensaio:** Agendado → Confirmado → Realizado → Em edição → Fotos entregues → Publicado no perfil, com checklist (pagamento, presença, lembrete de 24h, capas 9:16 e 16:9).
-- **Pós-ensaio:** acompanha a edição e publica as fotos direto no perfil da anunciante.
-- **Visão da criadora:** no painel dela, escolhe o dia e o horário entre os livres. Remarcação grátis até 24h antes, com lembrete na véspera.
-- **Horários & regras (configurável):** dias e horários de atendimento, duração, fotógrafos, bloqueios e feriados, regra de 1 ensaio por anúncio e o que acontece se ela faltar.
+**Regras definidas:** dias e horários **variáveis** (abertos por você a cada semana), duração média de **2h**, **sempre no mesmo local** (Estúdio VERSSARY), o fotógrafo não aparece no sistema e **não existe cancelamento: só remarcação**.
 
----
+- **Calendário semanal com linha do tempo (8h–22h):** clicar num espaço vazio **abre um horário livre** de 2h naquele dia e hora; clicar num horário livre **agenda** uma criadora. Os dias sem ensaio ficam marcados como "Sem ensaios" ou como feriado.
+- Cores por situação: confirmado, aguardando confirmação, realizado e livre.
+- **Remarcar / Faltou → remarcar:** escolhe o ensaio, clica em outro horário livre (ou abre um novo) e ele muda. O horário antigo volta a ficar livre.
+- **Aguardando agendamento:** quem pagou o plano e ainda não marcou. A IA envia o link logo após o pagamento e lembra a cada 3 dias.
+- **Etapas:** Agendado → Confirmado → Realizado → Em edição → Fotos entregues → Publicado no perfil, com checklist (pagamento, presença, lembrete na véspera, capas 9:16 e 16:9).
+- **Visão da criadora:** vê só os horários livres que você abriu, escolhe e confirma. Se tiver um imprevisto, remarca pelo painel dela.
 
 ### 4.3 Pagamentos
 
