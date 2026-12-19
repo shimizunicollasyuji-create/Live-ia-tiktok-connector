@@ -222,6 +222,21 @@ Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programa
 - **Ações**: pausar/retomar, renovar, trocar de plano, ver no site.
 - Edição feita pela equipe publica na hora; edição feita pela criadora vai para **Aprovações**.
 
+### 4.8 Planos & rodízio
+
+- **Planos**: tabela com os 4 planos na ordem fixa da página (🔒), preço de 30 dias, preço de 7 dias (só se a versão semanal estiver ligada), quantidade de anúncios e status (à venda ou pausado).
+- **Editar plano**: nome, preços, benefícios (um por linha, vão para a página pública de planos), plano à venda, inclui 1 ensaio. O formato do card e a posição na página não são editáveis.
+  - Preço novo vale só para novas compras e renovações; quem já pagou mantém o valor até vencer.
+  - Toda alteração fica no histórico (quem mudou e quando).
+- **Onde cada plano aparece**: esquema da página (topo, Signature 9:16, Prestige, Select, Essential, perfis básicos) destacando o plano selecionado.
+- **Rodízio "escada rolante"**:
+  - intervalo configurável (1h, 2h, 3h, 4h; padrão 2h);
+  - nova anunciante entra no fim da fila (ou logo depois do 1º);
+  - fixar em 1º: exceção, só Admin, máx. 24h e 1 por plano;
+  - "Online agora" não muda a ordem;
+  - ordem calculada pelo relógio, igual para todo visitante e para o Google.
+- **Simulador**: grade das próximas 12 trocas por plano, com a posição de cada anunciante, e o cálculo de quantas vezes cada uma fica em 1º por dia.
+
 ## 5. Cadastro e verificação (obrigatório, não opcional)
 
 Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova de vida) → Perfil → Fotos → Plano e pagamento → Revisão manual → Publicado.
