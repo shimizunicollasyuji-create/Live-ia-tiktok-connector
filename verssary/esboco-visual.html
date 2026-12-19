@@ -303,6 +303,42 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 .cdays span,.cslots span{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;text-align:center}
 .cdays span.on,.cslots span.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 @media (max-width:900px){.cal-wrap{grid-template-columns:1fr}}
+/* atendimento IA */
+.aiw{display:grid;grid-template-columns:290px 1fr 320px;gap:14px}
+.aiw .panel{margin:0;height:640px;display:flex;flex-direction:column}
+.ai-list #aiList{overflow:auto;flex:1}
+.ai-list .seg span{padding:6px 9px;font-size:12px}
+.cv{padding:10px;border-radius:10px;cursor:pointer;border:1px solid transparent;margin-bottom:4px}
+.cv:hover{background:#fffaf0}.cv.on{background:var(--cream);border-color:var(--line2)}
+.cv .h{display:flex;justify-content:space-between;gap:6px;font-weight:700;font-size:13px}
+.cv .p{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv .tgs{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.tag{font-size:10px;border-radius:99px;padding:1px 7px;background:#f1ead9;color:#6f5a2a;font-weight:700}
+.ai-chat{padding:0!important;overflow:hidden}
+.ai-ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.ai-msgs{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:#fdfbf6}
+.bub{max-width:76%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.45}
+.bub small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.bub.in{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.bub.ia{background:#fbf3df;border:1px solid #ecd9a8;align-self:flex-end;border-bottom-right-radius:4px}
+.bub.eq{background:var(--black);color:#efe6d2;align-self:flex-end;border-bottom-right-radius:4px}
+.bub.eq small{color:#a79d88}
+.bub.sys{align-self:center;background:#eef0f7;color:#4747a8;font-size:11px;padding:4px 10px;border-radius:99px}
+.ai-sug{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px 0}
+.ai-sug span{font-size:12px;border:1px dashed var(--line2);border-radius:99px;padding:5px 10px;cursor:pointer;color:var(--gold);background:#fff}
+.ai-comp{display:flex;gap:6px;padding:10px 12px}
+.ai-comp input{flex:1;background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:10px 14px;font:13px Roboto}
+.ai-comp input:disabled{opacity:.6}
+.ai-qa{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:0 12px 12px}
+.ai-qa .btn{padding:5px 10px;font-size:12px}
+.ai-sum{overflow:auto;background:var(--bg2)!important}
+.sb{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.sb b.k{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.aitog{display:flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:99px;padding:7px 12px;background:#fff;font-size:13px;cursor:pointer}
+.aitog.off{background:#f8e2e0;border-color:#e7b5b0;color:#a2332b}
+.kb{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #f0e8d8;font-size:13px}
+.kb b{font-weight:500}
+@media (max-width:1100px){.aiw{grid-template-columns:1fr}.aiw .panel{height:auto}}
 /* passo a passo do ensaio */
 .stp{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:#fff}
 .stp .ic{flex:none;width:30px;height:30px;border-radius:99px;display:flex;align-items:center;justify-content:center;background:#efe7d6;color:var(--muted);font-weight:700;font-size:13px}
@@ -782,32 +818,92 @@ table.t td{padding:9px 6px;border-bottom:1px solid #f0e8d8}
 </div>
 </section>
 
-<!-- ================= 6. ATENDIMENTO ================= -->
+<!-- ================= 6. ATENDIMENTO COM IA ================= -->
 <section class="screen" id="atend">
-<div class="inbox">
-  <div class="convs">
-    <div class="conv on"><div class="h">Bianca R. <span class="st wa">Precisa de você</span></div><div class="p">Quero o plano do topo mas a selfie deu erro...</div></div>
-    <div class="conv"><div class="h">Nina <span class="st ok">IA resolveu</span></div><div class="p">Enviou comprovante Pix do semanal</div></div>
-    <div class="conv"><div class="h">Contato novo <span class="st in">Lead</span></div><div class="p">Quanto custa pra anunciar em Londrina?</div></div>
-    <div class="conv"><div class="h">Mel <span class="st bd">Pagamento</span></div><div class="p">Cartão recusado, posso pagar no Pix?</div></div>
-    <div class="conv"><div class="h">Alice <span class="st ok">IA resolveu</span></div><div class="p">"Por que não estou em 1º?" → explicado o rodízio</div></div>
-  </div>
-  <div class="chat">
-    <div class="msgs">
-      <div class="m in">Oi! Quero anunciar no plano que fica lá em cima, mas a selfie com documento deu erro no cadastro 😕<small>14:02</small></div>
-      <div class="m bot" id="botmsg"></div>
-      <div class="m in">Quero sim. E o ensaio de fotos já entra?<small>14:04</small></div>
-      <div class="m bot">Entra sim! Todo anúncio ganha 1 ensaio. Datas livres: 20/12 10h e 21/12 15h. Vou chamar a equipe para validar seu documento manualmente e ativar seu anúncio. ✨<small>14:04 · IA → encaminhado</small></div>
+<div class="admin">
+  <aside class="side" data-on="atend"></aside>
+  <main class="main">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><h1>Atendimento com IA</h1><div class="muted">A IA atende as criadoras 24h, resolve o que pode e te entrega só o que precisa de decisão, já resumido.</div></div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <label class="aitog" id="aiTog"><input type="checkbox" checked onchange="aiOn=this.checked;renderAi()"> <span id="aiTogT">IA ligada</span></label>
+        <div class="seg" id="aiTabs"><span class="on" data-t="conv">💬 Conversas</span><span data-t="dia">📋 Resumo do dia</span><span data-t="cfg">⚙ Configurar IA</span></div>
+      </div>
     </div>
-    <div class="comp"><input placeholder="Responder como equipe VERSSARY..."><button class="btn">✨ Sugerir resposta</button><button class="btn solid">Enviar</button></div>
-  </div>
-  <aside class="summary">
-    <h3>✨ Resumo da IA</h3>
-    <div class="blk"><b>Situação</b><span id="sumtxt"></span></div>
-    <div class="blk"><b>Ação necessária</b>1) Validar documento manualmente<br>2) Ativar o plano após o pagamento<br>3) Confirmar ensaio (20/12 ou 21/12)</div>
-    <div class="blk"><b>Prioridade</b><span class="st bd">Alta</span> receita potencial R$ 499</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn solid" href="#">Abrir cadastro</a><a class="btn" href="#">Ativar plano</a><a class="btn" href="#">Gerar Pix</a></div>
-  </aside>
+    <div class="kpis">
+      <div class="kpi"><span>Conversas hoje</span><b>23</b><span>WhatsApp 15 · Chat 6 · Telegram 2</span></div>
+      <div class="kpi"><span>Resolvidas pela IA</span><b>78%</b><em>18 de 23</em></div>
+      <div class="kpi"><span>Precisam de você</span><b style="color:var(--bad)" id="kNeed">–</b><span>resumidas abaixo</span></div>
+      <div class="kpi"><span>Tempo de resposta</span><b>12 s</b><span>média da IA</span></div>
+      <div class="kpi"><span>Vendas pela IA hoje</span><b>R$ 1.096</b><span>4 planos fechados</span></div>
+    </div>
+
+    <!-- aba conversas -->
+    <div id="ai-conv" class="aiw">
+      <div class="panel ai-list">
+        <div class="seg" id="aiF" style="margin-bottom:8px"><span class="on" data-f="need">🔴 Você</span><span data-f="ia">IA</span><span data-f="ok">Resolvidas</span><span data-f="">Todas</span></div>
+        <input class="msearch" style="margin:0 0 8px;width:100%" placeholder="Buscar nome ou assunto..." oninput="aiQ=this.value;renderAi()">
+        <div id="aiList"></div>
+      </div>
+      <div class="panel ai-chat">
+        <div class="ai-ch"><div><b id="cName"></b> <span class="muted" id="cMeta" style="font-size:12px"></span></div><div id="cMode"></div></div>
+        <div class="ai-msgs" id="cMsgs"></div>
+        <div class="ai-sug" id="cSug"></div>
+        <div class="ai-comp"><input id="cIn" placeholder="Escreva como equipe VERSSARY..." onkeydown="if(event.key==='Enter')sendAi()"><button class="btn" onclick="sugAi()">✨ Sugerir</button><button class="btn solid" onclick="sendAi()">Enviar</button></div>
+        <div class="ai-qa"><span class="muted" style="font-size:11px">Ações rápidas:</span><button class="btn" onclick="qa('pix')">💠 Gerar Pix</button><button class="btn" onclick="qa('cad')">📝 Link de cadastro</button><button class="btn" onclick="qa('ens')">📷 Link de agendamento</button><button class="btn" onclick="qa('planos')">⭐ Enviar planos</button></div>
+      </div>
+      <div class="panel ai-sum">
+        <h3 class="serif gold" style="font-size:16px">✨ Resumo da IA</h3>
+        <div id="cSum"></div>
+      </div>
+    </div>
+
+    <!-- aba resumo do dia -->
+    <div id="ai-dia" style="display:none">
+      <div class="panel" style="background:var(--black);color:#e9dfc9;border-color:#3a2f1a">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b class="serif" style="color:var(--goldl);font-size:20px">Seu resumo de hoje · sábado, 19/12</b><span style="margin-left:auto;font-size:12px;color:#a79d88">Enviado também por mensagem às 20h ✓</span></div>
+        <p style="margin-top:8px;font-size:14px;line-height:1.6">Hoje foram <b>23 conversas</b>: a IA resolveu <b>18</b> sozinha e fechou <b>4 planos (R$ 1.096)</b>. Há <b id="dNeed">3</b> assuntos esperando sua decisão, e o mais urgente é a <b>Bianca</b>, que quer o Signature mas travou na selfie. Apareceram <b>3 interessadas de fora de Curitiba</b> (2 de Londrina), o que pode indicar a próxima cidade.</p>
+      </div>
+      <div class="two" style="grid-template-columns:1fr 1fr">
+        <div class="panel"><h3>🔴 Precisa de você</h3><div id="dList"></div></div>
+        <div class="panel"><h3>✅ O que a IA resolveu sozinha</h3>
+          <table class="t"><tr><td>Dúvidas sobre planos e valores</td><td style="text-align:right"><b>8</b></td></tr><tr><td>Pagamentos confirmados e anúncios ativados</td><td style="text-align:right"><b>4</b></td></tr><tr><td>Ensaios agendados ou remarcados</td><td style="text-align:right"><b>3</b></td></tr><tr><td>"Por que não estou em 1º?" (rodízio explicado)</td><td style="text-align:right"><b>2</b></td></tr><tr><td>Cartão recusado → Pix enviado</td><td style="text-align:right"><b>1</b></td></tr></table></div>
+        <div class="panel"><h3>💡 Oportunidades</h3>
+          <div class="wi"><div><b>3 novas interessadas em anunciar</b><div class="wm">2 perguntaram do Signature · links de cadastro enviados</div></div></div>
+          <div class="wi"><div><b>Pedidos de outras cidades</b><div class="wm">Londrina 2 · Joinville 1 · guardados na lista de interesse</div></div><button class="btn" onclick="show('loc')">Ver localidades</button></div>
+          <div class="wi"><div><b>2 anúncios vencem amanhã sem renovação automática</b><div class="wm">a IA já mandou o lembrete · chance de upgrade</div></div><button class="btn" onclick="show('pagamentos')">Ver</button></div></div>
+        <div class="panel"><h3>⚠️ Alertas</h3>
+          <div class="wi"><div><b>Kiara pediu desconto e reclamou da verificação</b><div class="wm">transferida para você pela regra "pedido de desconto"</div></div></div>
+          <div class="wi"><div><b>Mel: cartão recusado</b><div class="wm">Pix enviado, aguardando pagamento há 2h</div></div></div></div>
+      </div>
+    </div>
+
+    <!-- aba configurar -->
+    <div id="ai-cfg" style="display:none">
+      <div class="two" style="grid-template-columns:1fr 1fr">
+        <div class="panel"><h3>📚 O que a IA sabe <span class="muted" style="font-weight:400;font-size:11px">atualiza sozinha com o painel</span></h3>
+          <div class="kb"><b>Planos, preços e posições</b><span class="st ok">sincronizado · Planos</span></div>
+          <div class="kb"><b>Regras do ensaio (2h, mesmo local, só remarcação)</b><span class="st ok">sincronizado · Ensaios</span></div>
+          <div class="kb"><b>Horários livres de ensaio</b><span class="st ok">tempo real · Agenda</span></div>
+          <div class="kb"><b>Rodízio de 2 em 2 horas</b><span class="st ok">sincronizado</span></div>
+          <div class="kb"><b>Cidades e bairros atendidos</b><span class="st ok">sincronizado · Localidades</span></div>
+          <div class="kb"><b>Status de cadastro e pagamento de cada criadora</b><span class="st ok">tempo real</span></div>
+          <div class="kb"><b>Perguntas frequentes personalizadas</b><span class="st in">12 itens · editar</span></div>
+          <div class="fld" style="margin-top:12px"><label>Tom de voz</label><select class="sel"><option>Elegante, acolhedor e direto</option><option>Descontraído</option><option>Formal</option></select></div>
+          <div class="fld" style="margin-top:10px"><label>Assinatura</label><input value="Equipe VERSSARY ✨"></div>
+        </div>
+        <div class="panel"><h3>🧭 Regras</h3>
+          <div class="muted" style="font-size:12px;margin-bottom:6px">A IA <b>pode</b>:</div>
+          <div class="toggles" style="flex-direction:column;gap:6px;margin-top:0"><label><input type="checkbox" checked> Explicar planos, rodízio e ensaio</label><label><input type="checkbox" checked> Enviar link de cadastro e de pagamento (Pix)</label><label><input type="checkbox" checked> Agendar e remarcar ensaios nos horários livres</label><label><input type="checkbox" checked> Confirmar pagamento e avisar que o anúncio está no ar</label></div>
+          <div class="muted" style="font-size:12px;margin:12px 0 6px">Transferir para você quando:</div>
+          <div class="toggles" style="flex-direction:column;gap:6px;margin-top:0"><label><input type="checkbox" checked> Pedirem desconto ou condição especial</label><label><input type="checkbox" checked> Houver reclamação ou insatisfação</label><label><input type="checkbox" checked> Documento ou selfie com problema</label><label><input type="checkbox" checked> Assunto fora do que ela sabe</label><label><input type="checkbox" checked disabled> <span><b>Sinal de menor de idade ou de terceiros controlando o anúncio</b>: transfere na hora e bloqueia o cadastro (sempre ligado)</span></label></div>
+          <div class="muted" style="font-size:12px;margin:12px 0 6px">A IA <b>nunca</b>: aprova cadastro, dá desconto, promete posição fixa ou fala de conteúdo explícito.</div>
+          <div class="muted" style="font-size:12px;margin:12px 0 6px">Canais:</div>
+          <div class="tags"><span>💬 Chat do painel ✓</span><span>🟢 WhatsApp Business ✓</span><span>✈ Telegram ✓</span><span style="border-style:dashed">+ conectar</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
 </div>
 </section>
 
@@ -873,8 +969,6 @@ function render(){
   const tot=ads.reduce((x,l)=>x+l.length,0);document.getElementById("vagas").innerHTML=TIERS.map((t,i)=>`<div style="font-size:12px;margin-top:8px">${cap(t.name)} · <b>${ads[i].length}</b> anúncios<div class="bar"><i style="width:${ads[i].length/tot*100}%"></i></div></div>`).join("");
   TIERS.forEach((t,i)=>document.querySelectorAll(".pn"+i).forEach(e=>e.textContent=t.name.charAt(0)+t.name.slice(1).toLowerCase()));
   document.getElementById("p-badge").textContent=TIERS[0].name;
-  document.getElementById("botmsg").innerHTML=`Oi, Bianca! O plano do topo é o <b>${cap(TIERS[0].name)}</b>: o carrossel no alto da página, R$ 499/30 dias ou R$ 199/7 dias. As posições giram a cada 2h, então todas passam pelo 1º lugar. Sobre a selfie: tente com boa luz e o documento ao lado do rosto. Quer o link para reenviar?<small>14:02 · IA</small>`;
-  document.getElementById("sumtxt").textContent=`Quer o plano ${cap(TIERS[0].name)} (mensal). Selfie de verificação falhou. Interesse alto.`;
 }
 const cap=s=>s.charAt(0)+s.slice(1).toLowerCase();
 function simulate(){sim++;page=0;render();}
@@ -1068,6 +1162,63 @@ function rcView(){const W=WEEKS[1];const days=W.it.map((l,i)=>[l,i]).filter(([l]
   cDays.innerHTML=days.map(([,i])=>`<span class="${i===cdSel?'on':''}" onclick="cdSel=${i};rcView()">${W.days[i][0]}<br><b>${W.days[i][1]}/12</b></span>`).join("")||'<span class="muted">Sem horários abertos</span>';
   cSlots.innerHTML=cdSel===null?'':W.it[cdSel].filter(x=>!x.n).sort((a,b)=>tm(a.t)-tm(b.t)).map(x=>`<span onclick="this.parentNode.querySelectorAll('span').forEach(s=>s.classList.remove('on'));this.classList.add('on')">${x.t} – ${fm(tm(x.t)+DUR*60)}</span>`).join("");}
 renderCal();
+
+/* ===== Atendimento com IA ===== */
+const M=(w,t,h)=>({w,t,h});
+const CONVS=[
+ {id:1,n:"Bianca R.",ch:"🟢 WhatsApp",st:"need",pr:"Alta",tags:["Cadastro","Signature"],t:"14:04",
+  msgs:[M("in","Oi! Quero anunciar no plano que fica lá em cima, mas a selfie com documento deu erro no cadastro 😕","14:02"),M("ia","Oi, Bianca! O plano do topo é o <b>Signature</b>: o carrossel no alto da página, R$ 499/30 dias ou R$ 199/7 dias. As posições giram a cada 2h, então todas passam pelo 1º lugar. Sobre a selfie: tente com boa luz e o documento ao lado do rosto. Quer o link para reenviar?","14:02"),M("in","Já tentei 3 vezes 😩 E o ensaio de fotos já entra?","14:04"),M("ia","Entra sim! Todo anúncio ganha 1 ensaio. Vou chamar a equipe para conferir seu documento manualmente. ✨","14:04"),M("sys","Transferida para você · regra: documento/selfie com problema")],
+  sum:{sit:"Quer o <b>Signature mensal</b>. A selfie de verificação falhou 3 vezes. Interesse alto.",int:"Fechar plano",act:["Conferir o documento manualmente em <a class='gold' onclick=\"show('admin')\">Aprovações</a>","Gerar o Pix do Signature (R$ 499)","Enviar link de agendamento do ensaio"],dados:"Curitiba · Batel · cadastro na etapa Documento",valor:"R$ 499"},
+  sug:["Bianca, já estou conferindo seu documento aqui, em minutos te aviso!","Pode me mandar a foto do documento por aqui mesmo?"]},
+ {id:2,n:"Kiara",ch:"💬 Chat do painel",st:"need",pr:"Média",tags:["Reclamação","Desconto"],t:"13:20",
+  msgs:[M("in","Meu cadastro foi recusado e eu nem sei por quê. Se eu pagar o mensal vocês fazem 50% de desconto?","13:18"),M("ia","Oi, Kiara! Sinto muito pelo transtorno. Seu cadastro ficou pendente porque o nome no documento está diferente do cadastro. Sobre desconto, vou passar para a equipe, que é quem decide condições especiais. 💛","13:19"),M("sys","Transferida para você · regras: pedido de desconto + reclamação")],
+  sum:{sit:"Cadastro pendente por <b>nome divergente</b> do documento. Pediu <b>50% de desconto</b> no mensal. Tom: frustrada.",int:"Desconto / resolver cadastro",act:["Pedir o documento correto ou corrigir o nome","Decidir sobre o desconto (sugestão: cupom ESTREIA10)"],dados:"Curitiba · Essential pretendido",valor:"R$ 149"},
+  sug:["Kiara, posso te oferecer 10% na primeira assinatura. Te mando o link?","Me envia uma foto nova do documento que eu mesma confiro."]},
+ {id:3,n:"Contato novo",ch:"🟢 WhatsApp",st:"need",pr:"Baixa",tags:["Lead","Outra cidade"],t:"12:51",
+  msgs:[M("in","Boa tarde, quanto custa pra anunciar em Londrina?","12:50"),M("ia","Boa tarde! 😊 Por enquanto estamos só em Curitiba, mas Londrina está nos planos. Posso te colocar na lista de interesse para avisar assim que abrir?","12:50"),M("in","Pode sim! E se eu for pra Curitiba alguns dias?","12:51"),M("sys","Aguardando você · a IA não sabe se pode anunciar temporariamente")],
+  sum:{sit:"Anunciante de <b>Londrina</b>. Perguntou sobre anunciar <b>temporariamente em Curitiba</b>.",int:"Lead / anúncio temporário",act:["Responder sobre anúncio temporário (sugestão: plano semanal)","Ela já está na lista de interesse de Londrina"],dados:"Londrina (2º pedido hoje)",valor:"R$ 99–199"},
+  sug:["Pode sim! O plano semanal é ideal pra quem vem por alguns dias. Quer o link?"]},
+ {id:4,n:"Mel",ch:"🟢 WhatsApp",st:"ia",pr:"Média",tags:["Pagamento"],t:"11:49",
+  msgs:[M("in","Meu cartão foi recusado 😢","11:48"),M("ia","Sem problema, Mel! Te mandei um Pix copia-e-cola de R$ 149 (Essential mensal). Assim que cair, seu anúncio entra no ar na hora. 💠","11:49")],
+  sum:{sit:"Cartão recusado. <b>Pix enviado</b>, aguardando pagamento.",int:"Pagar plano",act:["Nada a fazer: a IA confirma sozinha quando o Pix cair"],dados:"Essential mensal",valor:"R$ 149"},sug:[]},
+ {id:5,n:"Nina",ch:"✈ Telegram",st:"ok",pr:"—",tags:["Pagamento","Ensaio"],t:"10:12",
+  msgs:[M("in","Paguei o Prestige semanal","10:10"),M("sys","Pagamento confirmado automaticamente · anúncio ativado"),M("ia","Recebido, Nina! 🎉 Seu anúncio já está no ar no Prestige. Escolha o horário do seu ensaio: [link de agendamento]","10:11"),M("in","Marquei quarta 10h!","10:12")],
+  sum:{sit:"Pagou, anúncio ativado e <b>ensaio agendado</b> para qua 23/12 às 10h.",int:"Resolvido",act:["Nada a fazer"],dados:"Prestige semanal",valor:"R$ 99 (pago)"},sug:[]},
+ {id:6,n:"Alice",ch:"💬 Chat do painel",st:"ok",pr:"—",tags:["Dúvida"],t:"09:30",
+  msgs:[M("in","Por que eu não estou em primeiro lugar no Select?","09:29"),M("ia","Oi, Alice! No VERSSARY as posições giram a cada 2 horas, como uma escada rolante: quem está em 1º vai para o fim e todas sobem. Agora você está em 4º e chega ao 1º lugar às 15h. 😉","09:30")],
+  sum:{sit:"Dúvida sobre posição: <b>rodízio explicado</b>.",int:"Resolvido",act:["Nada a fazer"],dados:"Select mensal",valor:"—"},sug:[]},
+ {id:7,n:"Luna M.",ch:"🟢 WhatsApp",st:"ok",pr:"—",tags:["Ensaio"],t:"08:55",
+  msgs:[M("in","Tive um imprevisto, consigo remarcar meu ensaio?","08:54"),M("ia","Claro, Luna! Tenho estes horários livres: ter 22/12 19h, qua 23/12 13h, qui 24/12 11h30. Qual prefere?","08:54"),M("in","Quarta 13h","08:55"),M("ia","Remarcado para quarta, 23/12, das 13h às 15h. Te lembro na véspera! 📷","08:55")],
+  sum:{sit:"Ensaio <b>remarcado</b> para qua 23/12, 13h–15h.",int:"Resolvido",act:["Nada a fazer"],dados:"Prestige mensal",valor:"—"},sug:[]}];
+let aiF="need",aiQ="",aiSel=1,aiOn=true;const taken=new Set();
+function renderAi(){
+  aiTog.classList.toggle("off",!aiOn);aiTogT.textContent=aiOn?"IA ligada":"IA pausada (tudo vem para você)";
+  const need=CONVS.filter(c=>c.st==="need").length;kNeed.textContent=need;
+  const q=slug(aiQ),list=CONVS.filter(c=>(!aiF||c.st===aiF)&&(!q||slug(c.n+" "+c.tags.join(" ")+" "+c.msgs.map(m=>m.t).join(" ")).includes(q)));
+  aiList.innerHTML=list.map(c=>{const last=c.msgs.filter(m=>m.w!=="sys").slice(-1)[0];return `<div class="cv ${c.id===aiSel?'on':''}" onclick="aiSel=${c.id};renderAi()"><div class="h"><span>${c.n}</span><span class="st ${c.st==='need'?'bd':c.st==='ia'?'in':'ok'}">${c.st==='need'?'Você':c.st==='ia'?'IA':'Resolvida'}</span></div><div class="p">${last.t.replace(/<[^>]+>/g,"")}</div><div class="tgs"><span class="tag" style="background:#fff;border:1px solid var(--line)">${c.ch}</span>${c.tags.map(t=>`<span class="tag">${t}</span>`).join("")}<span class="muted" style="font-size:10px;margin-left:auto">${c.t}</span></div></div>`}).join("")||'<div class="muted" style="padding:10px">Nada aqui. 🎉</div>';
+  const c=CONVS.find(x=>x.id===aiSel);
+  cName.textContent=c.n;cMeta.textContent=c.ch+" · prioridade "+c.pr;
+  const mine=taken.has(c.id);
+  cMode.innerHTML=mine?`<span class="st ok">Você está atendendo</span> <button class="btn" style="padding:6px 10px;font-size:12px" onclick="taken.delete(${c.id});renderAi()">Devolver para a IA</button>`:(c.st==="ok"?'<span class="st ok">Resolvida pela IA</span>':`<button class="btn solid" style="padding:6px 12px;font-size:12px" onclick="taken.add(${c.id});c_need(${c.id});renderAi()">🙋 Assumir conversa</button>`);
+  cMsgs.innerHTML=c.msgs.map(m=>m.w==="sys"?`<div class="bub sys">${m.t}</div>`:`<div class="bub ${m.w}">${m.t}<small>${m.h||""}${m.w==='ia'?' · IA':m.w==='eq'?' · você':''}</small></div>`).join("");cMsgs.scrollTop=1e6;
+  cIn.disabled=!mine;cIn.placeholder=mine?"Escreva como equipe VERSSARY...":"Clique em “Assumir conversa” para responder (a IA pausa nesta conversa)";
+  cSug.innerHTML=mine&&c.sug.length?c.sug.map(t=>`<span onclick="cIn.value=this.textContent;cIn.focus()">${t}</span>`).join(""):"";
+  const S=c.sum;cSum.innerHTML=`<div class="sb"><b class="k">Situação</b>${S.sit}</div><div class="sb"><b class="k">Intenção</b>${S.int}</div><div class="sb"><b class="k">O que fazer</b>${S.act.map((a,i)=>`${S.act.length>1?(i+1)+") ":""}${a}`).join("<br>")}</div><div class="sb"><b class="k">Dados</b>${S.dados}</div><div class="sb"><b class="k">Valor em jogo</b>${S.valor}</div>
+   <div class="sb"><b class="k">Criadora</b>${c.n} · ${c.tags.join(" · ")}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn" style="padding:5px 10px;font-size:12px" onclick="show('admin')">Ficha</button><button class="btn" style="padding:5px 10px;font-size:12px" onclick="show('pagamentos')">Pagamentos</button><button class="btn" style="padding:5px 10px;font-size:12px" onclick="show('ensaios')">Ensaio</button></div></div>
+   ${c.st==='need'?`<button class="btn solid" style="width:100%;justify-content:center" onclick="resolveAi(${c.id})">✓ Marcar como resolvida</button>`:''}`;
+  dList.innerHTML=CONVS.filter(x=>x.st==="need").map(x=>`<div class="wi"><div><b>${x.n}</b> <span class="muted">· ${x.tags.join(", ")}</span><div class="wm">${x.sum.act[0].replace(/<[^>]+>/g,"")}</div></div><button class="btn" onclick="aiSel=${x.id};aiF='need';tabAi('conv')">Abrir</button></div>`).join("")||'<div class="muted">Nada pendente. 🎉</div>';
+  dNeed.textContent=need;
+}
+function c_need(id){}
+function sendAi(){const v=cIn.value.trim();if(!v||cIn.disabled)return;const c=CONVS.find(x=>x.id===aiSel);const d=new Date();c.msgs.push(M("eq",v,String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")));cIn.value="";renderAi();}
+function sugAi(){const c=CONVS.find(x=>x.id===aiSel);if(!taken.has(c.id)){taken.add(c.id);}renderAi();cIn.value=c.sug[0]||"Oi! Estou verificando e já te retorno. ✨";cIn.focus();}
+function qa(k){const c=CONVS.find(x=>x.id===aiSel);const t={pix:"💠 Pix copia-e-cola gerado e enviado (valor do plano escolhido).",cad:"📝 Link de cadastro enviado.",ens:"📷 Link de agendamento do ensaio enviado.",planos:"⭐ Tabela de planos enviada (Signature, Prestige, Select, Essential)."}[k];c.msgs.push(M("sys",t+" · por você"));renderAi();}
+function resolveAi(id){const c=CONVS.find(x=>x.id===id);c.st="ok";taken.delete(id);c.msgs.push(M("sys","Marcada como resolvida por você"));renderAi();}
+function tabAi(t){document.querySelectorAll("#aiTabs span").forEach(x=>x.classList.toggle("on",x.dataset.t===t));["conv","dia","cfg"].forEach(k=>document.getElementById("ai-"+k).style.display=k===t?"":"none");
+  document.querySelectorAll("#aiF span").forEach(x=>x.classList.toggle("on",x.dataset.f===aiF));renderAi();}
+document.querySelectorAll("#aiTabs span").forEach(x=>x.onclick=()=>tabAi(x.dataset.t));
+document.querySelectorAll("#aiF span").forEach(x=>x.onclick=()=>{aiF=x.dataset.f;tabAi("conv");});
+renderAi();
 
 /* ===== Pagamentos ===== */
 const brl=v=>"R$ "+v.toLocaleString("pt-BR");

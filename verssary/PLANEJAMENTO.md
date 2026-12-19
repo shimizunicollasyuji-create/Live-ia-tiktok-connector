@@ -172,6 +172,20 @@ Lançamento **só em Curitiba**, mas tudo fica pronto para expandir sem programa
 
 ---
 
+### 4.4 Atendimento com IA (painel)
+
+- **Indicadores:** conversas do dia por canal, % resolvidas pela IA, quantas precisam de você, tempo de resposta e vendas fechadas pela IA.
+- **Conversas** com filtro (🔴 precisa de você / IA atendendo / resolvidas), canal (WhatsApp, chat do painel, Telegram), etiquetas automáticas (Cadastro, Pagamento, Ensaio, Lead, Reclamação…) e prioridade.
+- **Resumo da IA em cada conversa:** situação, intenção, o que fazer (com atalhos para Aprovações, Pagamentos e Ensaio), dados e valor em jogo.
+- **Assumir conversa:** a IA pausa só naquela conversa, você responde (com respostas sugeridas) e depois devolve para a IA. Há também o botão "Marcar como resolvida".
+- **Ações rápidas:** gerar Pix, link de cadastro, link de agendamento, enviar planos.
+- **Resumo do dia:** texto curto com o que importa, a lista do que precisa de você, o que a IA resolveu, oportunidades (leads, pedidos de outras cidades, renovações) e alertas. Também vai **por mensagem às 20h**.
+- **Configurar IA:** o que ela sabe (sincronizado sozinho com planos, ensaios, agenda, localidades e status de cada criadora), tom de voz, o que pode fazer, quando transfere para você e o que nunca faz (aprovar cadastro, dar desconto, prometer posição fixa, conteúdo explícito).
+- **Regra de segurança fixa:** qualquer sinal de menor de idade ou de terceiros controlando o anúncio transfere na hora e bloqueia o cadastro.
+- Botão geral **IA ligada/pausada**: quando pausada, tudo vem para você.
+
+---
+
 ## 5. Cadastro e verificação (obrigatório, não opcional)
 
 Fluxo: Conta → **Verificação 18+** (documento, selfie com documento, prova de vida) → Perfil → Fotos → Plano e pagamento → Revisão manual → Publicado.
