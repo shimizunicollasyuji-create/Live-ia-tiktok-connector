@@ -84,6 +84,8 @@ O que **não** recomendo:
 - [ ] Textos de SEO de Curitiba e dos principais bairros (Painel › Localidades).
 
 ### Melhorias que posso fazer em seguida
+✓ Feitas em 20/12/2026: páginas de busca por característica, marca d'água nas fotos, detector de foto repetida e selo de vídeo verificado.
+
 Na ordem que eu sugiro:
 1. Páginas de busca por característica (SEO).
 2. "Online agora" pela anunciante.
